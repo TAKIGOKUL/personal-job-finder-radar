@@ -1,11 +1,11 @@
 {
-"built": "29 Nov 2026, 09:14 UTC",
-"built_at": "2026-11-29T09:14:34+00:00",
+"built": "29 Nov 2026, 09:52 UTC",
+"built_at": "2026-11-29T09:52:28+00:00",
 "sources": {
 "LinkedIn": {
 "ok": true,
-"found": 47,
-"new": 6,
+"found": 35,
+"new": 0,
 "secs": 35
 },
 "Google Careers": {
@@ -18,13 +18,13 @@
 "ok": true,
 "found": 14,
 "new": 0,
-"secs": 9
+"secs": 10
 },
 "Microsoft Careers": {
 "ok": true,
 "found": 6,
 "new": 0,
-"secs": 20
+"secs": 8
 },
 "Workday careers (Adobe, NVIDIA, Intel, Salesforce)": {
 "ok": true,
@@ -35,14 +35,14 @@
 "Telegram channels": {
 "ok": true,
 "found": 94,
-"new": 22,
-"secs": 9
+"new": 0,
+"secs": 10
 },
 "Fresher job blogs (RSS)": {
 "ok": true,
-"found": 0,
-"new": 0,
-"secs": 1
+"found": 5,
+"new": 5,
+"secs": 2
 },
 "Infopark": {
 "ok": true,
@@ -53,13 +53,13 @@
 "Technopark": {
 "ok": true,
 "found": 16,
-"new": 0,
+"new": 1,
 "secs": 11
 },
 "Arbeitnow (Germany visa)": {
 "ok": true,
 "found": 7,
-"new": 1,
+"new": 0,
 "secs": 5
 },
 "Remotive": {
@@ -447,6 +447,75 @@
 "last_seen": "2026-11-29"
 },
 {
+"title": "Associate Full Stack Engineer (Remote)",
+"company": "Wadhwani AI",
+"location": "Remote, India",
+"apply_url": "https://offcampusjobs4u.com/wadhwani-ai-recruitment-2026-associate-full-stack-engineer/",
+"source": "OffCampusJobs4u (verify on careers site)",
+"posted_or_email_date": "2026-11-28",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"job_type": "full-time",
+"first_seen": "2026-11-29",
+"last_seen": "2026-11-29"
+},
+{
+"title": "Associate Software Developer, Bengaluru",
+"company": "Delta",
+"location": "Bengaluru, India",
+"apply_url": "https://offcampusjobs4u.com/delta-recruitment-2026-associate-software-developer/",
+"source": "OffCampusJobs4u (verify on careers site)",
+"posted_or_email_date": "2026-11-28",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"job_type": "full-time",
+"first_seen": "2026-11-29",
+"last_seen": "2026-11-29"
+},
+{
+"title": "Entry-Level Developer, Bengaluru",
+"company": "Wipro TURBO",
+"location": "Bengaluru, India",
+"apply_url": "https://offcampusjobs4u.com/wipro-turbo-recruitment-2026-entry-level-developer-bengaluru/",
+"source": "OffCampusJobs4u (verify on careers site)",
+"posted_or_email_date": "2026-11-28",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"job_type": "full-time",
+"first_seen": "2026-11-29",
+"last_seen": "2026-11-29"
+},
+{
+"title": "Junior Fullstack Engineer, Hyderabad",
+"company": "Apple",
+"location": "Hyderabad, India",
+"apply_url": "https://offcampusjobs4u.com/apple-junior-fullstack-engineer-ets-hyderabad/",
+"source": "OffCampusJobs4u (verify on careers site)",
+"posted_or_email_date": "2026-11-28",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"job_type": "full-time",
+"first_seen": "2026-11-29",
+"last_seen": "2026-11-29"
+},
+{
+"title": "Software Engineer | Bangalore",
+"company": "Akamai",
+"location": "Bangalore, India",
+"apply_url": "https://offcampusjobs4u.com/akamai-recruitment-2026-software-engineer-bangalore/",
+"source": "OffCampusJobs4u (verify on careers site)",
+"posted_or_email_date": "2026-11-28",
+"category": "Software Dev",
+"is_kochi": false,
+"job_type": "full-time",
+"first_seen": "2026-11-29",
+"last_seen": "2026-11-29"
+},
+{
 "title": "Generative AI Engineer - Freshers 2026/27 (Computer Science or AI Only)",
 "company": "Digitals AI",
 "location": "Hyderabad, Telangana, India",
@@ -471,6 +540,32 @@
 "is_kochi": false,
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-11-29",
+"last_seen": "2026-11-29"
+},
+{
+"title": "Business Development Executive - IT & Software (Exp: 2+ Yrs)",
+"company": "LucidPlus Infotech Pvt Ltd",
+"location": "Thrissur, Kerala",
+"apply_url": "https://infopark.in/company-jobs/details/41/27068",
+"source": "Infopark Jobs",
+"posted_or_email_date": "2026-11-27",
+"category": "Software Dev",
+"is_kochi": false,
+"deadline": "2026-12-04",
+"first_seen": "2026-11-29",
+"last_seen": "2026-11-29"
+},
+{
+"title": "SAP S/4HANA – ABAP Developer",
+"company": "Reflections Info Systems (P) Ltd",
+"location": "Technopark, Thiruvananthapuram, Kerala",
+"apply_url": "https://technopark.in/job-details/34528",
+"source": "Technopark Jobs",
+"posted_or_email_date": "2026-11-27",
+"category": "Software Dev",
+"is_kochi": false,
+"deadline": "2026-12-04",
 "first_seen": "2026-11-29",
 "last_seen": "2026-11-29"
 },
@@ -859,7 +954,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-11-28"
+"last_seen": "2026-11-29"
 },
 {
 "title": "Machine Learning Engineer",
@@ -873,7 +968,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-11-28"
+"last_seen": "2026-11-29"
 },
 {
 "title": "Machine Learning Engineer",
@@ -1215,7 +1310,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-11-28"
+"last_seen": "2026-11-29"
 },
 {
 "title": "Java Full stack developer",
@@ -1396,7 +1491,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-11-28"
+"last_seen": "2026-11-29"
 },
 {
 "title": "JR-232836 Full stack Developer",
@@ -1986,7 +2081,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-27",
-"last_seen": "2026-11-28"
+"last_seen": "2026-11-29"
 },
 {
 "title": "Machine Learning Engineer",
@@ -2414,7 +2509,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-26",
-"last_seen": "2026-11-28"
+"last_seen": "2026-11-29"
 },
 {
 "title": "Applied ML Engineer",
@@ -4645,7 +4740,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-11-28"
+"last_seen": "2026-11-29"
 },
 {
 "title": "SW Engineer (Python, Kafka, GenAI; Exp: 6 months-24 months only)",
