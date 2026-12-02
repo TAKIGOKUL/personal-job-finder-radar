@@ -2,7 +2,7 @@
 """Personal Job Finder Radar: daily job collector.
 
 Pulls fresher / entry-level tech openings from public sources (LinkedIn's public
-job search, company careers APIs, Telegram public channels, RSS feeds, Kerala IT
+job search, Unstop, Foundit, company careers APIs, Telegram public channels, RSS feeds, Kerala IT
 parks, Arbeitnow) and optionally from Gmail job alerts. Writes docs/data/jobs.json,
 which the static site in docs/ reads. Standard library only, so it runs anywhere.
 
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import base64
 import datetime as dt
+import gzip
 import html
 import json
 import os
@@ -51,7 +52,10 @@ def fetch(url, data=None, headers=None, timeout=30, tries=2):
         try:
             req = urllib.request.Request(url, data=body, headers=h)
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
+                raw = r.read()
+                if raw[:2] == b"\x1f\x8b":  # .gz sitemaps
+                    raw = gzip.decompress(raw)
+                return raw.decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             if e.code in (429, 999) or e.code >= 500:
                 time.sleep(3 * (i + 1))
@@ -525,6 +529,134 @@ def src_technopark():
     return out
 
 
+# "Trainee" and "apprentice" also cover plenty of non-IT work on the big job boards
+NOT_IT = re.compile(r"\b(civil|mechanical|electrical|chemical|production|structures|tax|pricing|audit|legal|trainer|tutor|curriculum|sales|business development|product management|content|seo|tele ?caller|solar|welder|quality control|diploma|unpaid)\b", re.I)
+
+
+def src_unstop():
+    """Unstop's public listing API (robots.txt allows /api/public/): open jobs and internships for freshers or students."""
+    out, got_page = [], False
+    for kind, max_pages in CFG["unstop_pages"].items():
+        for page in range(1, max_pages + 1):
+            d = (fetch_json("https://unstop.com/api/public/opportunity/search-result?" + urllib.parse.urlencode(
+                {"opportunity": kind, "per_page": 100, "page": page, "oppstatus": "open"})) or {}).get("data") or {}
+            time.sleep(1)
+            if not d.get("data"):
+                continue  # one failed page must not end the read
+            got_page = True
+            for x in d["data"]:
+                det, reg = x.get("jobDetail") or {}, x.get("regnRequirements") or {}
+                try:
+                    sector = (json.loads(reg.get("eligibility") or "{}") or {}).get("sector") or []
+                except (ValueError, AttributeError):
+                    sector = []
+                if sector and not {"fresher", "students"} & set(sector):
+                    continue  # open to experienced professionals only
+                if det.get("paid_unpaid") == "unpaid" or NOT_IT.search(x.get("title") or ""):
+                    continue
+                cities = ", ".join(dict.fromkeys(c for c in det.get("locations") or [] if c))
+                loc = f"{cities}, India" if cities else "India"
+                if det.get("type") == "wfh":
+                    loc += " (Remote)"
+                lo, hi, sal, monthly = det.get("min_salary"), det.get("max_salary"), None, None
+                if det.get("show_salary") and lo and det.get("currency") == "fa-rupee":
+                    year = det.get("pay_in") == "annually"
+                    nums = [f"{v / 100000:.1f}".removesuffix(".0") if year else f"{v:,}" for v in dict.fromkeys((lo, hi or lo))]
+                    sal = "₹" + "–".join(nums) + (" LPA" if year else " per month")
+                    monthly = int(lo / 12) if year else int(lo)
+                j = make(x.get("title", ""), (x.get("organisation") or {}).get("name", ""), loc, x.get("seo_url", ""), "Unstop",
+                         (x.get("approved_date") or "")[:10] or None,
+                         deadline=(reg.get("end_regn_dt") or x.get("end_date") or "")[:10] or None,
+                         salary_text=sal, salary_min_monthly_inr=monthly,
+                         is_fresher=True if sector or kind == "internships" else "auto",
+                         job_type="internship" if kind == "internships" else None)
+                if j:
+                    out.append(j)
+            if page >= (d.get("last_page") or 1):
+                break
+    if not got_page:
+        raise RuntimeError("no listings returned")
+    return out
+
+
+# Foundit blocks automated reads of its search and job pages, but publishes sitemaps of every active job.
+# A job link reads /job/<title>-<company>-<city>-<id>, so title, company and city come from the link itself.
+FI_FRESH = re.compile(r"\b(intern|internship|trainee|freshers?|graduate|entry level|junior|jr|apprentice|engineer i|developer i|analyst i|associate (software|data|ai|ml|cloud|devops|qa)|associate (engineer|developer))\b")
+# Last word of a job title, plus the subject words that may follow it ("engineer i software development")
+FI_ROLE = {"intern", "internship", "trainee", "fresher", "freshers", "apprentice", "engineer", "developer", "analyst", "scientist", "programmer", "tester", "administrator", "associate", "sde"}
+FI_TAIL = {"i", "l1", "1", "software", "development", "developer", "engineering", "engineer", "devops", "cloud", "data", "analytics", "automation", "testing", "qa", "ai", "ml", "genai", "web", "full", "stack",
+           "fullstack", "frontend", "backend", "front", "back", "end", "java", "python", "react", "js", "net", "dot", "node", "angular", "php", "android", "ios", "mobile", "flutter", "sql", "aws", "azure", "gcp",
+           "embedded", "platform", "machine", "learning", "and", "with", "for", "in", "at", "2025", "2026", "2027", "batch", "remote", "get", "pget", "r", "d"}
+FI_CAPS = {"ai", "ml", "qa", "sql", "aws", "gcp", "ios", "php", "sap", "api", "ui", "ux", "it", "llp", "llc", "sde", "i", "l1", "get", "hr", "iot", "rpa", "crm", "erp", "bi", "nlp", "llm", "ibm", "tcs", "hcl", "ey", "kpmg", "us", "uk", "vlsi", "rtl", "c"}
+
+
+def fi_name(words):
+    return " ".join(w.upper() if w in FI_CAPS else w if w in ("and", "of", "for", "in", "at", "with", "to") else w.capitalize() for w in words)
+
+
+def fi_split(words, companies, places):
+    """Split link words into (title, company): longest known company name at the end, else whatever follows the role words."""
+    role = max((i for i, w in enumerate(words) if w in FI_ROLE), default=None)
+    if role is None:
+        return None
+    cut = next((i for i in range(1, len(words)) if " ".join(words[i:]) in companies and any(w in FI_ROLE for w in words[:i])), None)
+    if cut is None or (len(words) - cut == 1 and cut > role + 1):  # a lone word is often just the end of a longer name
+        end = role + 1
+        while end < len(words) and words[end] in FI_TAIL:
+            end += 1
+        if end < len(words) and (cut is None or len(words) - end < 4):
+            cut = end
+    if not cut:
+        return None
+    title, company = words[:cut], words[cut:]
+    while company and company[0] in places:  # "...internship-at-pune-<company>"
+        company = company[1:]
+    while title and title[-1] in ("at", "in", "for", "with", "and"):
+        title = title[:-1]
+    return (title, company) if title and company else None
+
+
+def src_foundit():
+    cfg, base = CFG["foundit"], "https://www.foundit.in/xmlsitemap/"
+    maps = re.findall(r"<loc>\s*(\S+?)\s*</loc>", fetch(base + "sitemap-index.xml") or "")
+    maps = [m for m in maps if re.search(r"/(active|todays)-jobs-sitemap\d*\.xml", m)]
+    if not maps:
+        raise RuntimeError("sitemap index unavailable")
+    companies = {re.sub(r"-\d+$", "", s).replace("-", " ")
+                 for s in re.findall(r"/search/([^<]+?)-jobs-career</loc>", fetch(base + "jobs-by-company-sitemap.xml.gz") or "")}
+    places = {w for s in cfg["cities"] for w in s.split("-")} - {"india", "remote"}
+    cities = sorted(cfg["cities"].items(), key=lambda c: -len(c[0]))
+    oldest = (TODAY - dt.timedelta(days=cfg["max_age_days"])).isoformat()
+    rows = {}
+    for m in maps:
+        for slug, jid, day in re.findall(r"/job/([^<]+)-(\d+)</loc>\s*<lastmod>(\d{4}-\d\d-\d\d)", fetch(m, timeout=60) or ""):
+            rows[int(jid)] = (slug, day)
+        time.sleep(0.5)
+    if not rows:
+        raise RuntimeError("no job links in sitemaps")
+    newest = max(rows)
+    out, per_company, seen = [], {}, set()
+    for jid, (slug, day) in sorted(rows.items(), reverse=True):
+        # Ids rise over time. A recent date on a much older id is an old posting that was only touched again.
+        if day < oldest or jid < newest - cfg["max_id_age"] or not FI_FRESH.search(slug.replace("-", " ")):
+            continue
+        city = next(((s, name) for s, name in cities if slug.endswith("-" + s)), None)
+        parts = city and fi_split([w for w in slug[: -len(city[0]) - 1].split("-") if w and w != "amp"], companies, places)
+        if not parts:
+            continue
+        title, company = fi_name(parts[0]), fi_name(parts[1])
+        if re.fullmatch(r"(graduate )?(apprentice|trainee|intern)( trainee)?", title, re.I) or NOT_IT.search(title):
+            continue  # the link gives no sign that it is a tech role
+        if not FI_FRESH.search(title.lower()) or (title, company) in seen or per_company.get(company, 0) >= cfg["max_per_company"]:
+            continue
+        j = make(title, company, city[1], f"https://www.foundit.in/job/{slug}-{jid}", "Foundit", day, is_fresher=True)
+        if j and j["category"] != "Other" and j["is_fresher"]:
+            seen.add((title, company))
+            per_company[company] = per_company.get(company, 0) + 1
+            out.append(j)
+    return out
+
+
 # ---------------------------------------------------------------- Gmail (optional)
 def src_gmail():
     """Reads job-alert emails when GMAIL_* and GEMINI_API_KEY secrets are set.
@@ -614,7 +746,8 @@ SOURCES = [
     ("LinkedIn", src_linkedin), ("Google Careers", src_google), ("Amazon Jobs", src_amazon),
     ("Microsoft Careers", src_microsoft), ("Workday careers (Adobe, NVIDIA, Intel, Salesforce)", src_workday),
     ("Telegram channels", src_telegram), ("Fresher job blogs (RSS)", src_rss), ("Infopark", src_infopark),
-    ("Technopark", src_technopark), ("Arbeitnow (Germany visa)", src_arbeitnow), ("Remotive", src_remotive),
+    ("Technopark", src_technopark), ("Unstop", src_unstop), ("Foundit", src_foundit),
+    ("Arbeitnow (Germany visa)", src_arbeitnow), ("Remotive", src_remotive),
     ("Gmail alerts", src_gmail),
 ]
 

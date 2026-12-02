@@ -55,5 +55,38 @@
   ],
   "technopark_pages": 6,
   "arbeitnow_pages": 4,
+  "unstop_pages": {"jobs": 15, "internships": 15},
+  "foundit": {
+    "max_age_days": 14,
+    "max_id_age": 600000,
+    "max_per_company": 4,
+    "cities": {
+      "bengaluru-bangalore": "Bengaluru, Karnataka, India",
+      "bangalore": "Bengaluru, Karnataka, India",
+      "kochi": "Kochi, Kerala, India",
+      "cochin": "Kochi, Kerala, India",
+      "kochi-cochin": "Kochi, Kerala, India",
+      "cochin-kochi-ernakulam": "Kochi, Kerala, India",
+      "ernakulam": "Ernakulam, Kerala, India",
+      "thiruvananthapuram-trivandrum": "Thiruvananthapuram, Kerala, India",
+      "thiruvananthapuram": "Thiruvananthapuram, Kerala, India",
+      "trivandrum": "Thiruvananthapuram, Kerala, India",
+      "kozhikode-calicut": "Kozhikode, Kerala, India",
+      "thrissur": "Thrissur, Kerala, India",
+      "kerala": "Kerala, India",
+      "chennai": "Chennai, Tamil Nadu, India",
+      "coimbatore": "Coimbatore, Tamil Nadu, India",
+      "hyderabad-secunderabad-telangana": "Hyderabad, Telangana, India",
+      "pune": "Pune, Maharashtra, India",
+      "navi-mumbai": "Navi Mumbai, Maharashtra, India",
+      "mumbai": "Mumbai, Maharashtra, India",
+      "gurgaon-gurugram": "Gurugram, Haryana, India",
+      "gurugram": "Gurugram, Haryana, India",
+      "noida": "Noida, Uttar Pradesh, India",
+      "delhi": "Delhi, India",
+      "remote": "India (Remote)",
+      "india": "India"
+    }
+  },
   "keep_days_without_sighting": 21
 }
