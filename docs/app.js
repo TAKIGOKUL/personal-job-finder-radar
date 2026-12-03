@@ -15,6 +15,7 @@
     { id: "walkin", label: "Walk-in drives", lede: "Walk-in interviews and hiring drives in Kerala, Chennai / Tamil Nadu and Bangalore. Low or unlisted pay is kept here so you can judge each drive." },
     { id: "mnc", label: "Big companies", lede: "The biggest IT employers hiring freshers in India: their programs, where each stands, and the openings found so far." },
     { id: "germany", label: "Germany (visa)", lede: "Tech roles in Germany whose employers offer visa sponsorship, mostly through the EU Blue Card." },
+    { id: "referrals", label: "Referrals", lede: "Posts from your private referral group. They are kept in this browser only, so nobody else who opens this site sees them." },
   ];
 
   /* ---------- storage (never required) ---------- */
@@ -197,6 +198,61 @@
   }
   function allJobs() { return mergedJobs().filter(eligible); }
 
+  /* ---------- referrals: private posts, kept in this browser only ---------- */
+  let refs = store.get("refs", []);
+  if (!Array.isArray(refs)) refs = [];
+  const refJobs = () => refs.map((j) => Object.assign({}, j, { live: Date.now() - Date.parse(j.first_seen) < 3 * DAY_MS }));
+  function saveRefs(next) {
+    try { localStorage.setItem("jr.refs", JSON.stringify(next)); } catch (e) { return false; }
+    refs = next;
+    return true;
+  }
+  function addRefs(text) {
+    const d = new Date(), p2 = (n) => String(n).padStart(2, "0");
+    const found = window.Referrals ? window.Referrals.parse(text, d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate())) : [];
+    if (!found.length) { toast("No referral posts found. Each post needs a “Company - …” and a “Role - …” line.", null, "warn"); return false; }
+    const before = refs, map = new Map(refs.map((j) => [key(j), j]));
+    let fresh = 0;
+    found.forEach((j) => {
+      const old = map.get(key(j));
+      if (!old) fresh++;
+      map.set(key(j), old && old.first_seen < j.first_seen ? Object.assign(j, { first_seen: old.first_seen }) : j);
+    });
+    if (!saveRefs([...map.values()])) { toast("This browser couldn’t save the posts. Its storage is full or turned off.", null, "warn"); return false; }
+    const seen = map.size - before.length === fresh ? found.length - fresh : 0;
+    render();
+    toast("Added " + plural(fresh, "referral") + (seen ? "; " + seen + " already here" : "") + ".", () => { saveRefs(before); render(); });
+    return true;
+  }
+  let refBox = null; // built once, so a half-written paste survives re-rendering
+  function refPanel() {
+    if (!refBox) {
+      const area = el("textarea", { id: "ref-text", rows: "7", "aria-label": "Referral posts", placeholder: "Company - …\nRole - …\nHow to Apply: …" });
+      const add = el("button", { type: "button", class: "btn primary", id: "ref-add", text: "Add posts" });
+      add.addEventListener("click", () => { if (addRefs(area.value)) { area.value = ""; refBox.open = false; } });
+      const file = el("input", { type: "file", id: "ref-file", accept: ".json,.txt,application/json,text/plain" });
+      file.addEventListener("change", async () => {
+        const f = file.files && file.files[0];
+        if (f && addRefs(await f.text())) refBox.open = false;
+        file.value = "";
+      });
+      const clear = el("button", { type: "button", class: "btn", id: "ref-clear", text: "Remove all" });
+      clear.addEventListener("click", () => {
+        const before = refs;
+        if (!saveRefs([])) return;
+        render();
+        toast("Removed " + plural(before.length, "referral") + ".", () => { saveRefs(before); render(); });
+      });
+      refBox = el("details", { class: "refbox", open: refs.length ? null : "open" },
+        el("summary", { text: "Add referral posts" }),
+        el("p", { text: "In Telegram, select the posts, copy them and paste them here. You can also load a Telegram Desktop chat export (result.json) or a text file. Posts you already added are skipped." }),
+        area,
+        el("div", { class: "pop-row" }, add, el("label", { class: "btn filebtn" }, "Load file", file), clear));
+    }
+    $("#ref-clear", refBox).hidden = !refs.length;
+    return refBox;
+  }
+
   /* ---------- small formatters ---------- */
   const cap = (s) => { s = String(s || "").trim(); return s ? s[0].toUpperCase() + s.slice(1) : ""; };
   const srcName = (s) => String(s || "").replace(/\s*\((verify|visa)[^)]*\)/i, "").replace(/^Telegram @/, "Telegram: ");
@@ -232,7 +288,7 @@
   function uiOk(j) {
     if (ui.cat !== "all" && j.category !== ui.cat) return false;
     if (!ui.q) return true;
-    const hay = [j.title, j.company, j.location, j.category, j.experience_text, j.job_type, j.source].join(" ").toLowerCase();
+    const hay = [j.title, j.company, j.location, j.category, j.experience_text, j.job_type, j.source, j.details].join(" ").toLowerCase();
     return ui.q.split(/\s+/).every((w) => hay.includes(w));
   }
   const inView = (j) => { const m = markOf(j); return ui.view === "deleted" ? !!m.deleted : ui.view === "applied" ? (!!m.applied && !m.deleted) : (!m.applied && !m.deleted); };
@@ -245,6 +301,7 @@
     if (tab === "walkin") return walkinJobs();
     if (tab === "mnc") return mncJobs();
     if (tab === "germany") return germanyJobs();
+    if (tab === "referrals") return refJobs();
     return pool.filter((j) => cityOf(j) === tab);
   }
 
@@ -349,11 +406,12 @@
     const exp = j.experience_text && !/^LinkedIn:|^Google:|not stated/i.test(j.experience_text) ? j.experience_text : "";
     const tags = [
       j.live ? el("span", { class: "tag new", text: "New" }) : null,
-      el("span", { class: "tag", text: j.category }),
+      el("span", { class: "tag", text: j.category === "Other" ? "Not a tech role" : j.category }),
       type ? el("span", { class: "tag", text: type.length > 28 ? type.slice(0, 26) + "…" : type }) : null,
       exp ? el("span", { class: "tag soft", title: exp, text: exp.length > 44 ? exp.slice(0, 42) + "…" : exp }) : (j.is_fresher === true ? el("span", { class: "tag soft", text: "Fresher" }) : null),
     ];
-    const applyBtn = url
+    const mailto = !url && j.apply_email ? "mailto:" + encodeURIComponent(j.apply_email).replace("%40", "@") + "?subject=" + encodeURIComponent(j.apply_subject || "Application for " + j.title) : null;
+    const applyBtn = mailto ? el("a", { class: "btn primary", href: mailto, title: j.apply_email, text: "Email CV" }) : url
       ? el("a", { class: "btn primary", href: url, target: "_blank", rel: "noopener noreferrer" }, "Apply", icon(I.out))
       : el("span", { class: "btn ghost", text: "No link" });
     const appliedBtn = el("button", { type: "button", class: "btn toggle", "aria-pressed": String(!!mk.applied) }, icon(I.check), el("span", { text: mk.applied ? "Applied" : "Mark applied" }));
@@ -366,7 +424,8 @@
         el("h3", {}, url ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: j.title }) : j.title),
         el("p", { class: "job-co" }, el("span", { class: "co-name", text: j.company || "Company not listed" }), el("span", { class: "co-loc", text: j.location || "" })),
         el("div", { class: "tags" }, tags),
-        el("p", { class: "job-src", text: "From " + srcName(j.source) + (posted ? ", posted " + fmtDate(posted) : "") })),
+        el("p", { class: "job-src", text: "From " + srcName(j.source) + (posted ? ", posted " + fmtDate(posted) : j.referral ? ", added " + fmtDate(parseDate(j.first_seen)) : "") }),
+        j.details ? el("details", { class: "post" }, el("summary", { text: "Read the post" }), el("p", { text: j.details })) : null),
       el("div", { class: "job-pay" + (s ? "" : " none") },
         el("span", { text: s ? (j.salary_display || j.salary_text) : "Pay not listed" }),
         s && j.salary_display && !/month|mo\b/i.test(j.salary_display) ? el("small", { text: "≈ ₹" + Math.round(s / 1000) + "k a month" }) : null),
@@ -382,6 +441,7 @@
   }
   function emptyText() {
     if (ui.q || ui.cat !== "all") return "No roles match this search. Clear the search or pick “All fields”.";
+    if (currentTab() === "referrals" && !refs.length) return "No referral posts yet. Paste some above to list them here.";
     if (ui.view === "applied") return "Roles you mark as applied collect here.";
     if (ui.view === "deleted") return "Roles you delete collect here, so you can restore them.";
     return "No open roles here right now. Check another tab, or press Refresh now.";
@@ -448,7 +508,14 @@
     if (tab === "germany") out.push(el("p", { class: "callout" },
       "Most of these employers hire non-EU graduates on the EU Blue Card, which has a minimum salary. Check the current threshold and German-language needs on ",
       el("a", { href: "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card", target: "_blank", rel: "noopener noreferrer", text: "Make it in Germany" }), " before you apply."));
-    if (["walkin", "mnc", "germany"].includes(tab)) {
+    if (tab === "referrals") {
+      out.push(refPanel());
+      const exp = list.filter((j) => j.needs_exp), open = list.filter((j) => !j.needs_exp);
+      const other = open.filter((j) => j.category === "Other");
+      out.push(group(open.filter((j) => j.category !== "Other"), "Tech roles for freshers", "Any pay"));
+      if (other.length) out.push(group(other, "Other roles for freshers"));
+      if (exp.length) out.push(group(exp, "Asks for experience", "A year or more, or batches up to 2024 only"));
+    } else if (["walkin", "mnc", "germany"].includes(tab)) {
       const g = group(list, tab === "mnc" ? "Fresher openings at these companies" : tab === "walkin" ? "Walk-in drives" : "Visa-sponsored roles");
       if (tab === "mnc") g.id = "mnc-openings";
       out.push(g);
