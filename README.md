@@ -5,7 +5,7 @@ A self-updating radar of **fresher / entry-level tech jobs** (software, AI/ML, d
 It runs entirely on free GitHub features. No paid AI subscription is needed.
 
 - **Collector**: `scraper/radar.py` runs every day at 07:00 IST in GitHub Actions and writes `docs/data/jobs.json`.
-- **Website**: `docs/` is served by GitHub Pages. It shows tabs (Kochi, Trivandrum, Bangalore, Rest of India and remote, Walk-in drives, MNC India tracker, Germany visa), search, sorting, and **Applied** / **Delete** marks saved in your browser.
+- **Website**: `docs/` is served by GitHub Pages. It shows tabs (Kochi, Trivandrum, Bangalore, Rest of India and remote, Walk-in drives, MNC India tracker, Germany visa, Referrals), search, sorting, and **Applied** / **Delete** marks saved in your browser.
 
 ## Sources
 
@@ -49,6 +49,10 @@ Only the extracted job fields and their original apply links are saved. Email te
 ## Moving your Applied / Deleted marks
 
 Marks are stored in the browser. Use **Export marks** on one device and **Import marks** on another.
+
+## Referrals tab (private)
+
+Paste posts from a private referral group, or load a Telegram Desktop export (`result.json`), in the **Referrals** tab. They are read by `docs/referrals.js` and stored only in that browser. This repo and site are public, so never commit the posts. Each device needs its own paste.
 
 ## Keep it running
 
