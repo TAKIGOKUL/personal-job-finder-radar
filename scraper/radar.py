@@ -125,11 +125,57 @@ def fresher(title, text=""):
 KOCHI = re.compile(r"kochi|cochin|ernakulam|kakkanad|infopark|kalamassery|aluva|edappally|palarivattom|vyttila|kadavanthra|smart ?city", re.I)
 
 
+# ---------------------------------------------------------------- deadlines
+MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+MON = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+DL_LABEL = re.compile(r"(?:last date(?: to (?:apply|register))?|deadline|apply (?:by|before|on or before)|closing date|closes on|"
+                      r"registration (?:ends|closes|deadline)|walk[- ]?in(?: date| on)?|(?:hiring |recruitment )?drive(?: date| on)?|interview date)\W{0,3}(?:is|on)?\s*[:\-–]?\s*(.{4,40})", re.I)
+
+
+def to_date(s, ref=None):
+    """A date written the Indian way ("10th Dec", "December 10, 2026", "10/12/2026", "2026-12-10") → ISO, or None.
+    With no year, the next such date on or after about two months before ref. Dates far from ref are rejected."""
+    ref = ref or TODAY
+    s = str(s or "").lower().replace(",", " ")
+    d = m = y = None
+    if (x := re.search(r"\b(20\d\d)-(\d\d)-(\d\d)", s)):
+        y, m, d = map(int, x.groups())
+    elif (x := re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?[\s\-/.]*" + MON + r"(?:[\s\-/.']*(20\d\d)\b|[\-/.']+(\d\d)\b)?", s)):
+        d, m, y = int(x.group(1)), MONTHS.index(x.group(2)) + 1, x.group(3) or x.group(4)  # "10 Dec 10 AM" has no year
+    elif (x := re.search(r"\b" + MON + r"\s*(\d{1,2})(?:st|nd|rd|th)?\b(?:\s*(20\d\d))?", s)):
+        m, d, y = MONTHS.index(x.group(1)) + 1, int(x.group(2)), x.group(3)
+    elif (x := re.search(r"\b(\d{1,2})[/.\-](\d{1,2})[/.\-](20\d\d|\d\d)\b", s)):
+        d, m, y = int(x.group(1)), int(x.group(2)), x.group(3)
+    else:
+        return None
+    try:
+        if y is None:
+            out = dt.date(ref.year, m, d)
+            if out < ref - dt.timedelta(days=60):
+                out = out.replace(year=ref.year + 1)
+        else:
+            y = int(y)
+            out = dt.date(y + 2000 if y < 100 else y, m, d)
+    except ValueError:
+        return None
+    return out.isoformat() if ref - dt.timedelta(days=60) <= out <= ref + dt.timedelta(days=400) else None
+
+
+def deadline_in(text, ref=None):
+    for m in DL_LABEL.finditer(text or ""):
+        if (d := to_date(m.group(1), ref)):
+            return d
+    return None
+
+
 def make(title, company, location, url, source, posted=None, **kw):
     title, company = one_line(title, 140), one_line(company, 90)
     if not title or not company or not url or not str(url).startswith("http"):
         return None
     location = one_line(location or "India", 120) or "India"
+    if kw.get("deadline"):
+        ref = posted if isinstance(posted, dt.date) else (to_date(posted) and dt.date.fromisoformat(to_date(posted))) or TODAY
+        kw["deadline"] = to_date(kw["deadline"], ref)
     extra = kw.pop("extra", "")
     j = {
         "title": title,
@@ -401,7 +447,8 @@ def src_rss():
             cities = CITY.findall(title)
             j = make(role or title, company, ", ".join(dict.fromkeys(cities)) + ", India" if cities else "India", link,
                      f"{feed['name']} (verify on careers site)", posted,
-                     job_type="internship" if re.search("intern", title, re.I) else ("walk-in" if re.search(r"walk[- ]?in", title, re.I) else "full-time"))
+                     job_type="internship" if re.search("intern", title, re.I) else ("walk-in" if re.search(r"walk[- ]?in", title, re.I) else "full-time"),
+                     deadline=deadline_in(title + "\n" + clean(it.findtext("description") or ""), posted))
             if j:
                 out.append(j)
     return out
@@ -476,7 +523,8 @@ def src_telegram():
                 j = make(title, company, one_line(loc.group(1), 80) if loc else "India", links[0],
                          f"Telegram @{ch}", posted, experience_text=exp_text or None, salary_text=sal_text,
                          salary_min_monthly_inr=parse_salary(sal_text), extra=b[:300],
-                         job_type="walk-in" if re.search(r"walk[\s-]?in", b, re.I) else ("internship" if re.search(r"\bintern", title, re.I) else None))
+                         job_type="walk-in" if re.search(r"walk[\s-]?in", b, re.I) else ("internship" if re.search(r"\bintern", title, re.I) else None),
+                         deadline=deadline_in(b, posted))
                 if j:
                     out.append(j)
         time.sleep(1)
@@ -715,7 +763,7 @@ def src_gmail():
             j = make(x.get("title"), x.get("company"), x.get("location"), url,
                      (sender.group(1).title() if sender else "Email") + " alert", date,
                      salary_text=x.get("salary_text"), salary_min_monthly_inr=parse_salary(x.get("salary_text")),
-                     experience_text=x.get("experience_text"), job_type=x.get("job_type"), deadline=x.get("deadline"))
+                     experience_text=x.get("experience_text"), job_type=x.get("job_type"), deadline=x.get("deadline") or deadline_in(body, date))
             if j:
                 out.append(j)
         time.sleep(4)  # free Gemini tier rate limit
@@ -791,13 +839,15 @@ def main(only=None):
         stats[name] = {"ok": True, "found": len(found), "new": new, "secs": round(time.time() - t0)}
         log(f"  found {len(found)}, new {new}")
 
-    keep_days = CFG["keep_days_without_sighting"]
+    keep_days, post_days = CFG["keep_days_without_sighting"], CFG["undated_post_days"]
+    # One-off posts (Telegram, blogs, email alerts) are never "seen again" by a search, so without a deadline they get a fixed life.
+    one_off = re.compile(r"^Telegram @|\(verify on careers site\)$| alert$")
     kept = []
     for j in jobs.values():
         dl = j.get("deadline")
         try:
-            if dl and dt.date.fromisoformat(str(dl)[:10]) < TODAY - dt.timedelta(days=1):
-                continue
+            if dl and dt.date.fromisoformat(str(dl)[:10]) < TODAY:
+                continue  # the deadline day itself still shows, as "Last day"
         except ValueError:
             pass
         seen = j.get("last_seen") or j.get("first_seen") or j.get("posted_or_email_date") or TODAY.isoformat()
@@ -808,6 +858,12 @@ def main(only=None):
             pass
         if j.get("category") == "Other" or j.get("is_fresher") is False:
             continue
+        posted = str(j.get("posted_or_email_date") or j.get("first_seen") or "")[:10]
+        try:
+            if not dl and one_off.search(j.get("source", "")) and (TODAY - dt.date.fromisoformat(posted)).days > post_days:
+                continue
+        except ValueError:
+            pass
         kept.append(j)
     kept.sort(key=lambda j: (j.get("first_seen", ""), j.get("posted_or_email_date", "")), reverse=True)
     prev_stats = prev.get("sources", {})

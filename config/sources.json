@@ -88,5 +88,6 @@
       "india": "India"
     }
   },
-  "keep_days_without_sighting": 21
+  "keep_days_without_sighting": 21,
+  "undated_post_days": 30
 }
