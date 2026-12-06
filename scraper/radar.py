@@ -468,6 +468,8 @@ def src_telegram():
                     continue
                 title = title or "Fresher opening"
                 loc = F_LOC.search(b)
+                if not loc and (place := CITY.search(b) or KOCHI.search(b) or re.search(r"technopark|kazhakoottam|tidel park|ambattur|guindy|sholinganallur|whitefield|electronic city", b, re.I)):
+                    loc = re.match(r"(.+)", place.group(0))
                 batch = F_BATCH.search(b) or re.search(r"for ((?:20\d\d,?\s*(?:&|and)?\s*)+)\s*(?:gr[a]?ds|graduates|batch)", b, re.I)
                 exp = F_EXP.search(b)
                 sal = F_SAL.search(b)
@@ -530,7 +532,7 @@ def src_technopark():
 
 
 # "Trainee" and "apprentice" also cover plenty of non-IT work on the big job boards
-NOT_IT = re.compile(r"\b(civil|mechanical|electrical|chemical|production|structures|tax|pricing|audit|legal|trainer|tutor|curriculum|sales|business development|product management|content|seo|tele ?caller|solar|welder|quality control|diploma|unpaid)\b", re.I)
+NOT_IT = re.compile(r"\b(non[- ]?technical|civil|mechanical|electrical|chemical|production|structures|tax|pricing|audit|legal|trainer|tutor|curriculum|sales|business development|product management|content|seo|tele ?caller|solar|welder|quality control|diploma|unpaid)\b", re.I)
 
 
 def src_unstop():
@@ -583,7 +585,8 @@ def src_unstop():
 # A job link reads /job/<title>-<company>-<city>-<id>, so title, company and city come from the link itself.
 FI_FRESH = re.compile(r"\b(intern|internship|trainee|freshers?|graduate|entry level|junior|jr|apprentice|engineer i|developer i|analyst i|associate (software|data|ai|ml|cloud|devops|qa)|associate (engineer|developer))\b")
 # Last word of a job title, plus the subject words that may follow it ("engineer i software development")
-FI_ROLE = {"intern", "internship", "trainee", "fresher", "freshers", "apprentice", "engineer", "developer", "analyst", "scientist", "programmer", "tester", "administrator", "associate", "sde"}
+FI_WALK = re.compile(r"(?:^|-)walk-?in(?:-|$)")
+FI_ROLE = {"walkin", "intern", "internship", "trainee", "fresher", "freshers", "apprentice", "engineer", "developer", "analyst", "scientist", "programmer", "tester", "administrator", "associate", "sde"}
 FI_TAIL = {"i", "l1", "1", "software", "development", "developer", "engineering", "engineer", "devops", "cloud", "data", "analytics", "automation", "testing", "qa", "ai", "ml", "genai", "web", "full", "stack",
            "fullstack", "frontend", "backend", "front", "back", "end", "java", "python", "react", "js", "net", "dot", "node", "angular", "php", "android", "ios", "mobile", "flutter", "sql", "aws", "azure", "gcp",
            "embedded", "platform", "machine", "learning", "and", "with", "for", "in", "at", "2025", "2026", "2027", "batch", "remote", "get", "pget", "r", "d"}
@@ -616,6 +619,39 @@ def fi_split(words, companies, places):
     return (title, company) if title and company else None
 
 
+def src_shine():
+    """Shine's public walk-in search pages (allowed by its robots.txt), one per city in config/sources.json."""
+    cfg, out, pages, seen = CFG["shine_walkin"], [], 0, set()
+    for city, slug in cfg["cities"].items():
+        for kw in cfg["keywords"]:
+            t = fetch(f"https://www.shine.com/job-search/walk-in-{kw}-jobs-in-{slug}", tries=1)
+            time.sleep(1.5)
+            if not t:
+                continue
+            pages += 1
+            for card in re.findall(r'itemProp="itemListElement".*?(?=itemProp="itemListElement"|</main>|$)', t, re.S):
+                url = re.search(r'itemProp="url" content="(https://www\.shine\.com/jobs/[^"]+)"', card)
+                title = re.search(r'itemProp="name"><a [^>]*>(.*?)</a>', card, re.S)
+                comp = re.search(r'result-card_company[^"]*">(.*?)<', card)
+                meta = [clean(m) for m in re.findall(r'result-card_meta-text[^"]*">(.*?)</span>', card, re.S)]
+                if not (url and title and comp) or url.group(1) in seen or not re.search(r"walk", title.group(1), re.I) or NOT_IT.search(title.group(1)):
+                    continue  # search pages mix in ordinary listings; keep only walk-ins
+                seen.add(url.group(1))
+                exp = next((m for m in meta if re.search(r"yrs?|year|fresher", m, re.I)), "")
+                pay = next((m for m in meta if re.search(r"₹|lakh|lpa|disclosed", m, re.I)), "")
+                loc = next((m for m in meta if m not in (exp, pay)), city)
+                first = re.match(r"\s*(\d+)", exp)
+                j = make(re.sub(r"^\s*walk\s*-?\s*in\s*(drive|interview)?\s*[-:–|]*\s*(for\s+)?", "", clean(title.group(1)), flags=re.I) or clean(title.group(1)),
+                         clean(comp.group(1)), f"{loc}, India", url.group(1), "Shine", None, job_type="walk-in", experience_text=exp or None,
+                         salary_text=pay if pay and "disclosed" not in pay.lower() else None, salary_min_monthly_inr=parse_salary(pay),
+                         is_fresher=(True if int(first.group(1)) == 0 else None if int(first.group(1)) == 1 else False) if first else "auto")
+                if j:
+                    out.append(j)
+    if not pages:
+        raise RuntimeError("no pages loaded")
+    return out
+
+
 def src_foundit():
     cfg, base = CFG["foundit"], "https://www.foundit.in/xmlsitemap/"
     maps = re.findall(r"<loc>\s*(\S+?)\s*</loc>", fetch(base + "sitemap-index.xml") or "")
@@ -638,19 +674,23 @@ def src_foundit():
     out, per_company, seen = [], {}, set()
     for jid, (slug, day) in sorted(rows.items(), reverse=True):
         # Ids rise over time. A recent date on a much older id is an old posting that was only touched again.
-        if day < oldest or jid < newest - cfg["max_id_age"] or not FI_FRESH.search(slug.replace("-", " ")):
+        if day < oldest or jid < newest - cfg["max_id_age"] or not (FI_FRESH.search(slug.replace("-", " ")) or FI_WALK.search(slug)):
             continue
         city = next(((s, name) for s, name in cities if slug.endswith("-" + s)), None)
         parts = city and fi_split([w for w in slug[: -len(city[0]) - 1].split("-") if w and w != "amp"], companies, places)
         if not parts:
             continue
         title, company = fi_name(parts[0]), fi_name(parts[1])
+        walk = bool(FI_WALK.search(slug))
+        if walk:  # "walk-in-drive-for-python-developer" → "Python Developer"
+            title = re.sub(r"^(?:Urgent )?(?:Mega )?Walk ?in(?: Drive| Interview)?(?: for| on)?\s*", "", title, flags=re.I) or title
         if re.fullmatch(r"(graduate )?(apprentice|trainee|intern)( trainee)?", title, re.I) or NOT_IT.search(title):
             continue  # the link gives no sign that it is a tech role
-        if not FI_FRESH.search(title.lower()) or (title, company) in seen or per_company.get(company, 0) >= cfg["max_per_company"]:
+        if not (walk or FI_FRESH.search(title.lower())) or (title, company) in seen or per_company.get(company, 0) >= cfg["max_per_company"]:
             continue
-        j = make(title, company, city[1], f"https://www.foundit.in/job/{slug}-{jid}", "Foundit", day, is_fresher=True)
-        if j and j["category"] != "Other" and j["is_fresher"]:
+        j = make(title, company, city[1], f"https://www.foundit.in/job/{slug}-{jid}", "Foundit", day,
+                 is_fresher=True if FI_FRESH.search(slug.replace("-", " ")) else "auto", job_type="walk-in" if walk else None)
+        if j and j["category"] != "Other" and j.get("is_fresher") is not False:
             seen.add((title, company))
             per_company[company] = per_company.get(company, 0) + 1
             out.append(j)
@@ -746,7 +786,7 @@ SOURCES = [
     ("LinkedIn", src_linkedin), ("Google Careers", src_google), ("Amazon Jobs", src_amazon),
     ("Microsoft Careers", src_microsoft), ("Workday careers (Adobe, NVIDIA, Intel, Salesforce)", src_workday),
     ("Telegram channels", src_telegram), ("Fresher job blogs (RSS)", src_rss), ("Infopark", src_infopark),
-    ("Technopark", src_technopark), ("Unstop", src_unstop), ("Foundit", src_foundit),
+    ("Technopark", src_technopark), ("Unstop", src_unstop), ("Foundit", src_foundit), ("Shine walk-ins", src_shine),
     ("Arbeitnow (Germany visa)", src_arbeitnow), ("Remotive", src_remotive),
     ("Gmail alerts", src_gmail),
 ]
