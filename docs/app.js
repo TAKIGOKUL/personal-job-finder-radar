@@ -504,17 +504,23 @@
     $("#tab-title").textContent = meta.label;
     $("#tab-lede").textContent = meta.lede;
 
-    const list = base.filter(inView).sort(SORTS[sort] || SORTS["salary-desc"]);
-    const soon = list.filter((j) => { const d = parseDate(j.deadline); return d && (d - today()) / DAY_MS <= 3; }).length;
-    $("#tab-sum").textContent = plural(list.length, ui.view === "open" ? "role" : ui.view + " role") + (soon && ui.view === "open" ? ", " + soon + " closing within 3 days" : "") + ".";
+    const all = base.filter(inView).sort(SORTS[sort] || SORTS["salary-desc"]);
+    const closingSoon = (j) => { const d = parseDate(j.deadline); return !!d && (d - today()) / DAY_MS <= 3; };
+    // Open roles closing within 3 days (today included) get their own group at the top, so they are not missed.
+    const closing = ui.view === "open" ? all.filter(closingSoon).sort(SORTS.deadline) : [];
+    const list = all.filter((j) => !closing.includes(j));
+    $("#tab-sum").textContent = plural(all.length, ui.view === "open" ? "role" : ui.view + " role") + (closing.length ? ", " + closing.length + " closing within 3 days" : "") + ".";
+    const closingGroup = () => closing.length ? group(closing, "Closing within 3 days", "Soonest first. Apply before they go.") : null;
 
     const out = [];
     if (tab === "mnc") out.push(trackerSection(mncJobs()));
     if (tab === "germany") out.push(el("p", { class: "callout" },
       "Most of these employers hire non-EU graduates on the EU Blue Card, which has a minimum salary. Check the current threshold and German-language needs on ",
       el("a", { href: "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card", target: "_blank", rel: "noopener noreferrer", text: "Make it in Germany" }), " before you apply."));
+    if (tab !== "referrals" && closing.length) out.push(closingGroup());
     if (tab === "referrals") {
       out.push(refPanel());
+      if (closing.length) out.push(closingGroup());
       const exp = list.filter((j) => j.needs_exp), open = list.filter((j) => !j.needs_exp);
       const other = open.filter((j) => j.category === "Other");
       out.push(group(open.filter((j) => j.category !== "Other"), "Tech roles for freshers", "Any pay"));
