@@ -26,7 +26,7 @@ It runs entirely on free GitHub features. No paid AI subscription is needed.
 
 Each source is independent: if one is blocked on a given day, the rest still update. The site's "Sources checked" panel shows each one's status.
 
-Jobs disappear when their deadline passes, or after 21 days without being seen again. Non-tech roles and roles that are clearly senior are filtered out.
+Jobs disappear the day after their deadline. Deadlines come from the job boards, or from lines like “Last date: 10th Dec” in Telegram, blog and email posts. Posts with no deadline disappear 30 days after they were posted, and other jobs after 21 days without being seen again. Non-tech roles and roles that are clearly senior are filtered out.
 
 ## Refresh
 

@@ -70,4 +70,13 @@ test("reads a Telegram Desktop export, with its dates", () => {
   assert.deepStrictEqual([out[0].first_seen, out[0].apply_url, out[0].category], ["2026-11-30", "https://example.com/a", "AI/ML"]);
 });
 
+test("reads deadlines like the scraper does", () => {
+  const { toDate } = require("../docs/referrals.js");
+  for (const [text, want] of [["10th December 2026", "2026-12-10"], ["10 Dec", "2026-12-10"], ["Dec 10th", "2026-12-10"], ["10/12/2026", "2026-12-10"],
+    ["5 Jan", "2027-01-05"], ["12th Dec, 10 AM", "2026-12-12"], ["10-Dec-26", "2026-12-10"], ["2 Dec", "2026-12-02"], ["31 Feb", null], ["ASAP", null]]) assert.strictEqual(toDate(text, "2026-12-07"), want, text);
+  const [p] = parse("Company - Example Labs\nRole - QA Intern\nLast Date: 15th Dec\nHow to Apply:\nhttps://x.example", "2026-12-07");
+  assert.strictEqual(p.deadline, "2026-12-15");
+  assert.strictEqual(parse(PASTE, "2026-12-07")[0].deadline, null);
+});
+
 test("ignores text with no posts", () => assert.deepStrictEqual(parse("hello", "2026-12-03"), []));

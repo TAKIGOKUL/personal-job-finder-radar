@@ -25,6 +25,30 @@
     return /year|annum|p\.?a\b/i.test(text) ? Math.round(v / 12) : Math.round(v);
   }
 
+  /* Same rules as to_date() in scraper/radar.py: Indian day-first dates, a missing year means the next such date. */
+  const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const MON = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?";
+  const DL_LABEL = /(?:last date(?: to (?:apply|register))?|deadline|apply (?:by|before|on or before)|closing date|closes on|registration (?:ends|closes|deadline)|walk[- ]?in(?: date| on)?|(?:hiring |recruitment )?drive(?: date| on)?|interview date)\W{0,3}(?:is|on)?\s*[:\-–]?\s*(.{4,40})/gi;
+  function toDate(s, ref) {
+    s = String(s || "").toLowerCase().replace(/,/g, " ");
+    const r = new Date(ref + "T00:00:00Z");
+    let d, m, y, x;
+    if ((x = /\b(20\d\d)-(\d\d)-(\d\d)/.exec(s))) [y, m, d] = [+x[1], +x[2], +x[3]];
+    else if ((x = new RegExp("\\b(\\d{1,2})(?:st|nd|rd|th)?[\\s\\-/.]*" + MON + "(?:[\\s\\-/.']*(20\\d\\d)\\b|[\\-/.']+(\\d\\d)\\b)?").exec(s))) [d, m, y] = [+x[1], MONTHS.indexOf(x[2]) + 1, x[3] || x[4]]; // "10 Dec 10 AM" has no year
+    else if ((x = new RegExp("\\b" + MON + "\\s*(\\d{1,2})(?:st|nd|rd|th)?\\b(?:\\s*(20\\d\\d))?").exec(s))) [m, d, y] = [MONTHS.indexOf(x[1]) + 1, +x[2], x[3]];
+    else if ((x = /\b(\d{1,2})[/.\-](\d{1,2})[/.\-](20\d\d|\d\d)\b/.exec(s))) [d, m, y] = [+x[1], +x[2], x[3]];
+    else return null;
+    const make = (yy) => { const t = new Date(Date.UTC(yy, m - 1, d)); return t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t : null; };
+    let out;
+    if (y == null) { out = make(r.getUTCFullYear()); if (out && out < r - 60 * 864e5) out = make(r.getUTCFullYear() + 1); }
+    else out = make(+y < 100 ? +y + 2000 : +y);
+    return out && out >= r - 60 * 864e5 && out <= +r + 400 * 864e5 ? out.toISOString().slice(0, 10) : null;
+  }
+  function deadlineIn(text, ref) {
+    for (const m of String(text || "").matchAll(DL_LABEL)) { const d = toDate(m[1], ref); if (d) return d; }
+    return null;
+  }
+
   /* True when the post asks for a year or more of experience, or is only for batches of 2024 and earlier. */
   function wantsExperience(text, batch) {
     if (/\bfreshers?\b/i.test(text)) return false;
@@ -61,6 +85,7 @@
       experience_text: batch ? "Batch " + batch.replace(/\s*\/\s*/g, "/") : "",
       salary_text: money ? money[2].trim().replace(/^(?=\d)/, "₹") : "", salary_min_monthly_inr: money ? pay(money[2]) : null,
       job_type: intern ? "Internship" : "", apply_url: url, apply_email: mail, apply_subject: subject || "",
+      deadline: deadlineIn(block, date),
       details, needs_exp: wantsExperience(details, batch), first_seen: date, source: "Referral group", referral: true,
     };
   }
@@ -80,6 +105,6 @@
     return data.messages.flatMap((m) => parseText(flat(m.text), String(m.date || today).slice(0, 10)));
   }
 
-  root.Referrals = { parse };
-  if (typeof module !== "undefined") module.exports = { parse };
+  root.Referrals = { parse, toDate };
+  if (typeof module !== "undefined") module.exports = { parse, toDate };
 })(typeof window !== "undefined" ? window : globalThis);

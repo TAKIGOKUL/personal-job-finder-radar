@@ -15,7 +15,7 @@
     { id: "walkin", label: "Walk-in drives", lede: "Walk-in interviews and hiring drives in Kerala, Chennai / Tamil Nadu and Bangalore. Low or unlisted pay is kept here so you can judge each drive." },
     { id: "mnc", label: "Big companies", lede: "The biggest IT employers hiring freshers in India: their programs, where each stands, and the openings found so far." },
     { id: "germany", label: "Germany (visa)", lede: "Tech roles in Germany whose employers offer visa sponsorship, mostly through the EU Blue Card." },
-    { id: "referrals", label: "Referrals", lede: "Posts from your private referral group. They are kept in this browser only, so nobody else who opens this site sees them." },
+    { id: "referrals", label: "Referrals", lede: "Posts from your private referral group, kept in this browser only. Each is hidden after its deadline, or 30 days after you add it if it has none." },
   ];
 
   /* ---------- storage (never required) ---------- */
@@ -201,7 +201,12 @@
   /* ---------- referrals: private posts, kept in this browser only ---------- */
   let refs = store.get("refs", []);
   if (!Array.isArray(refs)) refs = [];
-  const refJobs = () => refs.map((j) => Object.assign({}, j, { live: Date.now() - Date.parse(j.first_seen) < 3 * DAY_MS }));
+  const REF_DAYS = 30; // a referral with no deadline is hidden this many days after it was added
+  const refExpired = (j) => {
+    const dl = parseDate(j.deadline), added = parseDate(j.first_seen);
+    return dl ? dl < today() : !!added && (today() - added) / DAY_MS > REF_DAYS;
+  };
+  const refJobs = () => refs.filter((j) => !refExpired(j)).map((j) => Object.assign({}, j, { live: Date.now() - Date.parse(j.first_seen) < 3 * DAY_MS }));
   function saveRefs(next) {
     try { localStorage.setItem("jr.refs", JSON.stringify(next)); } catch (e) { return false; }
     refs = next;
@@ -499,22 +504,39 @@
     $("#tab-title").textContent = meta.label;
     $("#tab-lede").textContent = meta.lede;
 
-    const list = base.filter(inView).sort(SORTS[sort] || SORTS["salary-desc"]);
-    const soon = list.filter((j) => { const d = parseDate(j.deadline); return d && (d - today()) / DAY_MS <= 3; }).length;
-    $("#tab-sum").textContent = plural(list.length, ui.view === "open" ? "role" : ui.view + " role") + (soon && ui.view === "open" ? ", " + soon + " closing within 3 days" : "") + ".";
+    const all = base.filter(inView).sort(SORTS[sort] || SORTS["salary-desc"]);
+    const closingSoon = (j) => { const d = parseDate(j.deadline); return !!d && (d - today()) / DAY_MS <= 3; };
+    // Open roles closing within 3 days (today included) get their own group at the top, so they are not missed.
+    const closing = ui.view === "open" ? all.filter(closingSoon).sort(SORTS.deadline) : [];
+    const list = all.filter((j) => !closing.includes(j));
+    $("#tab-sum").textContent = plural(all.length, ui.view === "open" ? "role" : ui.view + " role") + (closing.length ? ", " + closing.length + " closing within 3 days" : "") + ".";
+    const closingGroup = () => closing.length ? group(closing, "Closing within 3 days", "Soonest first. Apply before they go.") : null;
 
     const out = [];
     if (tab === "mnc") out.push(trackerSection(mncJobs()));
     if (tab === "germany") out.push(el("p", { class: "callout" },
       "Most of these employers hire non-EU graduates on the EU Blue Card, which has a minimum salary. Check the current threshold and German-language needs on ",
       el("a", { href: "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card", target: "_blank", rel: "noopener noreferrer", text: "Make it in Germany" }), " before you apply."));
+    if (tab !== "referrals" && closing.length) out.push(closingGroup());
     if (tab === "referrals") {
       out.push(refPanel());
+      if (closing.length) out.push(closingGroup());
       const exp = list.filter((j) => j.needs_exp), open = list.filter((j) => !j.needs_exp);
       const other = open.filter((j) => j.category === "Other");
       out.push(group(open.filter((j) => j.category !== "Other"), "Tech roles for freshers", "Any pay"));
       if (other.length) out.push(group(other, "Other roles for freshers"));
       if (exp.length) out.push(group(exp, "Asks for experience", "A year or more, or batches up to 2024 only"));
+      const gone = refs.filter(refExpired);
+      if (gone.length) {
+        const rm = el("button", { type: "button", class: "linkish", id: "ref-prune", text: "Remove them" });
+        rm.addEventListener("click", () => {
+          const before = refs;
+          if (!saveRefs(refs.filter((j) => !refExpired(j)))) return;
+          render();
+          toast("Removed " + plural(gone.length, "closed referral") + ".", () => { saveRefs(before); render(); });
+        });
+        out.push(el("p", { class: "ref-gone" }, plural(gone.length, "referral") + " hidden: past the deadline, or added over " + REF_DAYS + " days ago with no deadline. ", rm));
+      }
     } else if (["walkin", "mnc", "germany"].includes(tab)) {
       const g = group(list, tab === "mnc" ? "Fresher openings at these companies" : tab === "walkin" ? "Walk-in drives" : "Visa-sponsored roles");
       if (tab === "mnc") g.id = "mnc-openings";
