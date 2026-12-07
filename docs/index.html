@@ -71,6 +71,12 @@ svg{width:16px;height:16px;flex:none}
 #src-list b{font-weight:600;white-space:nowrap}
 #src-list .ok b{color:var(--leaf)} #src-list .bad b{color:var(--danger)} #src-list .zero b,#src-list .off b{color:var(--slate);font-weight:500}
 .pop-row{display:flex;gap:8px;flex-wrap:wrap}
+.scope .pop-body .btn{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.scope .pop-body .btn:hover{border-color:var(--slate);background:var(--fog)}
+.pop-body hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.sync-dot{display:none;width:8px;height:8px;border-radius:50%;margin-right:-1px}
+#sync-pop[data-state="ok"] .sync-dot{display:inline-block;background:#3DD68C}
+#sync-pop[data-state="bad"] .sync-dot{display:inline-block;background:#FF8A7A}
 
 .dial{width:240px;height:240px;color:var(--scope-glow)}
 .dial .ring{fill:none;stroke:var(--scope-line);stroke-width:1}
@@ -265,10 +271,19 @@ select{padding:9px 10px;border:1px solid var(--line);border-radius:var(--r);back
             <ul id="src-list"></ul>
           </div>
         </details>
-        <details class="pop">
-          <summary class="btn">Your marks <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <details class="pop" id="sync-pop">
+          <summary class="btn"><i class="sync-dot" aria-hidden="true"></i><span id="sync-label">Your marks</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="pop-body">
-            <p>Applied and Deleted marks are kept in this browser. Save a backup to move them to your phone or another laptop.</p>
+            <div id="sync-box" hidden>
+              <p id="sync-status">Checking sign-in…</p>
+              <div class="pop-row">
+                <button type="button" class="btn" id="sync-in">Sign in with Google</button>
+                <button type="button" class="btn" id="sync-now" hidden>Sync now</button>
+                <button type="button" class="btn" id="sync-out" hidden>Sign out</button>
+              </div>
+              <hr>
+            </div>
+            <p>Applied and Deleted marks are kept in this browser. Save a backup file to keep a copy or move them without signing in.</p>
             <div class="pop-row">
               <button type="button" class="btn" id="marks-export">Save backup</button>
               <label class="btn filebtn" tabindex="0">Load backup<input type="file" id="marks-import" accept="application/json,.json"></label>
@@ -311,6 +326,8 @@ select{padding:9px 10px;border:1px solid var(--line);border-radius:var(--r);back
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
+<script src="sync-config.js"></script>
+<script src="sync.js"></script>
 <script src="referrals.js"></script>
 <script>
 (function(){

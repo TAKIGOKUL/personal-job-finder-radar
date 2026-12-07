@@ -1,5 +1,5 @@
 /* Personal Job Finder Radar: renders docs/data/jobs.json (rebuilt daily by a scheduled workflow).
-   Applied / Deleted marks live in this browser; Export / Import moves them between devices. */
+   Applied / Deleted marks and referrals live in this browser, and sync across devices when signed in (sync.js). */
 (function () {
   "use strict";
 
@@ -15,7 +15,7 @@
     { id: "walkin", label: "Walk-in drives", lede: "Walk-in interviews and hiring drives in Kerala, Chennai / Tamil Nadu and Bangalore. Low or unlisted pay is kept here so you can judge each drive." },
     { id: "mnc", label: "Big companies", lede: "The biggest IT employers hiring freshers in India: their programs, where each stands, and the openings found so far." },
     { id: "germany", label: "Germany (visa)", lede: "Tech roles in Germany whose employers offer visa sponsorship, mostly through the EU Blue Card." },
-    { id: "referrals", label: "Referrals", lede: "Posts from your private referral group, kept in this browser only. Each is hidden after its deadline, or 30 days after you add it if it has none." },
+    { id: "referrals", label: "Referrals", lede: "Posts from your private referral group, kept in this browser and, when you sign in, in your own account. Each is hidden after its deadline, or 30 days after you add it if it has none." },
   ];
 
   /* ---------- storage (never required) ---------- */
@@ -155,11 +155,27 @@
   function isMnc(j) { return !!mncOf(j) && inIndia(j) && TECH.includes(j.category) && j.is_fresher !== false && notExpired(j); }
   function mncJobs() { return mergedJobs().filter(isMnc); }
 
-  /* ---------- applied / deleted marks (this browser) ---------- */
+  /* ---------- applied / deleted marks (this browser, synced when signed in) ---------- */
   const marks = new Map(Object.entries(store.get("marks", {})));
+  const strip = (o) => { const c = Object.assign({}, o); delete c.at; return JSON.stringify(c); };
+  const markSnap = new Map([...marks].map(([id, m]) => [id, strip(m)]));
   const markId = (k) => { let h = 2166136261; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619); } return "m" + (h >>> 0).toString(36) + k.length.toString(36); };
   const markOf = (j) => marks.get(markId(key(j))) || {};
-  function saveMarks() { store.set("marks", Object.fromEntries(marks)); }
+  /* Every mark that changed since the last save gets a fresh time, so the newest change wins when devices sync.
+     A cleared mark stays as { at } so the change reaches other devices too. */
+  function saveMarks() {
+    const now = new Date().toISOString();
+    for (const id of new Set([...marks.keys(), ...markSnap.keys()])) {
+      const m = marks.get(id);
+      if (m && strip(m) === markSnap.get(id)) continue;
+      if (!m && markSnap.get(id) === "{}") continue;
+      const next = Object.assign({}, m || {}, { at: now });
+      marks.set(id, next);
+      markSnap.set(id, strip(next));
+    }
+    store.set("marks", Object.fromEntries(marks));
+    scheduleSync();
+  }
   function setMark(j, patch, quiet) {
     const id = markId(key(j));
     const before = marks.has(id) ? Object.assign({}, marks.get(id)) : null;
@@ -198,9 +214,11 @@
   }
   function allJobs() { return mergedJobs().filter(eligible); }
 
-  /* ---------- referrals: private posts, kept in this browser only ---------- */
+  /* ---------- referrals: private posts, kept in this browser and synced to your own account when signed in ---------- */
   let refs = store.get("refs", []);
   if (!Array.isArray(refs)) refs = [];
+  const refGone = new Map(Object.entries(store.get("refsGone", {}))); // key → when it was removed
+  let refSnap = new Map(refs.map((j) => [key(j), strip(j)]));
   const REF_DAYS = 30; // a referral with no deadline is hidden this many days after it was added
   const refExpired = (j) => {
     const dl = parseDate(j.deadline), added = parseDate(j.first_seen);
@@ -208,9 +226,93 @@
   };
   const refJobs = () => refs.filter((j) => !refExpired(j)).map((j) => Object.assign({}, j, { live: Date.now() - Date.parse(j.first_seen) < 3 * DAY_MS }));
   function saveRefs(next) {
+    const now = new Date().toISOString(), keys = new Set(next.map(key));
+    next = next.map((j) => refSnap.get(key(j)) === strip(j) ? j : Object.assign({}, j, { at: now }));
     try { localStorage.setItem("jr.refs", JSON.stringify(next)); } catch (e) { return false; }
+    for (const k of refSnap.keys()) if (!keys.has(k)) refGone.set(k, now);
+    for (const k of keys) refGone.delete(k);
+    store.set("refsGone", Object.fromEntries(refGone));
     refs = next;
+    refSnap = new Map(refs.map((j) => [key(j), strip(j)]));
+    scheduleSync();
     return true;
+  }
+
+  /* ---------- cloud sync: merge this browser with the signed-in account; the newest change to each item wins ---------- */
+  const CS = window.CloudSync && window.CloudSync.configured ? window.CloudSync : null;
+  const sync = { busy: false, again: false, last: 0, error: "", timer: 0 };
+  function scheduleSync() {
+    if (!CS || !CS.user()) return;
+    clearTimeout(sync.timer);
+    sync.timer = setTimeout(syncNow, 1200);
+  }
+  async function syncNow() {
+    if (!CS || !CS.user()) return;
+    if (sync.busy) { sync.again = true; return; }
+    sync.busy = true; sync.error = ""; renderSync();
+    try {
+      const rows = await CS.pull();
+      const remote = { mark: new Map(), referral: new Map() };
+      rows.forEach((r) => { if (remote[r.kind]) remote[r.kind].set(r.id, r.data || {}); });
+      const newer = (a, b) => String(a || "") > String(b || "");
+      const up = [];
+      let changed = false;
+      for (const [id, d] of remote.mark) {
+        const l = marks.get(id);
+        if (!l || newer(d.at, l.at)) { marks.set(id, d); markSnap.set(id, strip(d)); changed = true; }
+      }
+      for (const [id, m] of marks) { const d = remote.mark.get(id); if (!d || newer(m.at, d.at)) up.push({ kind: "mark", id, data: m }); }
+      const live = new Map(refs.map((j) => [key(j), j]));
+      for (const [id, d] of remote.referral) {
+        const l = live.get(id), gone = refGone.get(id);
+        if ((!l && !gone) || newer(d.at, l ? l.at : gone)) {
+          if (d.removed) { if (l) changed = true; live.delete(id); refGone.set(id, d.at || ""); }
+          else { live.set(id, d); refGone.delete(id); changed = true; }
+        }
+      }
+      for (const [id, j] of live) { const d = remote.referral.get(id); if (!d || newer(j.at, d.at)) up.push({ kind: "referral", id, data: j }); }
+      for (const [id, at] of refGone) { const d = remote.referral.get(id); if (d && !d.removed && newer(at, d.at)) up.push({ kind: "referral", id, data: { removed: true, at } }); }
+      if (changed) {
+        refs = [...live.values()];
+        refSnap = new Map(refs.map((j) => [key(j), strip(j)]));
+        store.set("refs", refs); store.set("refsGone", Object.fromEntries(refGone)); store.set("marks", Object.fromEntries(marks));
+        render();
+      }
+      if (up.length) await CS.push(up);
+      sync.last = Date.now();
+    } catch (e) {
+      sync.error = (e && e.message) || "unknown error";
+    } finally {
+      sync.busy = false;
+      renderSync();
+      if (sync.again) { sync.again = false; scheduleSync(); }
+    }
+  }
+  function renderSync() {
+    const box = $("#sync-box");
+    if (!box) return;
+    box.hidden = !CS;
+    if (!CS) return;
+    const u = CS.user();
+    $("#sync-in").hidden = !!u;
+    $("#sync-now").hidden = $("#sync-out").hidden = !u;
+    $("#sync-now").disabled = sync.busy;
+    $("#sync-label").textContent = u ? (sync.error ? "Sync failed" : "Synced") : "Your marks";
+    $("#sync-pop").dataset.state = u ? (sync.error ? "bad" : "ok") : "";
+    $("#sync-status").textContent = !u
+      ? "Sign in with Google to keep Applied, Deleted and your referrals the same on every device."
+      : "Signed in as " + (u.email || "you") + ". " + (sync.busy ? "Syncing…" : sync.error ? "Last sync failed (" + sync.error + "). It retries on its own." : sync.last ? "Synced " + ago(sync.last) + "." : "");
+  }
+  function initSync() {
+    if (!CS) return;
+    $("#sync-in").addEventListener("click", () => CS.signIn().catch((e) => toast("Couldn’t start Google sign-in: " + e.message, null, "warn")));
+    $("#sync-out").addEventListener("click", async () => { await CS.signOut(); toast("Signed out. Marks and referrals stay in this browser."); });
+    $("#sync-now").addEventListener("click", syncNow);
+    CS.onChange((u) => { renderSync(); if (u) syncNow(); });
+    CS.ready.then(() => { renderSync(); if (CS.user()) syncNow(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - sync.last > 30000) syncNow(); });
+    setInterval(() => { if (!document.hidden) syncNow(); }, 120000);
+    renderSync();
   }
   function addRefs(text) {
     const d = new Date(), p2 = (n) => String(n).padStart(2, "0");
@@ -559,10 +661,10 @@
     const repo = pages && seg ? seg : "personal-job-finder-radar";
     $("#refresh").href = `https://github.com/${owner}/${repo}/actions/workflows/refresh.yml`;
     $("#marks-export").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(Object.fromEntries(marks), null, 1)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(Object.fromEntries([...marks].filter(([, m]) => m.applied || m.deleted)), null, 1)], { type: "application/json" });
       const a = el("a", { href: URL.createObjectURL(blob), download: "job-radar-marks.json" });
       document.body.append(a); a.click(); a.remove();
-      toast("Saved " + plural(marks.size, "mark") + " to job-radar-marks.json");
+      toast("Saved " + plural([...marks.values()].filter((m) => m.applied || m.deleted).length, "mark") + " to job-radar-marks.json");
     });
     $("#marks-import").addEventListener("change", async (e) => {
       const f = e.target.files && e.target.files[0];
@@ -590,6 +692,7 @@
   }
 
   initControls();
+  initSync();
   renderSources();
   renderRadar(allJobs());
   render();
