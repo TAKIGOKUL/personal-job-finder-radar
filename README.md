@@ -19,6 +19,7 @@ It runs entirely on free GitHub features. No paid AI subscription is needed.
 | Infopark, Technopark | Kerala IT park openings, including walk-ins and deadlines | Official job boards |
 | Unstop | Open jobs and internships for freshers and students, with pay and deadlines | Public listing API |
 | Foundit | Fresher, trainee, junior and intern tech roles from the last 14 days in the cities in `config/sources.json` | Its public job sitemaps; title and company are read from the job link |
+| Shine | Walk-in drives in Chennai, Bengaluru, Kochi, Thiruvananthapuram and Coimbatore | Its public walk-in search pages |
 | Arbeitnow | Germany jobs with visa sponsorship | Public API |
 | Remotive | Remote junior roles open to India | Public API |
 | Gmail (optional) | Your job-alert emails (Indeed, LinkedIn, Naukri, Wellfound…) | Gmail API + Gemini free tier, see below |

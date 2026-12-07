@@ -31,11 +31,13 @@
     "jobs_and_internships_updates",
     "techuprise_updates",
     "fresherearth",
-    "offcampus_phodenge"
+    "offcampus_phodenge",
+    "chennai_jobs"
   ],
   "rss_feeds": [
     {"name": "OffCampusJobs4u", "url": "https://offcampusjobs4u.com/feed/"},
-    {"name": "Freshershunt", "url": "https://freshershunt.in/feed/"}
+    {"name": "Freshershunt", "url": "https://freshershunt.in/feed/"},
+    {"name": "FreshersNow", "url": "https://www.freshersnow.com/feed/"}
   ],
   "amazon_queries": ["software development engineer", "intern", "university graduate", "data engineer", "machine learning", "support engineer"],
   "microsoft_queries": ["software engineer", "intern", "data scientist", "AI engineer", "support engineer"],
@@ -55,6 +57,10 @@
   ],
   "technopark_pages": 6,
   "arbeitnow_pages": 4,
+  "shine_walkin": {
+    "cities": {"Chennai": "chennai", "Bengaluru": "bangalore", "Kochi": "kochi", "Thiruvananthapuram": "thiruvananthapuram", "Coimbatore": "coimbatore"},
+    "keywords": ["software-developer", "fresher-software", "python-developer", "java-developer", "data-analyst"]
+  },
   "unstop_pages": {"jobs": 15, "internships": 15},
   "foundit": {
     "max_age_days": 14,
