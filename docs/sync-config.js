@@ -1,7 +1,4 @@
-/* Supabase project for cloud sync (see README, "Sync across devices").
-   Both values are public by design: the table's row-level security keeps each account's rows private.
-   Leave them empty to turn sync off; the site then keeps marks and referrals in this browser only. */
 window.SYNC_CONFIG = {
-  url: "",
-  anonKey: "",
+  url: "https://cxtxxnjldjhtrfhmgypq.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN4dHh4bmpsZGpodHJmaG1neXBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMDQwNDEsImV4cCI6MjExMjU4MDA0MX0.496_xNowz3xeHajUjxyToqr-0xt2wGZ3_ZxpQTSEZko"
 };
