@@ -55,6 +55,17 @@ Marks are stored in the browser. Use **Export marks** on one device and **Import
 
 Paste posts from a private referral group, or load a Telegram Desktop export (`result.json`), in the **Referrals** tab. They are read by `docs/referrals.js` and stored only in that browser. This repo and site are public, so never commit the posts. Each device needs its own paste.
 
+## Sync across devices (optional)
+
+Sign in with Google from **Your marks** to keep Applied, Deleted and Referrals the same on every device. It uses a free Supabase project:
+
+1. Create a project at supabase.com and run `supabase/schema.sql` in its SQL editor.
+2. In Google Cloud, create an OAuth client (Web application) with the redirect URI `https://<project>.supabase.co/auth/v1/callback`. Add its client ID and secret under Supabase → Authentication → Sign In / Providers → Google.
+3. In Supabase → Authentication → URL Configuration, set the Site URL to this site's address, for example `https://<user>.github.io/personal-job-finder-radar/`, and add it as a redirect URL.
+4. Put the project URL and its anon (publishable) key in `docs/sync-config.js`. Both are public by design; row-level security means each Google account can only read its own rows.
+
+Without these settings the site works as before, with everything kept in the browser.
+
 ## Keep it running
 
 GitHub pauses scheduled workflows in a repository with no activity for 60 days. The daily data commit normally counts as activity. If the site ever says the refresh looks late, open the Actions tab and re-enable the workflow.
