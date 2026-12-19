@@ -1,47 +1,47 @@
 {
-"built": "19 Dec 2026, 05:14 UTC",
-"built_at": "2026-12-19T05:14:25+00:00",
+"built": "19 Dec 2026, 06:50 UTC",
+"built_at": "2026-12-19T06:50:00+00:00",
 "sources": {
 "LinkedIn": {
 "ok": true,
-"found": 69,
-"new": 16,
+"found": 67,
+"new": 2,
 "secs": 45
 },
 "Google Careers": {
 "ok": true,
 "found": 8,
-"new": 1,
-"secs": 4
+"new": 0,
+"secs": 5
 },
 "Amazon Jobs": {
 "ok": true,
 "found": 22,
 "new": 0,
-"secs": 12
+"secs": 8
 },
 "Microsoft Careers": {
 "ok": true,
 "found": 7,
 "new": 0,
-"secs": 16
+"secs": 9
 },
 "Workday careers (Adobe, NVIDIA, Intel, Salesforce)": {
 "ok": true,
-"found": 11,
+"found": 10,
 "new": 0,
-"secs": 37
+"secs": 107
 },
 "Telegram channels": {
 "ok": true,
-"found": 65,
-"new": 20,
-"secs": 13
+"found": 67,
+"new": 1,
+"secs": 16
 },
 "Fresher job blogs (RSS)": {
 "ok": true,
-"found": 6,
-"new": 5,
+"found": 2,
+"new": 0,
 "secs": 3
 },
 "Infopark": {
@@ -53,31 +53,31 @@
 "Technopark": {
 "ok": true,
 "found": 21,
-"new": 4,
+"new": 1,
 "secs": 12
 },
 "Unstop": {
 "ok": true,
-"found": 152,
-"new": 13,
-"secs": 83
+"found": 149,
+"new": 0,
+"secs": 69
 },
 "Foundit": {
 "ok": true,
 "found": 356,
-"new": 74,
-"secs": 11
+"new": 0,
+"secs": 16
 },
 "Shine walk-ins": {
 "ok": true,
 "found": 15,
 "new": 0,
-"secs": 62
+"secs": 73
 },
 "Arbeitnow (Germany visa)": {
 "ok": true,
 "found": 6,
-"new": 4,
+"new": 0,
 "secs": 5
 },
 "Remotive": {
@@ -240,6 +240,33 @@
 "country": "Germany",
 "visa_sponsorship": true,
 "experience_text": "Not stated",
+"first_seen": "2026-12-19",
+"last_seen": "2026-12-19"
+},
+{
+"title": "AI/ML Engineer – Python (Chennai)",
+"company": "NeuraNx.ai",
+"location": "Chennai, Tamil Nadu, India",
+"apply_url": "https://in.linkedin.com/jobs/view/ai-ml-engineer-%E2%80%93-python-chennai-at-neuranx-ai-4503351260",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-19",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-19",
+"last_seen": "2026-12-19"
+},
+{
+"title": "Flutter Developer",
+"company": "Mayura Consultancy Services",
+"location": "Bangalore Urban (Remote)",
+"apply_url": "https://wellfound.com/jobs/5354476-flutter-developer",
+"source": "Telegram @techuprise_updates",
+"posted_or_email_date": "2026-12-19",
+"category": "Mobile",
+"is_kochi": false,
+"experience_text": "2+ years",
 "first_seen": "2026-12-19",
 "last_seen": "2026-12-19"
 },
@@ -914,6 +941,33 @@
 "country": "Germany",
 "visa_sponsorship": true,
 "experience_text": "Not stated",
+"first_seen": "2026-12-19",
+"last_seen": "2026-12-19"
+},
+{
+"title": "Software Development Engineer, Alexa Endpoint Experiences",
+"company": "Amazon",
+"location": "Pune/Pimpri-Chinchwad Area",
+"apply_url": "https://in.linkedin.com/jobs/view/software-development-engineer-alexa-endpoint-experiences-at-amazon-4504141635",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-18",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-19",
+"last_seen": "2026-12-19"
+},
+{
+"title": "SAP S/4HANA – ABAP Developer",
+"company": "Reflections Info Systems (P) Ltd",
+"location": "Technopark, Thiruvananthapuram, Kerala",
+"apply_url": "https://technopark.in/job-details/34947",
+"source": "Technopark Jobs",
+"posted_or_email_date": "2026-12-18",
+"category": "Software Dev",
+"is_kochi": false,
+"deadline": "2026-12-23",
 "first_seen": "2026-12-19",
 "last_seen": "2026-12-19"
 },
@@ -4236,7 +4290,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-15",
-"last_seen": "2026-12-18"
+"last_seen": "2026-12-19"
 },
 {
 "title": "Software Engineer 1",
@@ -5165,7 +5219,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-15",
-"last_seen": "2026-12-15"
+"last_seen": "2026-12-19"
 },
 {
 "title": "AI Engineer",
@@ -5795,7 +5849,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-14",
-"last_seen": "2026-12-18"
+"last_seen": "2026-12-19"
 },
 {
 "title": "Cloud Data Migration Engineer",
@@ -6312,7 +6366,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-14",
-"last_seen": "2026-12-15"
+"last_seen": "2026-12-19"
 },
 {
 "title": "Software Engineer",
@@ -9672,7 +9726,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-11",
-"last_seen": "2026-12-18"
+"last_seen": "2026-12-19"
 },
 {
 "title": "Software Developer in Test",
@@ -33446,7 +33500,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-18"
+"last_seen": "2026-12-19"
 },
 {
 "title": "Gen AI Engineer",
@@ -33460,7 +33514,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-15"
+"last_seen": "2026-12-19"
 },
 {
 "title": "AI / ML Engineer",
@@ -33474,7 +33528,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-15"
+"last_seen": "2026-12-19"
 },
 {
 "title": "Artificial Intelligence Engineer",
