@@ -15,6 +15,7 @@
     { id: "walkin", label: "Walk-in drives", lede: "Walk-in interviews and hiring drives in Kerala, Chennai / Tamil Nadu and Bangalore. Low or unlisted pay is kept here so you can judge each drive." },
     { id: "mnc", label: "Big companies", lede: "The biggest IT employers hiring freshers in India: their programs, where each stands, and the openings found so far." },
     { id: "germany", label: "Germany (visa)", lede: "Tech roles in Germany whose employers offer visa sponsorship, mostly through the EU Blue Card." },
+    { id: "elapsed", label: "Elapsed (2d)", lede: "Roles whose deadline passed in the last 2 days. Some employers still accept late applications." },
     { id: "referrals", label: "Referrals", lede: "Posts from your private referral group, kept in this browser and, when you sign in, in your own account. Each is hidden after its deadline, or 30 days after you add it if it has none." },
   ];
 
@@ -94,6 +95,8 @@
     return REMOTE_RE.test(loc) && (OPEN_RE.test(loc) || !FOREIGN_RE.test(loc));
   }
   const notExpired = (j) => { const dl = parseDate(j.deadline); return !(dl && dl < today()); };
+  const isRecentlyElapsed = (j) => { const dl = parseDate(j.deadline); if (!dl) return false; const diff = (today() - dl) / DAY_MS; return diff > 0 && diff <= 2; };
+  function elapsedJobs() { return mergedJobs().filter((j) => isRecentlyElapsed(j) && TECH.includes(j.category) && j.is_fresher !== false); }
   const GERMANY_RE = /germany|deutschland|berlin|m[üu]nchen|munich|hamburg|frankfurt|k[öo]ln|cologne|stuttgart|d[üu]sseldorf|leipzig|dresden|karlsruhe|n[üu]rnberg|nuremberg|bonn|hannover|potsdam|darmstadt|heidelberg|mannheim|bochum|aachen|bremen|essen|dortmund/i;
   function isGermany(j) {
     const loc = String(j.city || "") + " " + String(j.location || "") + " " + String(j.country || "");
@@ -408,6 +411,7 @@
     if (tab === "walkin") return walkinJobs();
     if (tab === "mnc") return mncJobs();
     if (tab === "germany") return germanyJobs();
+    if (tab === "elapsed") return elapsedJobs();
     if (tab === "referrals") return refJobs();
     return pool.filter((j) => cityOf(j) === tab);
   }
@@ -609,7 +613,7 @@
     const all = base.filter(inView).sort(SORTS[sort] || SORTS["salary-desc"]);
     const closingSoon = (j) => { const d = parseDate(j.deadline); return !!d && (d - today()) / DAY_MS <= 3; };
     // Open roles closing within 3 days (today included) get their own group at the top, so they are not missed.
-    const closing = ui.view === "open" ? all.filter(closingSoon).sort(SORTS.deadline) : [];
+    const closing = (ui.view === "open" && tab !== "elapsed") ? all.filter(closingSoon).sort(SORTS.deadline) : [];
     const list = all.filter((j) => !closing.includes(j));
     $("#tab-sum").textContent = plural(all.length, ui.view === "open" ? "role" : ui.view + " role") + (closing.length ? ", " + closing.length + " closing within 3 days" : "") + ".";
     const closingGroup = () => closing.length ? group(closing, "Closing within 3 days", "Soonest first. Apply before they go.") : null;

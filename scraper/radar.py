@@ -913,8 +913,8 @@ def main(only=None):
     for j in jobs.values():
         dl = j.get("deadline")
         try:
-            if dl and dt.date.fromisoformat(str(dl)[:10]) < TODAY:
-                continue  # the deadline day itself still shows, as "Last day"
+            if dl and (TODAY - dt.date.fromisoformat(str(dl)[:10])).days > 2:
+                continue  # keep recently elapsed jobs (up to 2 days) for the Elapsed tab
         except ValueError:
             pass
         seen = j.get("last_seen") or j.get("first_seen") or j.get("posted_or_email_date") or TODAY.isoformat()
