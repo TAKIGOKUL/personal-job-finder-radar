@@ -534,28 +534,55 @@ def src_telegram():
 
 
 def src_infopark():
-    out = []
-    for page in CFG["infopark_pages"]:
-        t = fetch(page)
+    out, seen_urls = [], set()
+    max_pages = CFG.get("infopark_max_pages", 10)
+    for page in range(1, max_pages + 1):
+        t = fetch(f"https://infopark.in/companies-job?page={page}")
         if not t:
-            continue
-        for row in re.findall(r"<tr>(.*?)</tr>", t, re.S):
-            cells = [clean(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-            link = re.search(r'href="(https://infopark\.in/company-jobs/details/[^"]+)"', row)
-            if len(cells) < 4 or not link:
+            break
+        cards = t.split('<div class="company-area job-area">')[1:]
+        if not cards:
+            break
+        any_recent = False
+        for card in cards:
+            title_m = re.search(r'<p class="comp-name[^"]*"[^>]*>(.*?)</p>', card, re.S)
+            comp_m = re.search(r'<p class="job-comp-name[^"]*"[^>]*>(.*?)</p>', card, re.S)
+            loc_m = re.search(r'<span class="text-truncate">\s*(.*?)\s*</span>', card, re.S)
+            link_m = re.search(r'<a href="(https://infopark\.in/jobs/[^"]+)" class="job-apply"', card)
+            created_m = re.search(r'Created Date:\s*(\d{2}-[A-Za-z]{3}-\d{4})', card)
+            end_m = re.search(r'End Date:\s*(\d{2}-[A-Za-z]{3}-\d{4})', card)
+            desc_m = re.search(r'<p class="job-desc-clamp[^"]*">(.*?)</p>', card, re.S)
+            if not (title_m and comp_m and link_m and created_m):
                 continue
+            url = link_m.group(1)
+            if url in seen_urls:
+                continue
+            seen_urls.add(url)
             try:
-                posted = dt.datetime.strptime(cells[0], "%d-%m-%Y").date()
-                deadline = dt.datetime.strptime(cells[3], "%d %b %Y").date().isoformat()
+                posted = dt.datetime.strptime(created_m.group(1), "%d-%b-%Y").date()
             except ValueError:
                 continue
             if (TODAY - posted).days > 30:
                 continue
-            place = "Thrissur" if "thrissur" in page else "Cherthala" if "cherthala" in page else "Infopark, Kochi"
-            j = make(cells[1], cells[2], f"{place}, Kerala", link.group(1), "Infopark Jobs", posted, deadline=deadline,
-                     job_type="walk-in" if re.search(r"walk[\s-]?in", cells[1], re.I) else None)
+            any_recent = True
+            deadline = None
+            if end_m:
+                try:
+                    deadline = dt.datetime.strptime(end_m.group(1), "%d-%b-%Y").date().isoformat()
+                except ValueError:
+                    pass
+            title = clean(title_m.group(1))
+            company = clean(comp_m.group(1))
+            loc = clean(loc_m.group(1)) if loc_m else "Infopark, Kochi"
+            if "kerala" not in loc.lower():
+                loc = f"{loc}, Kerala"
+            desc = clean(desc_m.group(1)) if desc_m else ""
+            j = make(title, company, loc, url, "Infopark Jobs", posted, deadline=deadline, desc=desc,
+                     job_type="walk-in" if re.search(r"walk[\s-]?in", f"{title} {desc}", re.I) else None)
             if j:
                 out.append(j)
+        if not any_recent:
+            break
     return out
 
 
