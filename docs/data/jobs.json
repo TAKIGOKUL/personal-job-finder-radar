@@ -1,12 +1,12 @@
 {
-"built": "24 Dec 2026, 16:07 UTC",
-"built_at": "2026-12-24T16:07:44+00:00",
+"built": "25 Dec 2026, 07:58 UTC",
+"built_at": "2026-12-25T07:58:36+00:00",
 "sources": {
 "LinkedIn": {
 "ok": true,
-"found": 55,
-"new": 3,
-"secs": 44
+"found": 98,
+"new": 11,
+"secs": 57
 },
 "Google Careers": {
 "ok": true,
@@ -18,37 +18,37 @@
 "ok": true,
 "found": 21,
 "new": 0,
-"secs": 8
+"secs": 10
 },
 "Microsoft Careers": {
 "ok": true,
-"found": 9,
+"found": 15,
 "new": 0,
-"secs": 16
+"secs": 6
 },
 "Workday careers (Adobe, NVIDIA, Intel, Salesforce)": {
 "ok": true,
-"found": 13,
+"found": 6,
 "new": 0,
-"secs": 36
+"secs": 124
 },
 "Telegram channels": {
 "ok": true,
-"found": 68,
-"new": 5,
-"secs": 15
+"found": 66,
+"new": 15,
+"secs": 14
 },
 "Fresher job blogs (RSS)": {
 "ok": true,
-"found": 10,
-"new": 1,
+"found": 7,
+"new": 4,
 "secs": 3
 },
 "Infopark": {
 "ok": true,
-"found": 30,
-"new": 4,
-"secs": 17
+"found": 31,
+"new": 1,
+"secs": 15
 },
 "Technopark": {
 "ok": true,
@@ -58,27 +58,27 @@
 },
 "Unstop": {
 "ok": true,
-"found": 198,
-"new": 3,
-"secs": 86
+"found": 186,
+"new": 0,
+"secs": 73
 },
 "Foundit": {
 "ok": true,
-"found": 310,
-"new": 0,
-"secs": 13
+"found": 313,
+"new": 52,
+"secs": 15
 },
 "Shine walk-ins": {
 "ok": true,
-"found": 15,
-"new": 1,
+"found": 18,
+"new": 0,
 "secs": 62
 },
 "Arbeitnow (Germany visa)": {
 "ok": true,
-"found": 6,
-"new": 0,
-"secs": 6
+"found": 8,
+"new": 2,
+"secs": 5
 },
 "Remotive": {
 "ok": true,
@@ -93,6 +93,1154 @@
 },
 "jobs": [
 {
+"title": "Software Engineer",
+"company": "Vertex Encrypt",
+"location": "India",
+"apply_url": "https://www.linkedin.com/jobs/view/4504229337/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Full Stack Software Engineer",
+"company": "Anthrasec",
+"location": "Ludhiana",
+"apply_url": "https://www.linkedin.com/jobs/view/4506192837/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Development Internship in Jodhpur, Rajasthan",
+"company": "Chirpn IT Solutions",
+"location": "Jodhpur, Rajasthan",
+"apply_url": "https://www.linkedin.com/jobs/view/4506321525/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Intern",
+"company": "ReOrbit",
+"location": "Bengaluru",
+"apply_url": "https://www.linkedin.com/jobs/view/4504242024/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "App Developer with Aws",
+"company": "PANHA : You're Not Alone!",
+"location": "New Delhi",
+"apply_url": "https://www.linkedin.com/jobs/view/4505225058/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "DevOps/Cloud",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Data Analyst Intern – Python, SQL, Power BI & Advanced Excel",
+"company": "College KakshA",
+"location": "India",
+"apply_url": "https://www.linkedin.com/jobs/view/4505207495/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Web Developer",
+"company": "All India logistics",
+"location": "Ludhiana",
+"apply_url": "https://www.linkedin.com/jobs/view/4505223149/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Full Stack Python & AI ML Internship",
+"company": "Scaffold Technologies Private Limited",
+"location": "Pune Division",
+"apply_url": "https://www.linkedin.com/jobs/view/4506333683/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Frontend Developer Intern – HTML, CSS & React UI Development",
+"company": "College KakshA",
+"location": "India",
+"apply_url": "https://www.linkedin.com/jobs/view/4505237341/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AI Driven_Cloud Security",
+"company": "Infosys",
+"location": "Bengaluru East",
+"apply_url": "https://www.linkedin.com/jobs/view/4506337104/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-25",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AI Search & Agentic Growth Specialist (LLM SEO)",
+"company": "Mozilor Technologies Pvt. Ltd.",
+"location": "Infopark Kochi Phase 2, Kerala",
+"apply_url": "https://infopark.in/jobs/mozilor-technologies-pvt-ltd/ai-search-agentic-growth-specialist-llm-seo",
+"source": "Infopark Jobs",
+"posted_or_email_date": "2026-12-25",
+"category": "AI/ML",
+"is_kochi": true,
+"deadline": "2026-12-26",
+"desc": "A growing share of the people who need a consent management platform now ask an AI assistant instead...",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Associate Software Engineer",
+"company": "Lowe's India",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://in.linkedin.com/jobs/view/associate-software-engineer-at-lowe-s-india-4505209972",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-24",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Engineer",
+"company": "21K School",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://in.linkedin.com/jobs/view/software-engineer-at-21k-school-4504995371",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-24",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": ".Net Developer (SJ-IQVIA)",
+"company": "SE Mentor Solutions",
+"location": "Kochi, Kerala, India",
+"apply_url": "https://in.linkedin.com/jobs/view/net-developer-sj-iqvia-at-se-mentor-solutions-4506309651",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-24",
+"category": "Software Dev",
+"is_kochi": true,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": ".NET Full Stack Developer [Backend] [Work from Office - Coimbatore] Hot",
+"company": "AES Technologies India Pvt Limited",
+"location": "Coimbatore, Tamil Nadu, India",
+"apply_url": "https://in.linkedin.com/jobs/view/net-full-stack-developer-backend-work-from-office-coimbatore-hot-at-aes-technologies-india-pvt-limited-4504983408",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-24",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Agentic AI Developer, Req #1512",
+"company": "ePlus inc.",
+"location": "Bengaluru East, Karnataka, India",
+"apply_url": "https://in.linkedin.com/jobs/view/agentic-ai-developer-req-%231512-at-eplus-inc-4496998233",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-24",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AI Engineer (Data Scientist)",
+"company": "Ford Motor Company",
+"location": "Chennai, Tamil Nadu, India",
+"apply_url": "https://in.linkedin.com/jobs/view/ai-engineer-data-scientist-at-ford-motor-company-4506167202",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-24",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Business Data Analyst",
+"company": "Fragomen",
+"location": "Kochi, Kerala, India",
+"apply_url": "https://in.linkedin.com/jobs/view/business-data-analyst-at-fragomen-4506163684",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-24",
+"category": "Data",
+"is_kochi": true,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Analytics and Visualization Specialist",
+"company": "Aptiv",
+"location": "Chennai, Tamil Nadu, India",
+"apply_url": "https://in.linkedin.com/jobs/view/analytics-and-visualization-specialist-at-aptiv-4495177658",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-24",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Frontend Developer Intern – React.js, JavaScript & UI Development",
+"company": "College KakshA",
+"location": "India",
+"apply_url": "https://www.linkedin.com/jobs/view/4505207503/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-24",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Intern- Mobile App Developer",
+"company": "PARQIS",
+"location": "India",
+"apply_url": "https://www.linkedin.com/jobs/view/4504214316/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-24",
+"category": "Mobile",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AI Automation Intern",
+"company": "Yournextedit",
+"location": "Delhi",
+"apply_url": "https://www.linkedin.com/jobs/view/4504981809/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-24",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AI/ML Computational Science Analyst",
+"company": "Accenture in India",
+"location": "Bengaluru",
+"apply_url": "https://www.linkedin.com/jobs/view/4506192303/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-24",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Financial Risk Intelligence Analyst",
+"company": "Weekday AI (YC W21)",
+"location": "Bengaluru",
+"apply_url": "https://www.linkedin.com/jobs/view/4506177897/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-24",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Java Developer – SAP Advisory",
+"company": "PwC",
+"location": "India",
+"apply_url": "https://offcampusjobs4u.com/pwc-recruitment-2027-java-developer-sap-advisory/",
+"source": "OffCampusJobs4u (verify on careers site)",
+"posted_or_email_date": "2026-12-24",
+"category": "Software Dev",
+"is_kochi": false,
+"job_type": "full-time",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Associate AI and Valuation Automation",
+"company": "Weaver",
+"location": "India",
+"apply_url": "https://offcampusjobs4u.com/weaver-recruitment-2027-ai-valuation-automation/",
+"source": "OffCampusJobs4u (verify on careers site)",
+"posted_or_email_date": "2026-12-24",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"job_type": "full-time",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Engineer HIL/SIL",
+"company": "HARMAN",
+"location": "India",
+"apply_url": "https://offcampusjobs4u.com/harman-recruitment-2027-software-engineer-hil-sil/",
+"source": "OffCampusJobs4u (verify on careers site)",
+"posted_or_email_date": "2026-12-24",
+"category": "Software Dev",
+"is_kochi": false,
+"job_type": "full-time",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "DevOps Engineer 1",
+"company": "Comcast",
+"location": "India",
+"apply_url": "https://offcampusjobs4u.com/comcast-recruitment-2027-devops-engineer-1/",
+"source": "OffCampusJobs4u (verify on careers site)",
+"posted_or_email_date": "2026-12-24",
+"category": "DevOps/Cloud",
+"is_kochi": false,
+"job_type": "full-time",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Junior Data Analyst",
+"company": "Nishtya Infotech Private Limited",
+"location": "Hyderabad, Telangana, India",
+"apply_url": "https://www.foundit.in/job/junior-data-analyst-nishtya-infotech-private-limited-hyderabad-secunderabad-telangana-70436918",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-24",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Salesforce Developer Junior",
+"company": "Converse Placement Services India Private Limited",
+"location": "Hyderabad, Telangana, India",
+"apply_url": "https://www.foundit.in/job/salesforce-developer-junior-converse-placement-services-india-private-limited-hyderabad-secunderabad-telangana-70436867",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-24",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Engineer I",
+"company": "Thomson Reuters International Services Private Limited",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://www.foundit.in/job/software-engineer-i-thomson-reuters-international-services-private-limited-bengaluru-bangalore-70434659",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-24",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Data Science Data Analyst Fresher Mnc Jobs Inr 60k",
+"company": "Structured Learning Assistance Consultants India Private Limited",
+"location": "Gurugram, Haryana, India",
+"apply_url": "https://www.foundit.in/job/data-science-data-analyst-fresher-mnc-jobs-inr-60k-structured-learning-assistance-consultants-india-private-limited-gurgaon-gurugram-70434470",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-24",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Applied AI Engineer",
+"company": "Resonance",
+"location": "Berlin, Germany",
+"apply_url": "https://www.arbeitnow.com/jobs/companies/resonance/applied-ai-engineer-berlin-5119",
+"source": "Arbeitnow (visa sponsorship)",
+"posted_or_email_date": "2026-12-24",
+"category": "AI/ML",
+"is_kochi": false,
+"city": "Germany",
+"country": "Germany",
+"visa_sponsorship": true,
+"experience_text": "Not stated",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Graduate Applied AI Engineer",
+"company": "Resonance",
+"location": "Berlin, Germany",
+"apply_url": "https://www.arbeitnow.com/jobs/companies/resonance/graduate-applied-ai-engineer-berlin-74945",
+"source": "Arbeitnow (visa sponsorship)",
+"posted_or_email_date": "2026-12-24",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"city": "Germany",
+"country": "Germany",
+"visa_sponsorship": true,
+"experience_text": "Junior",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Developer - C#",
+"company": "Siemens Healthineers",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://in.linkedin.com/jobs/view/software-developer-c%23-at-siemens-healthineers-4503803418",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Data Engineer I",
+"company": "Amazon Music",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/data-engineer-i-amazon-music-india-70433490",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Developer I",
+"company": "United Breweries",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://www.foundit.in/job/developer-i-united-breweries-bengaluru-bangalore-70433389",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Applied AI Data Intern",
+"company": "Aspire10x",
+"location": "Hyderabad, Telangana, India",
+"apply_url": "https://www.foundit.in/job/applied-ai-data-intern-aspire10x-hyderabad-secunderabad-telangana-70429393",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Engineer I Testing Automation Testing",
+"company": "Talent 500 By Ansr",
+"location": "Thiruvananthapuram, Kerala, India",
+"apply_url": "https://www.foundit.in/job/engineer-i-testing-automation-testing-talent-500-by-ansr-thiruvananthapuram-70427037",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Engineer I Android Development",
+"company": "Talent 500 By Ansr",
+"location": "Thiruvananthapuram, Kerala, India",
+"apply_url": "https://www.foundit.in/job/engineer-i-android-development-talent-500-by-ansr-thiruvananthapuram-70427030",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Mobile",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Nats Trainee Smart Automation Government of India 1 Year Apprenticeship Program",
+"company": "Clariant",
+"location": "Navi Mumbai, Maharashtra, India",
+"apply_url": "https://www.foundit.in/job/nats-trainee-smart-automation-government-of-india-1-year-apprenticeship-program-clariant-navi-mumbai-70426864",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Mobile App Growth Intern",
+"company": "Tusk Dot",
+"location": "Pune, Maharashtra, India",
+"apply_url": "https://www.foundit.in/job/mobile-app-growth-intern-tusk-dot-pune-70426760",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Mobile",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Trainee Test Engineer",
+"company": "Coreflex Solutions Inc",
+"location": "Pune, Maharashtra, India",
+"apply_url": "https://www.foundit.in/job/trainee-test-engineer-coreflex-solutions-inc-pune-70426469",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "IT Infrastructure Analyst I",
+"company": "Te Connectivity",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://www.foundit.in/job/it-infrastructure-analyst-i-te-connectivity-bengaluru-bangalore-70425813",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "DevOps/Cloud",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Mern Stack Developer Internship in Noida",
+"company": "Meetri Infotech Private Limited",
+"location": "Noida, Uttar Pradesh, India",
+"apply_url": "https://www.foundit.in/job/mern-stack-developer-internship-in-noida-meetri-infotech-private-limited-noida-70425762",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "The Core Engineering L2 Bengaluru Associate Software Engineering",
+"company": "Goldman Sachs",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://www.foundit.in/job/the-core-engineering-l2-bengaluru-associate-software-engineering-goldman-sachs-bengaluru-bangalore-70425689",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Machine Learning AI Intern",
+"company": "Paypal",
+"location": "Chennai, Tamil Nadu, India",
+"apply_url": "https://www.foundit.in/job/machine-learning-ai-intern-paypal-chennai-70425603",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Robotics Software Engineering Internship",
+"company": "Vector Robotics",
+"location": "Pune, Maharashtra, India",
+"apply_url": "https://www.foundit.in/job/robotics-software-engineering-internship-vector-robotics-pune-70425417",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Full Stack Mobile App Developer Flutter Intern Non Paid",
+"company": "Codentix Tech LLP",
+"location": "Delhi, India",
+"apply_url": "https://www.foundit.in/job/full-stack-mobile-app-developer-flutter-intern-non-paid-codentix-tech-llp-delhi-70425213",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Mobile",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Finance Data Analyst Intern Excel Financial Analysis",
+"company": "College Kaksha",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/finance-data-analyst-intern-excel-financial-analysis-college-kaksha-india-70425200",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Devops Engineer Intern Linux Git Docker AWS",
+"company": "College Kaksha",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/devops-engineer-intern-linux-git-docker-aws-college-kaksha-india-70425199",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "DevOps/Cloud",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AI Apm Intern",
+"company": "Bitespeed",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://www.foundit.in/job/ai-apm-intern-bitespeed-bengaluru-bangalore-70425118",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Data Analyst Trainee",
+"company": "Medtoureasy Ghaziabad",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/data-analyst-trainee-medtoureasy-ghaziabad-india-70425087",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Product Development Engineer I Fullstack",
+"company": "Phenom",
+"location": "Hyderabad, Telangana, India",
+"apply_url": "https://www.foundit.in/job/product-development-engineer-i-fullstack-phenom-hyderabad-secunderabad-telangana-70424877",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Flutter Developer Intern",
+"company": "Vanshora Labs",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/flutter-developer-intern-vanshora-labs-india-70424845",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Mobile",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Web Developing Intern",
+"company": "Weskill",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/web-developing-intern-weskill-india-70424538",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Associate Data Analytics Devops",
+"company": "Portage Point Partners",
+"location": "Gurugram, Haryana, India",
+"apply_url": "https://www.foundit.in/job/associate-data-analytics-devops-portage-point-partners-gurugram-70424223",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AWS Cloud Intern",
+"company": "F13 Technologies",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/aws-cloud-intern-f13-technologies-india-70424179",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "DevOps/Cloud",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Full Stack Intern",
+"company": "Ppstack",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/full-stack-intern-ppstack-india-70424152",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Application Developer Intern",
+"company": "Jobs4panindia",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/application-developer-intern-jobs4panindia-india-70423892",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Engineer I Software Engineer",
+"company": "S P Global",
+"location": "Hyderabad, Telangana, India",
+"apply_url": "https://www.foundit.in/job/engineer-i-software-engineer-s-p-global-hyderabad-secunderabad-telangana-70423864",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Developer I Full Stack Net",
+"company": "United Airlines India Knowledge Center",
+"location": "Gurugram, Haryana, India",
+"apply_url": "https://www.foundit.in/job/developer-i-full-stack-net-united-airlines-india-knowledge-center-gurugram-70423770",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "IOS Swift Internship",
+"company": "Domesly",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/ios-swift-internship-domesly-india-70423277",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Mobile",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Kotlin Android Internship",
+"company": "Domesly",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/kotlin-android-internship-domesly-india-70423273",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Mobile",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Associate AI ML Engineer",
+"company": "Fortive",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://www.foundit.in/job/associate-ai-ml-engineer-fortive-bengaluru-bangalore-70423210",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AI Video Editor Intern",
+"company": "3 Months Covertiger",
+"location": "Noida, Uttar Pradesh, India",
+"apply_url": "https://www.foundit.in/job/ai-video-editor-intern-3-months-covertiger-noida-70422504",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "SQL Server Developer Fresher",
+"company": "Tekfriday Processing Solutions Private Limited",
+"location": "Hyderabad, Telangana, India",
+"apply_url": "https://www.foundit.in/job/sql-server-developer-fresher-tekfriday-processing-solutions-private-limited-hyderabad-secunderabad-telangana-70422478",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Tester Freshers",
+"company": "Testometer Edutech",
+"location": "Navi Mumbai, Maharashtra, India",
+"apply_url": "https://www.foundit.in/job/software-tester-freshers-testometer-edutech-navi-mumbai-70422397",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AI Filmmaking Graphic Design Intern",
+"company": "Studio Rudra",
+"location": "Delhi, India",
+"apply_url": "https://www.foundit.in/job/ai-filmmaking-graphic-design-intern-studio-rudra-delhi-70422367",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Generative AI Intern",
+"company": "Recruitbots AI",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/generative-ai-intern-recruitbots-ai-india-70422224",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Mobile App Developer Intern IOS Android",
+"company": "Stealth Startup",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/mobile-app-developer-intern-ios-android-stealth-startup-india-70422041",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Mobile",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Full Stack Engineer Intern",
+"company": "Stealth Startup",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/full-stack-engineer-intern-stealth-startup-india-70422038",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Internship Desktop Cloud Support Remote North America",
+"company": "Oneup Networks",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/internship-desktop-cloud-support-remote-north-america-oneup-networks-india-70421903",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "DevOps/Cloud",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Junior Amazon Connect Developer",
+"company": "Miratech",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/junior-amazon-connect-developer-miratech-india-70421885",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Junior Devops Engineer",
+"company": "Saarthi",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://www.foundit.in/job/junior-devops-engineer-saarthi-bengaluru-bangalore-70421685",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "DevOps/Cloud",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Automation Intern",
+"company": "Krunalkumar Shah",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/software-automation-intern-krunalkumar-shah-india-70421275",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Engineer Fresher Profiles 1 2 Years",
+"company": "Privacysek",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://www.foundit.in/job/software-engineer-fresher-profiles-1-2-years-privacysek-bengaluru-bangalore-70420952",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "AI Video Creator Internship",
+"company": "Brain Quest Consultancy and Training",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/ai-video-creator-internship-brain-quest-consultancy-and-training-india-70420701",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Associate AI",
+"company": "Model Validation Blackrock",
+"location": "Gurugram, Haryana, India",
+"apply_url": "https://www.foundit.in/job/associate-ai-model-validation-blackrock-gurgaon-gurugram-70420662",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Apprentice Power BI and SQL Associate",
+"company": "Philips",
+"location": "Chennai, Tamil Nadu, India",
+"apply_url": "https://www.foundit.in/job/apprentice-power-bi-and-sql-associate-philips-chennai-70420504",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Data",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Design AI Tools Intern",
+"company": "Zuari Farmhub Limited",
+"location": "Bengaluru, Karnataka, India",
+"apply_url": "https://www.foundit.in/job/design-ai-tools-intern-zuari-farmhub-limited-bengaluru-bangalore-70420499",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Python Internship at Pune",
+"company": "Maxgen Technologies Private Limited",
+"location": "Pune, Maharashtra, India",
+"apply_url": "https://www.foundit.in/job/python-internship-at-pune-maxgen-technologies-private-limited-pune-70420141",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-23",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Mern Stack Developer Intern React Js Node Js Mongodb",
+"company": "College Kaksha",
+"location": "India",
+"apply_url": "https://www.foundit.in/job/mern-stack-developer-intern-react-js-node-js-mongodb-college-kaksha-india-70409188",
+"source": "Foundit",
+"posted_or_email_date": "2026-12-22",
+"category": "Web Dev",
+"is_kochi": false,
+"is_fresher": true,
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Software Engineer - Backend Services",
+"company": "Truveta",
+"location": "Hyderabad, Telangana, India",
+"apply_url": "https://in.linkedin.com/jobs/view/software-engineer-backend-services-at-truveta-4434639696",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-21",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
+"title": "Application Developer - MuleSoft - 15073",
+"company": "Fujitsu",
+"location": "Chennai, Tamil Nadu, India",
+"apply_url": "https://in.linkedin.com/jobs/view/application-developer-mulesoft-15073-at-fujitsu-4503991407",
+"source": "LinkedIn",
+"posted_or_email_date": "2026-12-18",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "LinkedIn: entry level / internship",
+"first_seen": "2026-12-25",
+"last_seen": "2026-12-25"
+},
+{
 "title": "Full Stack Developer",
 "company": "JobSPhere",
 "location": "India",
@@ -104,7 +1252,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "MERN Stack Developer",
@@ -118,7 +1266,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer (Java Developer)",
@@ -132,7 +1280,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Generative AI Engineer",
@@ -146,7 +1294,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data and AI Engineer",
@@ -161,7 +1309,7 @@
 "job_type": "full-time",
 "experience_text": "Google: Early career",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering IC4",
@@ -173,7 +1321,7 @@
 "category": "Software Dev",
 "is_kochi": false,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Engineering- SHA",
@@ -185,7 +1333,7 @@
 "category": "DevOps/Cloud",
 "is_kochi": false,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Engineering Perf",
@@ -197,7 +1345,7 @@
 "category": "DevOps/Cloud",
 "is_kochi": false,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Sales Compensation Associate Analyst +AI",
@@ -210,7 +1358,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior AI Automation Developer",
@@ -425,7 +1573,7 @@
 "is_kochi": false,
 "deadline": "2027-01-25",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Video Content Creator and Motion Graphics Editor",
@@ -438,7 +1586,7 @@
 "is_kochi": false,
 "deadline": "2027-01-10",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Network Engineer",
@@ -454,7 +1602,7 @@
 "salary_text": "₹3 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Internship",
@@ -471,7 +1619,7 @@
 "salary_min_monthly_inr": 10000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer",
@@ -486,7 +1634,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 7 Yrs",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Test Automation Engineer with DevOps Skills (m/f/d)",
@@ -502,7 +1650,7 @@
 "visa_sponsorship": true,
 "experience_text": "Not stated",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer (004)",
@@ -516,7 +1664,7 @@
 "is_fresher": true,
 "experience_text": "Fresher / Entry level",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice, Data Research",
@@ -603,7 +1751,7 @@
 "deadline": "2027-01-31",
 "desc": "Job Description KOTT Software Private Limited is a well-established, ISO 9001:2015 certified, 100% E...",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "UI/UX & Front-End Developer",
@@ -617,7 +1765,7 @@
 "deadline": "2027-02-28",
 "desc": "KOTT Software is a globally recognized, ISO 9001:2015-certified company with a strong legacy in ente...",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -633,7 +1781,7 @@
 "salary_text": "₹7.5–9 LPA",
 "salary_min_monthly_inr": 62500,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Agent Operations Internship",
@@ -650,7 +1798,7 @@
 "salary_min_monthly_inr": 5000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer Internship",
@@ -667,7 +1815,7 @@
 "salary_min_monthly_inr": 5000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Django Backend Developer (Fresher)",
@@ -681,7 +1829,7 @@
 "job_type": "walk-in",
 "experience_text": "1 to 5 Yrs",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)",
@@ -709,7 +1857,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer",
@@ -723,7 +1871,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer",
@@ -737,7 +1885,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Immediate Joiners Required for Data Analyst (Oil & Gas)-Kochi",
@@ -751,7 +1899,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -765,7 +1913,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -779,7 +1927,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Business Intelligence Analyst",
@@ -793,7 +1941,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -807,7 +1955,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer -I",
@@ -821,7 +1969,7 @@
 "is_fresher": true,
 "experience_text": "2+ years of data engineering experience - Experience with data modeling, warehousing and building ETL pipelines - Experience with one or m",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SDE Intern",
@@ -837,7 +1985,7 @@
 "salary_min_monthly_inr": 50000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -920,7 +2068,7 @@
 "is_kochi": true,
 "job_type": "full-time",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Software Engineer – Pune",
@@ -933,7 +2081,7 @@
 "is_kochi": false,
 "job_type": "full-time",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Machine Learning, AI Intern – Apply Online",
@@ -1015,7 +2163,7 @@
 "deadline": "2026-12-28",
 "desc": "Cloud EngineerWORKSENT Kochi, Kerala, India (On-site)Experience: 5+ yearsDepartment: IT Infrastruct...",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Data Science And Full Stack Trainer Cum Developer",
@@ -1029,7 +2177,7 @@
 "deadline": "2027-01-02",
 "desc": "Job OverviewWe are seeking a skilled AI, Data Science &amp; Full Stack Trainer cum Developer to deli...",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Developer",
@@ -1045,7 +2193,7 @@
 "salary_text": "₹3 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Web Development Internship",
@@ -1062,7 +2210,7 @@
 "salary_min_monthly_inr": 1000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Science & Analytics Internship",
@@ -1079,7 +2227,7 @@
 "salary_min_monthly_inr": 1000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Agent Automation Internship",
@@ -1096,7 +2244,7 @@
 "salary_min_monthly_inr": 18000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Product Internship",
@@ -1113,7 +2261,7 @@
 "salary_min_monthly_inr": 35000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Machine Learning Internship",
@@ -1130,7 +2278,7 @@
 "salary_min_monthly_inr": 20000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Infrastructure & Engineering Internship",
@@ -1145,7 +2293,7 @@
 "deadline": "2027-01-09",
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst Fresher",
@@ -1158,7 +2306,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Network Engineer",
@@ -1171,7 +2319,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior AI Analyst Chennai",
@@ -1184,7 +2332,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Security Engineer",
@@ -1212,7 +2360,7 @@
 "deadline": "2026-12-27",
 "desc": "Team: Server / Platform Engineering&nbsp;Qualification: Degree or Diploma in Computer Science or rel...",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate - System Engineer",
@@ -1227,7 +2375,7 @@
 "deadline": "2026-12-24",
 "desc": "We are looking for a Associate - System Engineer to support the maintenance and reliability of our i...",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AL/ML Intern",
@@ -1244,7 +2392,7 @@
 "salary_min_monthly_inr": 21000,
 "job_type": "internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Developer I Full Stack Net",
@@ -1257,7 +2405,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Cloud Engineering Intern",
@@ -1270,7 +2418,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer Intern",
@@ -1283,7 +2431,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Business Program Management Apprentice",
@@ -1296,7 +2444,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Market Research Intern",
@@ -1309,7 +2457,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Data Analyst Intern SQL Python",
@@ -1361,7 +2509,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Internship Talent Acquisition Analytics",
@@ -1374,7 +2522,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Hardware R D Intern IOT Embedded Systems",
@@ -1387,7 +2535,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior AI Analyst",
@@ -1400,7 +2548,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Qc",
@@ -1413,7 +2561,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Quality Assurance Intern",
@@ -1439,7 +2587,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Video Creation Intern",
@@ -1465,7 +2613,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Developer",
@@ -1478,7 +2626,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Embedded Systems Intern",
@@ -1530,7 +2678,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Web Development Intern",
@@ -1556,7 +2704,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Native Experience Design Intern",
@@ -1569,7 +2717,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Intern Software Engineer",
@@ -1582,7 +2730,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Trainee System Engineer",
@@ -1595,7 +2743,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Product Configuration Management",
@@ -1608,7 +2756,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Fullstack Developer Internship",
@@ -1621,7 +2769,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Mobile App Developer Intern",
@@ -1660,7 +2808,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Trainee Consultant Power BI Job",
@@ -1673,7 +2821,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Trainee AI Job",
@@ -1686,7 +2834,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst Trainee",
@@ -1726,7 +2874,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -1740,7 +2888,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior iOS Developer",
@@ -1754,7 +2902,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer I",
@@ -1782,7 +2930,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "LLM Developer",
@@ -1796,7 +2944,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "QA Engineer",
@@ -1810,7 +2958,7 @@
 "deadline": "2026-12-31",
 "desc": "Role: QA EngineerEducation: Bachelors/ MastersExperience: 3-5 yearsLocation: Kochi, InfoparkRoles &a...",
 "first_seen": "2026-12-24",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer - Agentic Flows",
@@ -1852,7 +3000,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Software Engineer",
@@ -1866,7 +3014,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Infrastructure Devops Platform Engineer",
@@ -1890,7 +3038,7 @@
 "category": "DevOps/Cloud",
 "is_kochi": false,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering SMTS-SDET",
@@ -1902,7 +3050,7 @@
 "category": "Software Dev",
 "is_kochi": false,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Summer 2027 Intern- Technical Support",
@@ -1915,7 +3063,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "PMTS, Software Engineering",
@@ -1940,7 +3088,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Graduate Engineer Trainee",
@@ -1954,7 +3102,7 @@
 "is_fresher": true,
 "experience_text": "Freshers",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer - IT Enterprise Applications",
@@ -1968,7 +3116,7 @@
 "is_fresher": true,
 "experience_text": "Freshers/ Experienced",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer",
@@ -2071,7 +3219,7 @@
 "is_fresher": true,
 "experience_text": "Fresher / Entry level",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Automation Engineer",
@@ -2128,7 +3276,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Client Relationship Support (Apprentice - 12 Months)",
@@ -2142,7 +3290,7 @@
 "is_fresher": true,
 "deadline": "2027-01-05",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "International Product Support(Apprentice-12 Months)",
@@ -2156,7 +3304,7 @@
 "is_fresher": true,
 "deadline": "2027-01-05",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -2170,7 +3318,7 @@
 "is_fresher": true,
 "deadline": "2027-01-05",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Internship",
@@ -2187,7 +3335,7 @@
 "salary_min_monthly_inr": 8000,
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cybersecurity Internship",
@@ -2204,7 +3352,7 @@
 "salary_min_monthly_inr": 5000,
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Internship",
@@ -2219,7 +3367,7 @@
 "deadline": "2027-01-05",
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer Internship",
@@ -2234,7 +3382,7 @@
 "deadline": "2027-01-05",
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Developer Intern",
@@ -2249,7 +3397,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Mega walk-in for PHP Designer & UI Developer",
@@ -2263,7 +3411,7 @@
 "job_type": "walk-in",
 "experience_text": "1 to 5 Yrs",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Artificial Intelligence Engineer Intern",
@@ -2277,7 +3425,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineer I - Android Development [T500-30804]",
@@ -2291,7 +3439,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineer I - iOS Development [T500-30805]",
@@ -2305,7 +3453,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer - Core Java",
@@ -2319,7 +3467,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineer I - Testing - Automation Testing [T500-30797]",
@@ -2333,7 +3481,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer, Back End",
@@ -2347,7 +3495,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Developer I (Full Stack .Net)",
@@ -2361,7 +3509,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer",
@@ -2389,7 +3537,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst (Power BI & Azure Databricks)",
@@ -2403,7 +3551,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst (MIS)",
@@ -2417,7 +3565,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering Intern",
@@ -2432,7 +3580,7 @@
 "experience_text": "Batch 2027, 2028 & 2029 graduates",
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer Intern",
@@ -2447,7 +3595,7 @@
 "experience_text": "Batch 2027, 2028 & 2029 graduates",
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineering Intern",
@@ -2462,7 +3610,7 @@
 "experience_text": "Batch 2027, 2028 & 2029 graduates",
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Fresher opening",
@@ -2476,7 +3624,7 @@
 "is_fresher": true,
 "experience_text": "Batch 2028 graduates",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Mobile app developer Flutter Intern- ( NON PAID)",
@@ -2505,7 +3653,7 @@
 "is_fresher": true,
 "experience_text": "Fresher / Entry level",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Frontend Developer",
@@ -2547,7 +3695,7 @@
 "is_fresher": true,
 "experience_text": "Freshers and candidates with up to 1 year of experience are",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "QA Engineer Jobs for Freshers",
@@ -2614,7 +3762,7 @@
 "is_fresher": true,
 "deadline": "2027-01-14",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "API Developer Intern - Remote",
@@ -2628,7 +3776,7 @@
 "is_fresher": true,
 "deadline": "2027-01-15",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Sales & Business Development Intern – AI & Healthcare Technology",
@@ -2643,7 +3791,7 @@
 "deadline": "2027-01-13",
 "job_type": "walk-in",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Customer Support Engineer",
@@ -2659,7 +3807,7 @@
 "salary_text": "₹3 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "NLP Engineer / Data Engineer",
@@ -2675,7 +3823,7 @@
 "salary_text": "₹5–8 LPA",
 "salary_min_monthly_inr": 41666,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "India AI Fest 2027 Internship",
@@ -2692,7 +3840,7 @@
 "salary_min_monthly_inr": 7500,
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cyber Security Internship",
@@ -2709,7 +3857,7 @@
 "salary_min_monthly_inr": 5500,
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AL/ML Internship",
@@ -2743,7 +3891,7 @@
 "salary_min_monthly_inr": 8000,
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering Internship",
@@ -2773,7 +3921,7 @@
 "deadline": "2027-01-09",
 "job_type": "internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Product Configuration Management",
@@ -2786,7 +3934,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Software Intern",
@@ -2799,7 +3947,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SAP Integration Consultant - M-Files SAP Connector | EMEA (FIN/SWE/NOR/GER/UK)",
@@ -2815,7 +3963,7 @@
 "visa_sponsorship": true,
 "experience_text": "Not stated",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer",
@@ -2881,7 +4029,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Internship in Pune Hybrid",
@@ -2894,7 +4042,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Adversarial AI Research Intern Agents and LLM Apps",
@@ -2920,7 +4068,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Layer 1 Developer I 8 to 12 Years I Bengaluru",
@@ -2933,7 +4081,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior SAP Btp Full Stack Developer",
@@ -2946,7 +4094,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Engineer Dot Net Developer",
@@ -2959,7 +4107,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "6 Mar Quality Engineer Automation Fss",
@@ -3024,7 +4172,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Research Intern",
@@ -3076,7 +4224,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior AI Engineer",
@@ -3089,7 +4237,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Developer",
@@ -3102,7 +4250,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Devops Engineer Intern",
@@ -3154,7 +4302,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer Intern",
@@ -3167,7 +4315,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Native Experience Design Intern",
@@ -3180,7 +4328,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Early Carreers Wellsite Engineer Trainee",
@@ -3193,7 +4341,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Backend Developer Intern",
@@ -3220,7 +4368,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-23",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer",
@@ -3262,7 +4410,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer- Computer Vision",
@@ -3290,7 +4438,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -3414,7 +4562,7 @@
 "category": "Software Dev",
 "is_kochi": false,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Design Quality Engineer/ Data Analytics",
@@ -3428,7 +4576,7 @@
 "is_fresher": true,
 "experience_text": "Freshers",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst Intern",
@@ -3527,7 +4675,7 @@
 "is_fresher": true,
 "experience_text": "Fresher / Entry level",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate AI-ML Engineer",
@@ -3655,7 +4803,7 @@
 "deadline": "2027-01-22",
 "desc": "We are seeking a hands-on Full Stack Developer to develop, enhance, and support enterprise applicati...",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Flutter Developer Intern - Remote",
@@ -3669,7 +4817,7 @@
 "is_fresher": true,
 "deadline": "2027-01-15",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -3683,7 +4831,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer - Wireless features",
@@ -3697,7 +4845,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "CPQ Model Developer",
@@ -3711,7 +4859,7 @@
 "is_fresher": true,
 "deadline": "2027-01-09",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -3725,7 +4873,7 @@
 "is_fresher": true,
 "deadline": "2026-12-31",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cloud Engineer",
@@ -3739,7 +4887,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Graphics Software Engineer",
@@ -3753,7 +4901,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Agentic AI R&D Engineer",
@@ -3800,7 +4948,7 @@
 "deadline": "2027-01-09",
 "job_type": "internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Urgent Walk In Drive for UI Developer and PHP Designer !",
@@ -3828,7 +4976,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer - Intelligent Experiences",
@@ -3912,7 +5060,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer (Backend) - WWE Champions",
@@ -3926,7 +5074,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Professional, Software Development Engineering(Java Full Stack Developer)",
@@ -3954,7 +5102,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -3968,7 +5116,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst (Fresher)",
@@ -4094,7 +5242,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer Intern",
@@ -4162,7 +5310,7 @@
 "category": "AI/ML",
 "is_kochi": false,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Engineering D & D",
@@ -4190,7 +5338,7 @@
 "salary_text": "₹5 LPA",
 "salary_min_monthly_inr": 41666,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineering Intern, Gen AI",
@@ -4218,7 +5366,7 @@
 "is_fresher": true,
 "job_type": "full-time",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Trainee AI, Bangalore",
@@ -4274,7 +5422,7 @@
 "deadline": "2026-12-30",
 "desc": "WE'RE HIRING!6months - 1 Year of ExperienceWe are looking for a passionate and enthusiastic Flutter...",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Python AI Engineer",
@@ -4287,7 +5435,7 @@
 "is_kochi": false,
 "deadline": "2027-01-31",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": ".Net Developer",
@@ -4300,7 +5448,7 @@
 "is_kochi": false,
 "deadline": "2027-01-31",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer – Fresher",
@@ -4314,7 +5462,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AEO & GEO Specialist – AI Search Optimization",
@@ -4327,7 +5475,7 @@
 "is_kochi": false,
 "deadline": "2026-12-27",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Power Platform Developer",
@@ -4340,7 +5488,7 @@
 "is_kochi": false,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Mobile Application Developer",
@@ -4356,7 +5504,7 @@
 "salary_text": "₹8–10 LPA",
 "salary_min_monthly_inr": 66666,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer",
@@ -4372,7 +5520,7 @@
 "salary_text": "₹12–16 LPA",
 "salary_min_monthly_inr": 100000,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer",
@@ -4386,7 +5534,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "QA Automation Engineer – Consultant (Re-Engage)",
@@ -4401,7 +5549,7 @@
 "salary_text": "₹7–13.7 LPA",
 "salary_min_monthly_inr": 58333,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Developer",
@@ -4415,7 +5563,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Web Development Internship",
@@ -4432,7 +5580,7 @@
 "salary_min_monthly_inr": 10000,
 "job_type": "internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analytics Internship",
@@ -4449,7 +5597,7 @@
 "salary_min_monthly_inr": 10000,
 "job_type": "internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Science & ML Internship",
@@ -4466,7 +5614,7 @@
 "salary_min_monthly_inr": 10000,
 "job_type": "internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Intern",
@@ -4483,7 +5631,7 @@
 "salary_min_monthly_inr": 20000,
 "job_type": "internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Intern Bachelors Software Eng",
@@ -4498,7 +5646,7 @@
 "deadline": "2027-01-04",
 "job_type": "internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Embedded Software Internship",
@@ -4513,7 +5661,7 @@
 "deadline": "2027-01-09",
 "job_type": "internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Developer Fresher",
@@ -4526,7 +5674,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Fullstack Web Development Intern",
@@ -4633,7 +5781,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Summer Intern AI ML",
@@ -4711,7 +5859,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineering Apprentice",
@@ -4724,7 +5872,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cyber Security Intern",
@@ -4880,7 +6028,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Devops Engineer Intern",
@@ -4945,7 +6093,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer Intern",
@@ -4958,7 +6106,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Web Development Intern",
@@ -5023,7 +6171,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-22"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Wordpress Web Development Internship",
@@ -5090,7 +6238,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cyber Security Intern",
@@ -5172,7 +6320,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-22",
-"last_seen": "2026-12-22"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer",
@@ -5434,7 +6582,7 @@
 "is_fresher": true,
 "experience_text": "Freshers/ Experienced",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Analyst - Data Analytics",
@@ -5447,7 +6595,7 @@
 "is_kochi": false,
 "experience_text": "0-4 (Years)",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Test Automation Engineer",
@@ -5460,7 +6608,7 @@
 "is_kochi": false,
 "experience_text": "0-4 (Years)",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Data Analyst Intern",
@@ -5604,7 +6752,7 @@
 "is_fresher": true,
 "experience_text": "Fresher / Entry level",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Engineer Intern",
@@ -5633,7 +6781,7 @@
 "deadline": "2026-12-31",
 "desc": "We are looking for a results-driven Business Development Executive with 1+ years of experience in So...",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "MS SQL Developer",
@@ -5647,7 +6795,7 @@
 "deadline": "2027-01-21",
 "desc": "We are seeking a skilled SQL Developer to join our dynamic team. Your primary focus will be on desig...",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "ASP.NET MVC Developer",
@@ -5661,7 +6809,7 @@
 "deadline": "2027-01-21",
 "desc": "Job OverviewWe are looking for an ASP.NET MVC Developer to join our development team. The selected c...",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "QA Automation & Performance Test Engineer",
@@ -5675,7 +6823,7 @@
 "deadline": "2027-01-21",
 "desc": "Job Description – QA Automation &amp; Performance Test EngineerPosition: QA Automation &amp; Perform...",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Software Developer in test",
@@ -5689,7 +6837,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer in Test",
@@ -5703,7 +6851,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer in Test (SDET)",
@@ -5717,7 +6865,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -5731,7 +6879,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "salary_text": "₹16.5–18.2 LPA",
 "salary_min_monthly_inr": 137500
 },
@@ -5747,7 +6895,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "EAD2-JD003 Drive Software Developer",
@@ -5760,7 +6908,7 @@
 "is_kochi": false,
 "deadline": "2026-12-31",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Graduate Engineer Trainee - Quality",
@@ -5774,7 +6922,7 @@
 "is_fresher": true,
 "deadline": "2027-01-02",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer - Ui path",
@@ -5788,7 +6936,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engr I - C++",
@@ -5801,7 +6949,7 @@
 "is_kochi": false,
 "deadline": "2027-01-02",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Application Developer",
@@ -5814,7 +6962,7 @@
 "is_kochi": false,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer in Test (SDET)",
@@ -5828,7 +6976,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer",
@@ -5842,7 +6990,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer",
@@ -5856,7 +7004,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "DevOps Engineer",
@@ -5870,7 +7018,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer - AWS",
@@ -5884,7 +7032,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer - Java",
@@ -5898,7 +7046,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Functional Software QA Engineer",
@@ -5912,7 +7060,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer",
@@ -5926,7 +7074,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Frontend Engineer",
@@ -5940,7 +7088,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Audio Software Engineer",
@@ -5954,7 +7102,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -5968,7 +7116,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Site Reliability Engineer",
@@ -5982,7 +7130,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer",
@@ -5996,7 +7144,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Fullstack Engineer",
@@ -6010,7 +7158,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Front End Engineer",
@@ -6024,7 +7172,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Application Support Engineer",
@@ -6038,7 +7186,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Security Engineer",
@@ -6052,7 +7200,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "ML System Software Engineer",
@@ -6066,7 +7214,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Developer",
@@ -6080,7 +7228,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer",
@@ -6094,7 +7242,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Gen Ai Engineer",
@@ -6108,7 +7256,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Automation Test Engineer",
@@ -6121,7 +7269,7 @@
 "is_kochi": false,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Avaloq Developer",
@@ -6135,7 +7283,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Mainframe developer",
@@ -6149,7 +7297,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Reporting Developer",
@@ -6163,7 +7311,7 @@
 "is_fresher": true,
 "deadline": "2027-01-04",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Developer L1",
@@ -6177,7 +7325,7 @@
 "is_fresher": true,
 "deadline": "2027-01-03",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -6191,7 +7339,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "2-MONTH TRAINING → 100% JOB OPPORTUNITY(Website & App Developer)",
@@ -6205,7 +7353,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-21",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Generative AI Engineer",
@@ -6264,7 +7412,7 @@
 "salary_min_monthly_inr": 10000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Development Internship",
@@ -6281,7 +7429,7 @@
 "salary_min_monthly_inr": 10000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineer",
@@ -6353,7 +7501,7 @@
 "job_type": "internship",
 "experience_text": "Google: Intern / apprentice",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Customer and Partner Solutions Engineering Intern, BS/MS, Summer 2027 (English)",
@@ -6424,7 +7572,7 @@
 "is_fresher": true,
 "experience_text": "Fresher / Entry level",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Software Engineer (Intern)",
@@ -6583,7 +7731,7 @@
 "is_kochi": false,
 "deadline": "2027-01-02",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -6599,7 +7747,7 @@
 "salary_text": "₹3–6 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Odoo ERP Developer Internship",
@@ -6616,7 +7764,7 @@
 "salary_min_monthly_inr": 3000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SQL Trainee",
@@ -6629,7 +7777,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SAP Abap Trainee",
@@ -6642,7 +7790,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer - Python , Java , Dotnet , SQL",
@@ -6657,7 +7805,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Immediate Hiring For Software Developer",
@@ -6672,7 +7820,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Firmware Developer",
@@ -6687,7 +7835,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Full Stack Developer (Java + Angular)",
@@ -6702,7 +7850,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "System Admin,System Service Engineer - Freshers",
@@ -6717,7 +7865,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Fresher Software Development Intern - Java/Python - AI & Full stack",
@@ -6732,7 +7880,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Medical Coder- Non Certified- Fresher - Any Life Sciences",
@@ -6747,7 +7895,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Dotnet developer | Data Analytics with Python (Chennai)",
@@ -6762,7 +7910,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer-C sharp -Walk In Drive",
@@ -6776,7 +7924,7 @@
 "job_type": "walk-in",
 "experience_text": "1 to 5 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Neurealm - Walkin drive - Nov 28 - Python developer",
@@ -6791,7 +7939,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Developer Intern (Kerala)",
@@ -6806,7 +7954,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer",
@@ -6821,7 +7969,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "WERE HIRING | FLUTTER With ANDROID DEVELOPER (FRESHERS) | Walk-in Interview",
@@ -6836,7 +7984,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Drive Java Developer 2016 21 Oct - 28 Oct (Indore)",
@@ -6866,7 +8014,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Freshers!! (JAVA Developers) (Indore)",
@@ -7208,7 +8356,7 @@
 "salary_text": "10-15 LPA",
 "salary_min_monthly_inr": 83333,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -7224,7 +8372,7 @@
 "salary_text": "6-9 LPA",
 "salary_min_monthly_inr": 50000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Python with AI Engineer",
@@ -7240,7 +8388,7 @@
 "salary_text": "6-10 LPA",
 "salary_min_monthly_inr": 50000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "2027 Campus Hire",
@@ -7256,7 +8404,7 @@
 "salary_text": "18-24 LPA",
 "salary_min_monthly_inr": 150000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer",
@@ -7271,7 +8419,7 @@
 "salary_text": "30-40 LPA",
 "salary_min_monthly_inr": 250000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Flutter Developer",
@@ -7284,7 +8432,7 @@
 "is_kochi": false,
 "experience_text": "2+ years",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "DevOps / Cloud Intern | Pune — Apply Now",
@@ -7312,7 +8460,7 @@
 "is_fresher": true,
 "deadline": "2027-02-02",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Back End Developer",
@@ -7328,7 +8476,7 @@
 "salary_text": "₹8–10 LPA",
 "salary_min_monthly_inr": 66666,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Fresher Software Developer",
@@ -7344,7 +8492,7 @@
 "salary_text": "₹8–10 LPA",
 "salary_min_monthly_inr": 66666,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Developer Internship",
@@ -7361,7 +8509,7 @@
 "salary_min_monthly_inr": 5000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer",
@@ -7395,7 +8543,7 @@
 "salary_min_monthly_inr": 7000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IOS Developer Intern",
@@ -7421,7 +8569,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Hardware Engineering Intern",
@@ -7473,7 +8621,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software QA Analyst",
@@ -7486,7 +8634,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Science Intern Machine Learning Advanced Data Analytics",
@@ -7564,7 +8712,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cyber Security Intern",
@@ -7616,7 +8764,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Orbital Edge Compute Research Intern",
@@ -7655,7 +8803,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst Intern",
@@ -7668,7 +8816,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Railway System Engineer",
@@ -7681,7 +8829,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Front End Developer Intern",
@@ -7720,7 +8868,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Web Development Intern",
@@ -7746,7 +8894,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior AI Engineer",
@@ -7759,7 +8907,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cybersecurity Engineer I",
@@ -7785,7 +8933,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Web Development Intern",
@@ -7889,7 +9037,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior AI ML Engineer",
@@ -8006,7 +9154,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineer Data Analytics",
@@ -8019,7 +9167,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Automation Engineer",
@@ -8032,7 +9180,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Advanced Data Engineer I",
@@ -8045,7 +9193,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Embedded Intern",
@@ -8058,7 +9206,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate ML Data Operations Go AI Operations",
@@ -8071,7 +9219,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Mes Junior Developer",
@@ -8084,7 +9232,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Advanced IT Developer I Veeva Vault Quality Configuration",
@@ -8097,7 +9245,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "in System Engineer I Edi Support Specialist SQL",
@@ -8110,7 +9258,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Quality Assurance Engineer I Alexa Connectivity Devices",
@@ -8123,7 +9271,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SDE I Intern Amazon University Talent Acquisition",
@@ -8136,7 +9284,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer I Data Engineer I",
@@ -8162,7 +9310,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer I Full Stack",
@@ -8175,7 +9323,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Stibo Step Jr Developer",
@@ -8204,7 +9352,7 @@
 "visa_sponsorship": true,
 "experience_text": "Not stated",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "MAIT Electrical and Test Engineer",
@@ -8220,7 +9368,7 @@
 "visa_sponsorship": true,
 "experience_text": "Not stated",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Test Engineer",
@@ -8236,7 +9384,7 @@
 "salary_text": "12-18 LPA",
 "salary_min_monthly_inr": 100000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analytics Intern, Gurugram",
@@ -8293,7 +9441,7 @@
 "salary_min_monthly_inr": 8000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer Artificial Intelligence And Machine Learning",
@@ -8307,7 +9455,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Developer",
@@ -8363,7 +9511,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer – Agentic CRM",
@@ -8516,7 +9664,7 @@
 "is_kochi": false,
 "experience_text": "3+ years (Flutter Mobile Developer)",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Frontend",
@@ -8529,7 +9677,7 @@
 "is_kochi": false,
 "experience_text": "9 years of experience",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Flutter Developer",
@@ -8542,7 +9690,7 @@
 "is_kochi": false,
 "experience_text": "7 years",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Flutter Frontend Developer",
@@ -8555,7 +9703,7 @@
 "is_kochi": false,
 "experience_text": "5 years",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Flutter Developer",
@@ -8568,7 +9716,7 @@
 "is_kochi": false,
 "experience_text": "3 years",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Développeur Fullstack React/Flutter (CRO / A/B Testing) H/F",
@@ -8581,7 +9729,7 @@
 "is_kochi": false,
 "experience_text": "3+ years (Flutter Developer)",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineering",
@@ -8597,7 +9745,7 @@
 "salary_text": "6-10 LPA",
 "salary_min_monthly_inr": 50000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cloud DevOps Engineer",
@@ -8612,7 +9760,7 @@
 "salary_text": "18-26 LPA",
 "salary_min_monthly_inr": 150000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -8627,7 +9775,7 @@
 "salary_text": "20-35 LPA",
 "salary_min_monthly_inr": 166666,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Developer in Test",
@@ -8643,7 +9791,7 @@
 "salary_text": "12-16 LPA",
 "salary_min_monthly_inr": 100000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Support Engineer – SQL",
@@ -8656,7 +9804,7 @@
 "is_kochi": false,
 "deadline": "2027-01-09",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Video Content Creator & Motion Graphics Editor",
@@ -8669,7 +9817,7 @@
 "is_kochi": false,
 "deadline": "2027-01-10",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Testing | Freshers - 2026/2027 Batch",
@@ -8683,7 +9831,7 @@
 "is_fresher": true,
 "deadline": "2027-02-01",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Quality Assurance (QA), Regulatory Affairs",
@@ -8697,7 +9845,7 @@
 "is_fresher": true,
 "deadline": "2027-01-01",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full-Stack Developer",
@@ -8726,7 +9874,7 @@
 "is_kochi": false,
 "deadline": "2026-12-31",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Network Engineer",
@@ -8740,7 +9888,7 @@
 "is_fresher": true,
 "deadline": "2027-01-01",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Hardware Test Engineer",
@@ -8753,7 +9901,7 @@
 "is_kochi": false,
 "deadline": "2026-12-25",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Communication Networks Testing Engineer",
@@ -8783,7 +9931,7 @@
 "salary_min_monthly_inr": 25000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Science and Machine Learning Internship",
@@ -8800,7 +9948,7 @@
 "salary_min_monthly_inr": 35000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer Internship",
@@ -8817,7 +9965,7 @@
 "salary_min_monthly_inr": 8000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Generative AI Internship",
@@ -8847,7 +9995,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Data Engineer",
@@ -8860,7 +10008,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Boomi Integration Developer with Mdh Contract Jr",
@@ -8899,7 +10047,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer Intern React Native",
@@ -8951,7 +10099,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "in Associate AI Security Nn Advisory Mumbai",
@@ -8964,7 +10112,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering Intern Nextgen",
@@ -8990,7 +10138,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Mern Stack Development Internship",
@@ -9042,7 +10190,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cyber Security Soc Intern",
@@ -9055,7 +10203,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Java Developer",
@@ -9068,7 +10216,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Automation Engineer",
@@ -9081,7 +10229,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Support Engineer I",
@@ -9094,7 +10242,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Customer Support Engineer I",
@@ -9107,7 +10255,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Devops Engineer",
@@ -9120,7 +10268,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer I",
@@ -9133,7 +10281,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Analytics Intern",
@@ -9146,7 +10294,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Fresher",
@@ -9159,7 +10307,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI ML Intern",
@@ -9188,7 +10336,7 @@
 "visa_sponsorship": true,
 "experience_text": "Not stated",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Flight Structures Test Engineer (m/f/d)",
@@ -9204,7 +10352,7 @@
 "visa_sponsorship": true,
 "experience_text": "Not stated",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Analyst - Commercial Analytics",
@@ -9218,7 +10366,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SAP S/4HANA – ABAP Developer",
@@ -9231,7 +10379,7 @@
 "is_kochi": false,
 "deadline": "2026-12-23",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT System Engineer",
@@ -9244,7 +10392,7 @@
 "is_kochi": false,
 "deadline": "2026-12-25",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Android Automotive Engineer",
@@ -9257,7 +10405,7 @@
 "is_kochi": false,
 "deadline": "2026-12-25",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Android AOSP Hardware Enablement Engineer",
@@ -9270,7 +10418,7 @@
 "is_kochi": false,
 "deadline": "2026-12-25",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "MERN STACK TRAINEE",
@@ -9284,7 +10432,7 @@
 "is_fresher": true,
 "deadline": "2026-12-23",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer_100% Remote",
@@ -9676,7 +10824,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "deadline": "2026-12-25"
 },
 {
@@ -9733,7 +10881,7 @@
 "is_fresher": true,
 "experience_text": "Freshers/ Experienced",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Oracle PL/SQL Developer",
@@ -9747,7 +10895,7 @@
 "deadline": "2027-01-15",
 "desc": "About the Role As an Oracle PLSQL Developer, you will be responsible for developing, testing, debugg...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Frontend Developer (React & Next.js) - 4 Openings",
@@ -9761,7 +10909,7 @@
 "deadline": "2027-01-15",
 "desc": "Role OverviewWe are looking for a disciplined and highly skilled Frontend Developer to join our team...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Engineer",
@@ -9775,7 +10923,7 @@
 "deadline": "2026-12-26",
 "desc": "We are seeking a motivated Technical Support Engineer with hands-on experience in Windows Server, we...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Support Engineer",
@@ -9788,7 +10936,7 @@
 "is_kochi": false,
 "deadline": "2027-01-31",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "ColdFusion Developer",
@@ -9801,7 +10949,7 @@
 "is_kochi": false,
 "deadline": "2026-12-29",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Laravel Developer",
@@ -9817,7 +10965,7 @@
 "salary_text": "₹3–4 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer",
@@ -9833,7 +10981,7 @@
 "salary_text": "₹4–6 LPA",
 "salary_min_monthly_inr": 33333,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Engineer",
@@ -9847,7 +10995,7 @@
 "is_fresher": true,
 "deadline": "2026-12-26",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer Engineer",
@@ -9861,7 +11009,7 @@
 "is_fresher": true,
 "deadline": "2026-12-26",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Support Engineer",
@@ -9875,7 +11023,7 @@
 "is_fresher": true,
 "deadline": "2026-12-26",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Analytics & Modeling Analyst",
@@ -9889,7 +11037,7 @@
 "is_fresher": true,
 "deadline": "2026-12-30",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Developer Internship",
@@ -9906,7 +11054,7 @@
 "salary_min_monthly_inr": 5000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer",
@@ -9957,7 +11105,7 @@
 "salary_min_monthly_inr": 2000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Machine Learning Engineer Internship",
@@ -9974,7 +11122,7 @@
 "salary_min_monthly_inr": 8000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analytics Internship",
@@ -9991,7 +11139,7 @@
 "salary_min_monthly_inr": 35000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cyber Security Intern",
@@ -10004,7 +11152,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Growth Associate Intern",
@@ -10017,7 +11165,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Internship for Oracle Cpq Cloud",
@@ -10030,7 +11178,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Dsp Embedded Intern",
@@ -10043,7 +11191,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Phd Research Intern",
@@ -10056,7 +11204,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Embedded Systems Internship in Delhi",
@@ -10069,7 +11217,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Technical Data Engineer",
@@ -10082,7 +11230,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Data Engineer",
@@ -10095,7 +11243,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "The Core Engineering Associate Software Engineering",
@@ -10108,7 +11256,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Devops Intern",
@@ -10134,7 +11282,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Development Internship",
@@ -10147,7 +11295,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Intern",
@@ -10160,7 +11308,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Science Intern Agentic AI ML Dec",
@@ -10186,7 +11334,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Genai Machine Learning Intern",
@@ -10199,7 +11347,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Fresher opening",
@@ -10212,35 +11360,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
-},
-{
-"title": "SOFTWARE TESTING TRAINEE",
-"company": "Softnotions Technologies (P) Ltd",
-"location": "Technopark, Thiruvananthapuram, Kerala",
-"apply_url": "https://technopark.in/job-details/34901",
-"source": "Technopark Jobs",
-"posted_or_email_date": "2026-12-17",
-"category": "Software Dev",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
-},
-{
-"title": "FLUTTER TRAINEE",
-"company": "Softnotions Technologies (P) Ltd",
-"location": "Technopark, Thiruvananthapuram, Kerala",
-"apply_url": "https://technopark.in/job-details/34900",
-"source": "Technopark Jobs",
-"posted_or_email_date": "2026-12-17",
-"category": "Mobile",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Systems Engineer",
@@ -10254,7 +11374,7 @@
 "is_fresher": true,
 "deadline": "2026-12-26",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Automation Internship",
@@ -10267,7 +11387,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Systems Engineer (XR Platforms)",
@@ -10503,7 +11623,7 @@
 "category": "DevOps/Cloud",
 "is_kochi": false,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Azure AI Platform- Embedded Product Engineer",
@@ -10544,7 +11664,7 @@
 "salary_min_monthly_inr": 10416,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer Intern",
@@ -10558,7 +11678,7 @@
 "is_fresher": true,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Elancer IT Solutions Walkin Drive 2026 for Desktop Support Engineer in Hyderabad",
@@ -10585,7 +11705,7 @@
 "is_kochi": false,
 "deadline": "2026-12-30",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cyber Security Tester - Trainee",
@@ -10641,7 +11761,7 @@
 "salary_text": "₹3–4 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "QA Engineer",
@@ -10657,7 +11777,7 @@
 "salary_text": "₹3–4 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineer Trainee",
@@ -10673,7 +11793,7 @@
 "salary_text": "₹3 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Web Developer",
@@ -10703,7 +11823,7 @@
 "is_fresher": true,
 "deadline": "2026-12-30",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "RPA Developer Intern",
@@ -10720,7 +11840,7 @@
 "salary_min_monthly_inr": 5000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cyber Security Internship",
@@ -10737,7 +11857,7 @@
 "salary_min_monthly_inr": 28000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Internship",
@@ -10754,7 +11874,7 @@
 "salary_min_monthly_inr": 1000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analytics Internship",
@@ -10771,7 +11891,7 @@
 "salary_min_monthly_inr": 12000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI/ML Internship",
@@ -10786,7 +11906,7 @@
 "deadline": "2026-12-30",
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Graduate Apprentice Trainee B Tech Freshers",
@@ -10812,7 +11932,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Associate Software Engineer",
@@ -10825,7 +11945,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Associate Data Scientist AI Data",
@@ -10838,7 +11958,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Quality Assurance Engineer I Alexa Connectivity Devices",
@@ -10851,7 +11971,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Rf Engineer Intern",
@@ -10864,7 +11984,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior SAP Datasphere Developer",
@@ -10877,7 +11997,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Cloud",
@@ -10890,7 +12010,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Cloud Ops",
@@ -10903,7 +12023,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Video Editor Intern AI Video Motion Graphics",
@@ -10916,7 +12036,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Solution Engineer I Cloud",
@@ -10929,7 +12049,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Data Engineer Data Warehouse Solutions",
@@ -10942,7 +12062,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineer Investment Systems and Integration Net Engineer",
@@ -10955,7 +12075,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate QA Automation Test Engineer Playwright Selenium Python",
@@ -10968,7 +12088,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Trainee Iti Fresher Graduate",
@@ -10981,7 +12101,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Postgres Db Developer Junior",
@@ -10994,7 +12114,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Developer",
@@ -11007,7 +12127,7 @@
 "is_kochi": false,
 "job_type": "walk-in",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Internship Android Hmi Development",
@@ -11020,7 +12140,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Data Engineer",
@@ -11033,7 +12153,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineering L2 Bengaluru Associate Software Engineering",
@@ -11046,7 +12166,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Intern IT Infrastructure Engineering",
@@ -11059,7 +12179,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Engineer",
@@ -11071,7 +12191,7 @@
 "category": "Web Dev",
 "is_kochi": false,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Graduate Engineer Trainee",
@@ -11085,7 +12205,7 @@
 "is_fresher": true,
 "deadline": "2026-12-30",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "job_type": "internship",
 "experience_text": "LinkedIn: entry level / internship"
 },
@@ -11239,7 +12359,7 @@
 "category": "AI/ML",
 "is_kochi": false,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Science + AI Intern",
@@ -11254,7 +12374,7 @@
 "experience_text": "Batch 2027, 2028 & 2029 graduates",
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Software Engineer – System QA",
@@ -11268,7 +12388,7 @@
 "is_fresher": true,
 "experience_text": "Experienced",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Trainee",
@@ -11282,7 +12402,7 @@
 "is_fresher": true,
 "experience_text": "Freshers",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer",
@@ -11296,7 +12416,7 @@
 "deadline": "2027-01-15",
 "desc": "Job SummaryWe are looking for a skilled Senior AI Developer with 5+ years of overall software develo...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Security Engineer Trainee",
@@ -11311,7 +12431,7 @@
 "deadline": "2027-01-30",
 "desc": "Role Summary:We are looking for a proactive and enthusiastic Security Engineer Trainee to join our S...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Cloud Engineer",
@@ -11326,7 +12446,7 @@
 "deadline": "2027-01-30",
 "desc": "About the RoleThe Cloud Platform Team owns the solutions, implementation, and management of Client a...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Presales- AI",
@@ -11340,7 +12460,7 @@
 "deadline": "2027-01-30",
 "desc": "Role SummaryWe are seeking an experienced Presales Solution Architect – AI to own the end-to-end pre...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "DevOps Engineer",
@@ -11354,7 +12474,7 @@
 "deadline": "2027-01-30",
 "desc": "Role OverviewWe are looking for a skilled DevOps Engineer with 2–5 years of experience to design, au...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "DevOps Intern",
@@ -11369,7 +12489,7 @@
 "deadline": "2027-01-30",
 "desc": "About the RoleWe are looking for enthusiastic and motivated DevOps Cloud Interns to join our team. T...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer (.NET and Angular)",
@@ -11425,7 +12545,7 @@
 "salary_text": "₹3–6 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer",
@@ -11441,7 +12561,7 @@
 "salary_text": "₹5.5 LPA",
 "salary_min_monthly_inr": 45833,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Test Engineer",
@@ -11457,7 +12577,7 @@
 "salary_text": "₹5 LPA",
 "salary_min_monthly_inr": 41666,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineer Trainee - Electronics",
@@ -11471,7 +12591,7 @@
 "is_fresher": true,
 "deadline": "2026-12-26",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Graduate Engineer Trainee",
@@ -11485,7 +12605,7 @@
 "is_fresher": true,
 "deadline": "2026-12-26",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Geospatial Web Mapping Internship",
@@ -11502,7 +12622,7 @@
 "salary_min_monthly_inr": 5000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Engineer",
@@ -11517,7 +12637,7 @@
 "deadline": "2026-12-29",
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Test Engineer Fresher",
@@ -11530,7 +12650,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst Intern Freshers",
@@ -11556,7 +12676,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SDE I Intern Amazon University Talent Acquisition",
@@ -11569,7 +12689,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cybersecurity Compliance Intern",
@@ -11595,7 +12715,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer I",
@@ -11608,7 +12728,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Design Engineering",
@@ -11621,7 +12741,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Systems Engineer",
@@ -11634,7 +12754,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Systems Engineer I",
@@ -11647,7 +12767,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Strategy Research Intern",
@@ -11702,7 +12822,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Gen AI & Enterprise AI Architecture",
@@ -11898,7 +13018,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SDE Intern",
@@ -11915,7 +13035,7 @@
 "salary_min_monthly_inr": 9166,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer Associate",
@@ -11929,7 +13049,7 @@
 "is_fresher": true,
 "experience_text": "0-2 (Years)",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "deadline": "2026-12-30"
 },
 {
@@ -11957,7 +13077,7 @@
 "deadline": "2026-12-31",
 "desc": "WE'RE HIRING – AI DEVELOPMENT EXECUTIVEInspite Technologies Pvt. Ltd. | Infopark, Kochi-------------...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "WE'RE HIRING – AI MARKETING EXECUTIVE",
@@ -11971,7 +13091,7 @@
 "deadline": "2026-12-31",
 "desc": "WE'RE HIRING – AI MARKETING EXECUTIVEInspite Technologies Pvt. Ltd. | Infopark, Kochi---------------...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Trainee – Software Development, AI & Data Technologies",
@@ -11987,7 +13107,7 @@
 "salary_text": "₹3–4 LPA",
 "salary_min_monthly_inr": 25000,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Support Engineer Internship",
@@ -12004,7 +13124,7 @@
 "salary_min_monthly_inr": 8000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Generative AI Training Internship",
@@ -12021,7 +13141,7 @@
 "salary_min_monthly_inr": 20000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Internship",
@@ -12038,7 +13158,7 @@
 "salary_min_monthly_inr": 15000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Machine Learning Internship",
@@ -12055,7 +13175,7 @@
 "salary_min_monthly_inr": 23000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Quality Assurance Intern Gujarat",
@@ -12068,7 +13188,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Quality Assurance Intern Maharashtra",
@@ -12081,7 +13201,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Artificial Intelligence AI Internship in Gurgaon Delhi Delhi",
@@ -12094,7 +13214,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Junior Mid QA Manual Automation Engineer",
@@ -12107,7 +13227,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior QA Automation Engineer",
@@ -12120,7 +13240,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate ML Data Operations Go AI Operations",
@@ -12133,7 +13253,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Power Platform Developer",
@@ -12146,7 +13266,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "QA Automation Engineer Junior to Mid Level AI First",
@@ -12159,7 +13279,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI and Business Strategy Intern",
@@ -12185,7 +13305,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Science Data Analyst Fresher Mnc Jobs Inr 42k",
@@ -12198,7 +13318,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst Fresher",
@@ -12211,7 +13331,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Service Engineer Trainee",
@@ -12224,7 +13344,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Research Intern Phd Autonomous Infrastructure and Telemetry",
@@ -12237,7 +13357,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Research Intern Phd Storage Systems for AI",
@@ -12250,7 +13370,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate AI Automation Developer",
@@ -12276,7 +13396,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Laravel Developer Intern",
@@ -12289,7 +13409,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Control System Engineer (m/f/d)",
@@ -12375,7 +13495,7 @@
 "is_fresher": true,
 "experience_text": "Batch 2027 graduates",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer",
@@ -12447,7 +13567,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SDE Instructor Mtech Students Only Internship in Bangalore",
@@ -12460,7 +13580,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Product Quality Engineer Intern",
@@ -12473,7 +13593,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Engineering",
@@ -12486,7 +13606,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Development Intern AI First",
@@ -12499,7 +13619,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Fresher opening",
@@ -12540,7 +13660,7 @@
 "deadline": "2026-12-31",
 "desc": "We are seeking a motivated Software Engineer to develop, test, deploy, and support web applications....",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst Internship",
@@ -12574,7 +13694,7 @@
 "salary_min_monthly_inr": 45000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cybersecurity Software Intern",
@@ -12600,7 +13720,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst I",
@@ -12626,7 +13746,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineering",
@@ -12639,7 +13759,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Devops Engineer",
@@ -12678,7 +13798,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Video Editor Intern Claude AI Prompt Engineering Video Editing",
@@ -12717,7 +13837,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer Intern",
@@ -12730,7 +13850,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Product Engineer Intern Devops",
@@ -12743,7 +13863,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer, CloudOps",
@@ -12786,7 +13906,7 @@
 "deadline": "2027-01-11",
 "desc": "Role overviewYou will research methods in your domain, design and test solutions, and evaluate them...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Officer – QA / Junior Officer – QA",
@@ -12832,21 +13952,7 @@
 "salary_text": "₹8–12 LPA",
 "salary_min_monthly_inr": 66666,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
-},
-{
-"title": "SYSTEM ENGINEER L1",
-"company": "Wipro Limited",
-"location": "Mumbai, India",
-"apply_url": "https://unstop.com/jobs/system-engineer-l1-wipro-limited-1854524",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-11",
-"category": "DevOps/Cloud",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-22"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Trainee – QA",
@@ -12897,7 +14003,7 @@
 "salary_min_monthly_inr": 35000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer Internship",
@@ -12944,7 +14050,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SDE Instructor Intern Mtech Cse",
@@ -12970,7 +14076,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Analytics Intern",
@@ -12983,7 +14089,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer I",
@@ -12996,7 +14102,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineer Trainee",
@@ -13009,7 +14115,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Quality Engineer I",
@@ -13022,7 +14128,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer I Translation Services Data and Analytics",
@@ -13035,7 +14141,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Developer Intern",
@@ -13048,7 +14154,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Devops Engineer",
@@ -13061,7 +14167,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Software Engineer System QA",
@@ -13074,7 +14180,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SAP Jr Fiori Developer",
@@ -13087,7 +14193,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Engineer AI ML",
@@ -13100,7 +14206,7 @@
 "is_kochi": true,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI/ML Internship",
@@ -13134,7 +14240,7 @@
 "salary_min_monthly_inr": 15000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer (UI) - Winter Internship",
@@ -13149,7 +14255,7 @@
 "deadline": "2026-12-26",
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "System Software Engineer - GPU Profiling",
@@ -13250,7 +14356,7 @@
 "deadline": "2026-12-31",
 "desc": "We are hiring passionate freshers with strong Python programming skills and an interest in Artificia...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer",
@@ -13310,21 +14416,7 @@
 "is_fresher": true,
 "deadline": "2026-12-26",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
-},
-{
-"title": "Application Solution Developer",
-"company": "Oracle",
-"location": "Bangalore, India",
-"apply_url": "https://unstop.com/jobs/application-solution-developer-oracle-1849622",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-10",
-"category": "Software Dev",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-21"
+"last_seen": "2026-12-25"
 },
 {
 "title": "SRE Technical Specialist",
@@ -13352,7 +14444,7 @@
 "is_fresher": true,
 "deadline": "2026-12-26",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer 4A",
@@ -13381,20 +14473,6 @@
 "deadline": "2026-12-23",
 "first_seen": "2026-12-20",
 "last_seen": "2026-12-22"
-},
-{
-"title": "Data Engineer",
-"company": "NTT Data",
-"location": "Bangalore, India",
-"apply_url": "https://unstop.com/jobs/data-engineer-ntt-data-1849771",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-10",
-"category": "Data",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-21"
 },
 {
 "title": "Python AI Developer Trainee Internship",
@@ -13460,7 +14538,7 @@
 "deadline": "2026-12-26",
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Web based Application Development Internship",
@@ -13475,7 +14553,7 @@
 "deadline": "2026-12-25",
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Automation Engineer I",
@@ -13553,7 +14631,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Data Scientist Modeling Analytics Pipelines",
@@ -13592,7 +14670,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineer Core Java",
@@ -13618,7 +14696,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Graduate Engineering Rotation Program Train Control System Engineer",
@@ -13665,7 +14743,7 @@
 "salary_min_monthly_inr": 15000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst Internship",
@@ -13682,7 +14760,7 @@
 "salary_min_monthly_inr": 28000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Frontend Development Internship",
@@ -13699,7 +14777,7 @@
 "salary_min_monthly_inr": 15000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer I, Translation Services Data and Analytics",
@@ -13713,7 +14791,7 @@
 "is_fresher": true,
 "experience_text": "1+ years of data engineering experience - Experience with data modeling, warehousing and building ETL pipelines - Experience with one or m",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Full Stack Web Developer",
@@ -13730,34 +14808,6 @@
 "salary_min_monthly_inr": 83333,
 "first_seen": "2026-12-20",
 "last_seen": "2026-12-22"
-},
-{
-"title": "MLOps Engineer",
-"company": "Barclays",
-"location": "Noida, India",
-"apply_url": "https://unstop.com/jobs/mlops-engineer-barclays-1850214",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-09",
-"category": "AI/ML",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-21"
-},
-{
-"title": "Data Engineer",
-"company": "Barclays",
-"location": "Pune, India",
-"apply_url": "https://unstop.com/jobs/data-engineer-barclays-1850243",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-09",
-"category": "Data",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
 },
 {
 "title": "Data Engineer",
@@ -13868,7 +14918,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Generalist Data Analyst Intern",
@@ -13881,7 +14931,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineer",
@@ -13907,7 +14957,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Retail Ops",
@@ -13959,7 +15009,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice Iti Rac Fitter",
@@ -13972,7 +15022,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -14029,7 +15079,7 @@
 "deadline": "2027-01-02",
 "desc": "JOB DESCRIPTION: Linux System Engineer (Fresher)Basic knowledge of Linux administration and Linux te...",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Connectivity & Digital Platform Engineer (MWM Digital)",
@@ -14058,23 +15108,6 @@
 "deadline": "2026-12-23",
 "first_seen": "2026-12-20",
 "last_seen": "2026-12-22"
-},
-{
-"title": "React & DB Developer Internship",
-"company": "Smaran AI",
-"location": "India (Remote)",
-"apply_url": "https://unstop.com/internships/react-db-developer-internship-smaran-ai-1850487",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-08",
-"category": "Web Dev",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"salary_text": "₹2,250–3,500 per month",
-"salary_min_monthly_inr": 2250,
-"job_type": "internship",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-21"
 },
 {
 "title": "Full Stack Development Internship",
@@ -14108,24 +15141,7 @@
 "salary_min_monthly_inr": 35000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
-},
-{
-"title": "AI Video Editor Internship",
-"company": "AdShift",
-"location": "India (Remote)",
-"apply_url": "https://unstop.com/internships/ai-video-editor-internship-adshift-1849793",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-08",
-"category": "AI/ML",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"salary_text": "₹15,000–25,000 per month",
-"salary_min_monthly_inr": 15000,
-"job_type": "internship",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-21"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer Intern",
@@ -14203,7 +15219,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cao Innovation and Automation Intern",
@@ -14295,37 +15311,6 @@
 "is_fresher": true,
 "first_seen": "2026-12-20",
 "last_seen": "2026-12-22"
-},
-{
-"title": "Associate Software Engineer",
-"company": "Agilon Health Inc.",
-"location": "Bangalore, India",
-"apply_url": "https://unstop.com/jobs/associate-software-engineer-agilon-health-inc-1848669",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-08",
-"category": "Software Dev",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-22"
-},
-{
-"title": "Data Analyst Internship",
-"company": "Aalteon",
-"location": "India (Remote)",
-"apply_url": "https://unstop.com/internships/data-analyst-internship-aalteon-1849682",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-08",
-"category": "Data",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"salary_text": "₹10,000 per month",
-"salary_min_monthly_inr": 10000,
-"job_type": "internship",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-21"
 },
 {
 "title": "Internship Digital Marketing AI ML Background 6 Months On Site Mumbai Malad",
@@ -14510,23 +15495,6 @@
 "last_seen": "2026-12-20"
 },
 {
-"title": "AI Product Internship",
-"company": "Oxyzen",
-"location": "India (Remote)",
-"apply_url": "https://unstop.com/internships/ai-product-internship-oxyzen-1844802",
-"source": "Unstop",
-"posted_or_email_date": "2026-12-05",
-"category": "AI/ML",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"salary_text": "₹10,000–50,000 per month",
-"salary_min_monthly_inr": 10000,
-"job_type": "internship",
-"first_seen": "2026-12-20",
-"last_seen": "2026-12-21"
-},
-{
 "title": "Machine Learning Internship",
 "company": "Vortizo AI",
 "location": "India (Remote)",
@@ -14541,7 +15509,7 @@
 "salary_min_monthly_inr": 35000,
 "job_type": "internship",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Support Engineer I, Ops Tech Solutions Delivery",
@@ -14555,7 +15523,7 @@
 "is_fresher": true,
 "experience_text": "1+ years of Windows Server technologies: AD, DFS, Print Services, SCCM experience - 2+ years of troubleshooting in a multi-user high avail",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Support Engineer I",
@@ -14569,7 +15537,7 @@
 "is_fresher": true,
 "experience_text": "1+ years of Windows Server technologies: AD, DFS, Print Services, SCCM experience - 2+ years of troubleshooting in a multi-user high avail",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI/ML Engineer",
@@ -14868,7 +15836,7 @@
 "is_kochi": true,
 "deadline": "2027-01-31",
 "first_seen": "2026-12-07",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Fullstack Software Engineer (Remote)",
@@ -15381,7 +16349,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-07",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "experience_text": "LinkedIn: entry level / internship"
 },
 {
@@ -15434,7 +16402,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-07",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Research Intern",
@@ -15642,7 +16610,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-07",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Wordpress Website Developer Intern Iit Bombay",
@@ -15837,7 +16805,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-07",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer I, Worldwide Operations Finance, WW Ops Finance S&A, WW Ops Finance S&A",
@@ -16164,7 +17132,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-06",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Specialist (m/f/d)",
@@ -16610,7 +17578,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-06",
-"last_seen": "2026-12-06"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer I Android",
@@ -16818,7 +17786,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-06",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer I",
@@ -16937,7 +17905,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-06",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Apprentice M Tech in Geotechnical Engineering",
@@ -17224,7 +18192,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-05",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "deadline": "2027-01-02"
 },
 {
@@ -17239,7 +18207,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-05",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "job_type": "full-time"
 },
 {
@@ -17474,7 +18442,7 @@
 "is_fresher": true,
 "experience_text": "1+ years of data engineering experience",
 "first_seen": "2026-12-05",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -17839,7 +18807,7 @@
 "is_kochi": true,
 "deadline": "2026-12-31",
 "first_seen": "2026-12-05",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "QA Tester",
@@ -17895,7 +18863,7 @@
 "salary_min_monthly_inr": 7000,
 "job_type": "internship",
 "first_seen": "2026-12-05",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Applied AI Engineer, Digital Natives",
@@ -18124,7 +19092,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-05",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Machine Learning Internship An Pune",
@@ -18724,7 +19692,7 @@
 "job_type": "full-time",
 "experience_text": "Google: Early career",
 "first_seen": "2026-12-04",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering SMTS",
@@ -19246,7 +20214,7 @@
 "is_fresher": true,
 "job_type": "internship",
 "first_seen": "2026-12-04",
-"last_seen": "2026-12-04"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Backend Developer",
@@ -19328,7 +20296,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-04",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cyber Security Analyst",
@@ -19392,7 +20360,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-04",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Engineer Intern Generative AI Agentic AI",
@@ -19808,7 +20776,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-04",
-"last_seen": "2026-12-22"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer I Murex",
@@ -19821,7 +20789,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-04",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Developer Intern",
@@ -19943,7 +20911,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-04",
-"last_seen": "2026-12-06"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Python Developer",
@@ -19999,7 +20967,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Custom Software Engineer",
@@ -20013,7 +20981,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-22"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering PMTS (Apache, Kafka, Terraform)",
@@ -20186,7 +21154,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-05"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineer",
@@ -20200,7 +21168,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Jr. Programmer / Developer",
@@ -20395,7 +21363,7 @@
 "is_fresher": true,
 "experience_text": "Fresher / Entry level",
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "deadline": "2026-12-26"
 },
 {
@@ -20426,7 +21394,7 @@
 "experience_text": "Fresher / Entry level",
 "job_type": "internship",
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer Intern",
@@ -20521,7 +21489,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Intern Python",
@@ -20742,7 +21710,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-22"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Co Op Apprentice",
@@ -20755,7 +21723,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Hardware Engineer Intern",
@@ -21054,7 +22022,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Full Stack Engineer I Android IOS",
@@ -21158,7 +22126,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior PHP Developer",
@@ -21340,7 +22308,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Support Analyst I",
@@ -21379,7 +22347,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Intern Bachelors Software Eng",
@@ -21603,22 +22571,6 @@
 "last_seen": "2026-12-07"
 },
 {
-"title": "Associate Software Engineer",
-"company": "Capgemini",
-"location": "Noida, Uttar Pradesh, India",
-"apply_url": "https://www.foundit.in/job/associate-software-engineer-capgemini-noida-70044417",
-"source": "Foundit",
-"posted_or_email_date": "2026-12-02",
-"category": "Software Dev",
-"is_kochi": false,
-"is_fresher": true,
-"first_seen": "2026-12-02",
-"last_seen": "2026-12-21",
-"deadline": "2026-12-22",
-"salary_text": "₹3.1–3.4 LPA",
-"salary_min_monthly_inr": 25833
-},
-{
 "title": "Quality Assurance Engineer I Amazon Leo",
 "company": "Amazon Music",
 "location": "India",
@@ -21833,7 +22785,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Software Engineer React Work From Home",
@@ -21885,7 +22837,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AWS Devops Internship at Pune",
@@ -21898,7 +22850,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst Internship at Pune",
@@ -21924,7 +22876,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Phd Research Intern",
@@ -21937,7 +22889,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer I Data Engineer I",
@@ -21950,7 +22902,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Support Engineer Trainee",
@@ -22106,7 +23058,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Commercial Operations Apprentice",
@@ -22119,7 +23071,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer I Full Stack Consumer Intelligence",
@@ -22132,7 +23084,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer I Backend Consumer Intelligence Engagement",
@@ -22262,7 +23214,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineer Analytics",
@@ -22288,7 +23240,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Intern",
@@ -22314,7 +23266,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Backend Engineering Intern",
@@ -22353,7 +23305,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineering Apprentice",
@@ -22379,7 +23331,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Research Intern Physical AI and Robotics Systems Phd",
@@ -22392,7 +23344,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineer",
@@ -22405,7 +23357,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Intern Apprentice",
@@ -22444,7 +23396,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Engineer I",
@@ -23019,7 +23971,7 @@
 "salary_text": "₹5.5–7 LPA",
 "salary_min_monthly_inr": 45833,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Av IT Security Engineer",
@@ -23228,7 +24180,7 @@
 "is_fresher": true,
 "deadline": "2026-12-28",
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior QA Analyst Automation",
@@ -23241,7 +24193,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Devops Engineer I",
@@ -23280,7 +24232,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Software Test Engineer",
@@ -23345,7 +24297,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "QA Intern",
@@ -23410,7 +24362,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Engineer I IOS Development",
@@ -23423,7 +24375,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-07"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Embedded Software Engineer I Arm",
@@ -23514,7 +24466,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "QA Software Testing Intern",
@@ -23657,7 +24609,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Cms Developer",
@@ -23800,7 +24752,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior RPA Developer",
@@ -23956,7 +24908,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Data Engineer Data Business Coe",
@@ -23982,7 +24934,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Machine Learning Intern AI ML",
@@ -24034,7 +24986,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Devops Engineer Intern",
@@ -24047,7 +24999,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Test Engineer Trainee",
@@ -24178,7 +25130,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Engineer AI Platforms Finops Cost Optimization",
@@ -24191,7 +25143,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Engineer Full Stack Development",
@@ -24269,7 +25221,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Internship Digital Marketing AI ML Background Onsite Mumbai",
@@ -24542,7 +25494,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Software Engineer",
@@ -24555,7 +25507,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-23"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Wealth Management Bengaluru Associate Software Engineering",
@@ -24568,7 +25520,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Research Scientist",
@@ -24581,7 +25533,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Support Engineer I Rad",
@@ -24750,7 +25702,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cloud Platform Sre Engineer Jr Mid Level Bengaluru Hybrid",
@@ -24958,7 +25910,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "IT Infrastructure Analyst Junior Intermediate",
@@ -25049,7 +26001,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Hybrid Mobile App Developer",
@@ -25101,7 +26053,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Junior Software Developer V4",
@@ -25182,23 +26134,6 @@
 "last_seen": "2026-12-04"
 },
 {
-"title": "Data Analyst Internship",
-"company": "Codeatrix",
-"location": "India (Remote)",
-"apply_url": "https://unstop.com/internships/data-analyst-internship-codeatrix-1822315",
-"source": "Unstop",
-"posted_or_email_date": "2026-11-21",
-"category": "Data",
-"is_kochi": false,
-"is_fresher": true,
-"deadline": "2026-12-22",
-"salary_text": "₹15,000–20,000 per month",
-"salary_min_monthly_inr": 15000,
-"job_type": "internship",
-"first_seen": "2026-12-02",
-"last_seen": "2026-12-21"
-},
-{
 "title": "Marketing Engineer Internship Langchain AI Automations Rag",
 "company": "Fission",
 "location": "Hyderabad, Telangana, India",
@@ -25235,7 +26170,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Cloud Engineer Infra Platform Engineering",
@@ -25378,7 +26313,7 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-07"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Dev Engineer I L4",
@@ -25421,7 +26356,7 @@
 "salary_min_monthly_inr": 5000,
 "job_type": "internship",
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "ML Engineer I - AI Services – Voice Bot / Chat Bot / CSR Assist Conversational AI Engineer",
@@ -25449,7 +26384,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-01",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering",
@@ -25461,7 +26396,7 @@
 "category": "Software Dev",
 "is_kochi": false,
 "first_seen": "2026-12-01",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "deadline": "2027-01-01"
 },
 {
@@ -25519,7 +26454,7 @@
 "is_fresher": true,
 "experience_text": "Fresher / Entry level",
 "first_seen": "2026-12-01",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Associate Software Engineer",
@@ -25713,7 +26648,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-12-01",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -25869,7 +26804,7 @@
 "is_fresher": true,
 "experience_text": "Freshers/ Experienced",
 "first_seen": "2026-11-30",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "job_type": "full-time"
 },
 {
@@ -26196,7 +27131,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-29",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "LLM Full Stack Developer",
@@ -26263,7 +27198,7 @@
 "is_fresher": true,
 "experience_text": "Fresher / Entry level",
 "first_seen": "2026-11-29",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer | Bangalore",
@@ -26405,7 +27340,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Software Engineer",
@@ -26433,7 +27368,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -26447,7 +27382,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analytics 4",
@@ -26461,7 +27396,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Java Developer",
@@ -26518,7 +27453,7 @@
 "experience_text": "Batch 2027, 2028 & 2029 graduates",
 "job_type": "internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Salesforce Developer",
@@ -26573,7 +27508,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-28",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Web Developer",
@@ -26611,7 +27546,7 @@
 "category": "Software Dev",
 "is_kochi": false,
 "first_seen": "2026-11-27",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "deadline": "2027-01-02"
 },
 {
@@ -26651,7 +27586,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-27",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer I",
@@ -26741,7 +27676,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-26",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst",
@@ -26755,7 +27690,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-26",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Mechancial Engineer_Graduate Engineering Trainee",
@@ -26810,7 +27745,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-26",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering Intern",
@@ -26838,7 +27773,7 @@
 "is_fresher": true,
 "experience_text": "2+ years of troubleshooting in a multi-user high availability environment experience - 2+ years of networking (such as DNS, DHCP, SSL, OSI",
 "first_seen": "2026-11-26",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Advisory",
@@ -26921,7 +27856,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Analyst - Cloud (Development Engineering)- Husky (India),Chennai",
@@ -26935,7 +27870,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer Intern",
@@ -26993,7 +27928,7 @@
 "job_type": "full-time",
 "experience_text": "Google: Early career",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "deadline": "2026-12-26"
 },
 {
@@ -27009,7 +27944,7 @@
 "job_type": "full-time",
 "experience_text": "Google: Early career",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24",
+"last_seen": "2026-12-25",
 "deadline": "2026-12-26"
 },
 {
@@ -27025,7 +27960,7 @@
 "job_type": "internship",
 "experience_text": "Google: Intern / apprentice",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering PhD Intern, Summer 2027",
@@ -27040,7 +27975,7 @@
 "job_type": "internship",
 "experience_text": "Google: Intern / apprentice",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Technical Support Engineering Azure App Services OSS",
@@ -27120,7 +28055,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer",
@@ -27176,7 +28111,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Artificial Intelligence Engineer",
@@ -27190,7 +28125,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineer- Frontend (React)",
@@ -27218,7 +28153,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Engineering Intern",
@@ -27290,7 +28225,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-22"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI/ML/GEN AI Engineer",
@@ -27318,7 +28253,7 @@
 "is_fresher": true,
 "experience_text": "3+ years of data engineering experience - Experience with data modeling, warehousing and building ETL pipelines - Experience with one or m",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Computer Scientist-I (Python)",
@@ -27400,19 +28335,6 @@
 "last_seen": "2026-12-20"
 },
 {
-"title": "Data Engineer – Data Pipelines & Orchestration",
-"company": "AVENTUS INFORMATICS",
-"location": "Thrissur, Kerala",
-"apply_url": "https://infopark.in/company-jobs/details/148/26975",
-"source": "Infopark Jobs",
-"posted_or_email_date": "2026-11-23",
-"category": "Data",
-"is_kochi": false,
-"deadline": "2026-12-22",
-"first_seen": "2026-11-25",
-"last_seen": "2026-12-20"
-},
-{
 "title": "Associate Software Developer",
 "company": "Delta Technology Hub",
 "location": "Bengaluru, Karnataka, India",
@@ -27424,7 +28346,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Scientist, Machine Learning",
@@ -27521,7 +28443,7 @@
 "is_fresher": true,
 "experience_text": "Do you have experience in written and spoken English and an ability to compose grammatically correct, concise and accurate written respons",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Research Scientist - Nemotron India",
@@ -27559,7 +28481,7 @@
 "is_fresher": true,
 "experience_text": "LinkedIn: entry level / internship",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Python Software Engineer",
@@ -27635,7 +28557,7 @@
 "is_fresher": true,
 "experience_text": "1+ years of data engineering experience - Experience with SQL - Experience with data modeling, warehousing and building ETL pipelines - Ex",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Data Engineer I, DSP Analytics",
@@ -27649,7 +28571,7 @@
 "is_fresher": true,
 "experience_text": "2+ years of data engineering experience - Experience with SQL - Experience with data modeling, warehousing and building ETL pipelines - Ex",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "AI Software Engineer - AI Frameworks",
@@ -27675,7 +28597,7 @@
 "is_fresher": true,
 "experience_text": "1+ years of data engineering experience - Experience with SQL - Experience with data modeling, warehousing and building ETL pipelines - Ex",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Cloud Software Development Engineer",
@@ -27725,7 +28647,7 @@
 "is_fresher": true,
 "experience_text": "1+ years of data engineering experience - Experience with data modeling, warehousing and building ETL pipelines - Experience with one or m",
 "first_seen": "2026-11-25",
-"last_seen": "2026-12-24"
+"last_seen": "2026-12-25"
 },
 {
 "title": "Software Development Engineer I",
