@@ -47,6 +47,7 @@ class TailorPage extends StatefulWidget {
 class _TailorPageState extends State<TailorPage> {
   late final _text = TextEditingController(text: widget.description ?? widget.store.descriptions[widget.job.key] ?? widget.job.details);
   bool _loading = false;
+  List<MailFile> _files = const [];
   String? _note;
   Job get j => widget.job;
 
@@ -91,7 +92,7 @@ class _TailorPageState extends State<TailorPage> {
 
   Future<void> _compose() async {
     try {
-      final ok = await composeFor(widget.store, j, _text.text);
+      final ok = await composeFor(widget.store, j, description: _text.text, extra: _files);
       if (mounted && (!ok || !canFill)) toast(context, ok ? 'Attach your resume in Gmail. Websites can’t attach files for you.' : 'Couldn’t open Gmail.');
     } catch (e) {
       if (mounted) toast(context, 'Couldn’t open Gmail: ${e is PlatformException ? e.message : e}');
@@ -114,6 +115,12 @@ class _TailorPageState extends State<TailorPage> {
           final s = widget.store, chat = s.claudeChat.isNotEmpty;
           return Scaffold(
             appBar: AppBar(backgroundColor: C.bg, title: Text('Prepare application', style: context.t.titleLarge)),
+            bottomNavigationBar: s.kit == null
+                ? null
+                : BottomActions(
+                    child: FilledButton(
+                        onPressed: _loading ? null : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DraftPage(store: s, job: j, description: _text.text, files: _files))),
+                        child: const Text('Write my application'))),
             body: Page640(children: [
               Text(j.title, style: context.t.headlineSmall),
               const SizedBox(height: 6),
@@ -125,18 +132,8 @@ class _TailorPageState extends State<TailorPage> {
               ]),
               if (_note != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(_note!, style: context.t.bodySmall?.copyWith(color: C.amber))),
               const SizedBox(height: 4),
-              TextField(controller: _text, minLines: 8, maxLines: 16, decoration: InputDecoration(hintText: _loading ? 'Reading the listing…' : 'Paste the job description here')),
+              TextField(controller: _text, minLines: 5, maxLines: 7, decoration: InputDecoration(hintText: _loading ? 'Reading the listing…' : 'Paste the job description here')),
               const SizedBox(height: 16),
-              if (s.kit != null) ...[
-                SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                        onPressed: _loading ? null : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DraftPage(store: s, job: j, description: _text.text))),
-                        child: const Text('Write my application'))),
-                const SizedBox(height: 8),
-                Text('Writes the email, cover letter and resume in your own style. You can edit them next.', style: context.t.bodySmall),
-                const SizedBox(height: 24),
-              ],
               if (s.resumeText.isEmpty && s.kit == null)
                 Padding(padding: const EdgeInsets.only(bottom: 12), child: Text('Tip: add your CV or resume text under Me, and the message includes it.', style: context.t.bodySmall)),
               AiButtons(store: s, filled: s.kit == null, onAsk: _loading ? null : _ask),
@@ -159,6 +156,12 @@ class _TailorPageState extends State<TailorPage> {
                   ]),
                 ),
               ),
+              if (canFill) ...[
+                const SizedBox(height: 10),
+                MoreFiles(files: _files, onChanged: (v) => setState(() => _files = v)),
+                const SizedBox(height: 6),
+                Text(s.kit != null || s.cvPath != null ? 'Your resume is attached for you. Add anything else here.' : 'Add your resume here, or save your CV under Me to attach it every time.', style: context.t.bodySmall),
+              ],
               if (s.assistant != 'gemini') ...[
               const SizedBox(height: 12),
               SizedBox(

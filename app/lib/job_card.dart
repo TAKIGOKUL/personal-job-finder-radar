@@ -99,8 +99,10 @@ void showJob(BuildContext context, Store store, Job j) => showModalBottomSheet<v
       builder: (sheet) => SafeArea(
         child: ConstrainedBox(
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * .85),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+           Flexible(
+            child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text(j.title, style: context.t.headlineSmall),
               const SizedBox(height: 8),
@@ -118,7 +120,11 @@ void showJob(BuildContext context, Store store, Job j) => showModalBottomSheet<v
                     padding: const EdgeInsets.symmetric(vertical: 6),
                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [SizedBox(width: 104, child: Text(k, style: context.t.bodySmall)), Expanded(child: Text(v))])),
               if (j.details.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: SelectableText(j.details, style: context.t.bodyMedium)),
-              const SizedBox(height: 20),
+            ]),
+           )),
+           Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               OutlinedButton(
                   onPressed: () {
                     Navigator.pop(sheet);
@@ -139,7 +145,8 @@ void showJob(BuildContext context, Store store, Job j) => showModalBottomSheet<v
                     },
                     child: Text(j.url == null && j.applyEmail.isNotEmpty ? 'Email CV' : opensInApp(j) ? 'Apply with autofill' : 'Apply on ${j.url?.host.replaceFirst('www.', '') ?? 'site'}')),
             ]),
-          ),
+           ),
+          ]),
         ),
       ),
     );

@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:job_radar/jobs_page.dart';
 import 'package:job_radar/mail_page.dart';
+import 'package:job_radar/job_card.dart';
 import 'package:job_radar/kit_page.dart';
 import 'package:job_radar/main.dart';
 import 'package:job_radar/me_page.dart';
@@ -81,6 +82,12 @@ void main() {
       for (final (icon, name) in [(Icons.work_outline_rounded, 'jobs'), (Icons.bookmark_border_rounded, 'queue'), (Icons.check_circle_outline_rounded, 'applied'), (Icons.person_outline_rounded, 'me')]) {
         await t.tap(find.byIcon(icon).last);
         await snap(name);
+        if (name == 'jobs') {
+          await t.tap(find.byType(JobCard).first);
+          await snap('job');
+          await t.tapAt(const Offset(10, 10));
+          await snap('jobs');
+        }
       }
       await t.tap(find.byTooltip('Settings'));
       await snap('settings');

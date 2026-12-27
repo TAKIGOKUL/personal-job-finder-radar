@@ -68,10 +68,11 @@ class KitPage extends StatelessWidget {
 
 /// One job's email, cover letter and resume: written on the device, editable, ready to send.
 class DraftPage extends StatefulWidget {
-  const DraftPage({super.key, required this.store, required this.job, required this.description});
+  const DraftPage({super.key, required this.store, required this.job, required this.description, this.files = const []});
   final Store store;
   final Job job;
   final String description;
+  final List<MailFile> files;
   @override
   State<DraftPage> createState() => _DraftPageState();
 }
@@ -85,6 +86,7 @@ class _DraftPageState extends State<DraftPage> {
   late final _letter = TextEditingController(text: _d.letter), _resume = TextEditingController(text: _d.resume);
   int _part = 0;
   bool _attachLetter = true, _busy = false;
+  late List<MailFile> _more = widget.files;
 
   @override
   void dispose() {
@@ -129,7 +131,7 @@ class _DraftPageState extends State<DraftPage> {
 
   Future<void> _mail() => _run(() async {
         final ok = await composeMail(widget.store,
-            to: _to.text.trim(), subject: _subject.text, body: _email.text, files: canFill ? [await _resumeFile(), if (_attachLetter) await _letterFile()] : const []);
+            to: _to.text.trim(), subject: _subject.text, body: _email.text, files: canFill ? [await _resumeFile(), if (_attachLetter) await _letterFile(), ..._more] : const []);
         if (mounted && (!ok || !canFill)) toast(context, ok ? 'Save the PDFs and attach them. Websites can’t attach files for you.' : 'Couldn’t open Gmail.');
       });
 
@@ -185,11 +187,13 @@ class _DraftPageState extends State<DraftPage> {
         TextField(controller: _subject, decoration: const InputDecoration(labelText: 'Subject')),
         const SizedBox(height: 18),
         TextField(controller: _email, minLines: 10, maxLines: 30),
-        const SizedBox(height: 6),
-        SwitchListTile(contentPadding: const EdgeInsets.symmetric(horizontal: 4), title: Text('Attach the cover letter too', style: context.t.bodyMedium), value: _attachLetter, onChanged: (v) => setState(() => _attachLetter = v)),
-        const SizedBox(height: 6),
-        FilledButton(onPressed: _busy ? null : _mail, child: Text(canFill ? 'Open in Gmail with PDFs' : 'Open in Gmail')),
-        const SizedBox(height: 10),
+        const SizedBox(height: 18),
+        Text('Attachments', style: context.t.titleMedium),
+        const SizedBox(height: 4),
+        Text(canFill ? 'Your tailored resume is always attached.' : 'Websites can’t attach files. Save the PDFs and add them in Gmail.', style: context.t.bodySmall),
+        if (canFill) SwitchListTile(contentPadding: const EdgeInsets.symmetric(horizontal: 4), title: Text('Cover letter', style: context.t.bodyMedium), value: _attachLetter, onChanged: (v) => setState(() => _attachLetter = v)),
+        if (canFill) MoreFiles(files: _more, onChanged: (v) => setState(() => _more = v)),
+        const SizedBox(height: 14),
         btn('Copy email', () => copy(context, 'Email', _email.text)),
       ],
       [
@@ -214,6 +218,7 @@ class _DraftPageState extends State<DraftPage> {
     ][_part];
     return Scaffold(
       appBar: AppBar(backgroundColor: C.bg, title: Text('Your application', style: context.t.titleLarge)),
+      bottomNavigationBar: BottomActions(child: FilledButton(onPressed: _busy ? null : _mail, child: Text(canFill ? 'Open in Gmail with files' : 'Open in Gmail'))),
       body: Page640(children: [
         Text(j.title, style: context.t.headlineSmall),
         const SizedBox(height: 6),

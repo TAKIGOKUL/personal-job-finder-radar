@@ -153,7 +153,7 @@ class MainActivity : FlutterActivity() {
             val files = ArrayList((args!!["files"] as List<*>).map { FileProvider.getUriForFile(this, "$packageName.updates", File(it as String)) })
             val to = args["to"] as String
             val from = args["from"] as? String ?: ""
-            val intent = (if (files.isEmpty()) Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")) else Intent(Intent.ACTION_SEND_MULTIPLE).setType("application/pdf"))
+            val intent = (if (files.isEmpty()) Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")) else Intent(Intent.ACTION_SEND_MULTIPLE).setType(if (files.all { it.path!!.endsWith(".pdf", true) }) "application/pdf" else "*/*"))
                 .putExtra(Intent.EXTRA_SUBJECT, args["subject"] as String)
                 .putExtra(Intent.EXTRA_TEXT, args["body"] as String)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

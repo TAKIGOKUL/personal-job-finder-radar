@@ -4,7 +4,7 @@ name: Release app
 # The daily data commit is made by the workflow's own token, so it doesn't start a release.
 on:
   push:
-    branches: [main, flutter-app]
+    branches: [main]
   workflow_dispatch: {}
 
 permissions:
