@@ -446,6 +446,27 @@ Intern, Demo Ltd 2025 – Present''';
     expect(u.queryParameters, {'authuser': 'asha@example.com', 'view': 'cm', 'fs': '1', 'tf': 'cm', 'to': 'hr@example.in', 'su': 'Dev & QA + more', 'body': 'Line 1\nLine 2'});
   });
 
+  test('data from the earlier website moves over once', () async {
+    SharedPreferences.setMockInitialValues({});
+    final s = Store();
+    await s.init(background: true);
+    s.marks['m2'] = {'applied': true, 'at': '2026-12-20T00:00:00Z'};
+    s.importOldSite('{"m1":{"applied":true,"at":"2026-12-01T00:00:00Z"},"m2":{"deleted":true,"at":"2026-12-02T00:00:00Z"}}', '[{"title":"Dev","company":"Example Labs","source":"Referral","first_seen":"2026-12-20"}]');
+    expect((s.marks['m1'] as Map)['applied'], true);
+    expect((s.marks['m2'] as Map)['applied'], true);
+    expect(s.referralCount, 1);
+    s.importOldSite('not json', null);
+    expect(s.marks.length, 2);
+  });
+
+  test('finds the search that was just started', () {
+    Map<String, dynamic> run(String event, String status, String at) => {'event': event, 'status': status, 'created_at': at};
+    final from = DateTime.utc(2026, 12, 28, 10);
+    find(List<Map<String, dynamic>> l) => Store.searchRun({'workflow_runs': l}, from)?['created_at'];
+    expect(find([run('push', 'in_progress', '2026-12-28T10:05:00Z'), run('workflow_dispatch', 'queued', '2026-12-28T10:01:00Z')]), '2026-12-28T10:01:00Z');
+    expect(find([run('schedule', 'completed', '2026-12-28T01:30:00Z')]), null);
+  });
+
   test('home screen widget numbers', () async {
     SharedPreferences.setMockInitialValues({});
     final s = Store();

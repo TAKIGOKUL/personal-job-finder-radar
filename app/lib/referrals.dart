@@ -1,4 +1,4 @@
-/// Port of docs/referrals.js: reads pasted referral posts or a Telegram Desktop export. Nothing is uploaded.
+/// Reads pasted referral posts or a Telegram Desktop export. Nothing is uploaded.
 library;
 
 import 'dart:convert';

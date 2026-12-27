@@ -56,3 +56,6 @@ Future<String?> waitForCode(HttpServer server) async {
   }
   return null;
 }
+
+/// Only browsers have data from the earlier website.
+String? oldSiteData(String key) => null;

@@ -1,4 +1,4 @@
-// Generated from docs/app.js by tool/site_logic.js. Do not edit.
+// The tabs, companies and patterns every list uses. First taken from the earlier website; edit them here.
 const siteRulesJson = r'''
 {
  "minMonthly": 25000,

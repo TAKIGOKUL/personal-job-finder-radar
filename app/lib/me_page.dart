@@ -5,7 +5,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'alerts.dart';
 import 'apply.dart';
@@ -333,9 +332,9 @@ class SettingsPage extends StatelessWidget {
       gap('Job data'),
       Panel(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Jobs refresh every day at 7:00 AM. To search again now, press “Run workflow” on GitHub.', style: context.t.bodySmall),
+          Text(store.searchNote ?? 'Every job site is searched each day at 7:00 AM.', style: context.t.bodySmall),
           const SizedBox(height: 12),
-          OutlinedButton(onPressed: () => launchUrl(Uri.parse(refreshUrl), mode: LaunchMode.externalApplication), child: const Text('Open on GitHub')),
+          OutlinedButton(onPressed: () => refreshJobs(context, store), child: const Text('Refresh now')),
         ]),
       ),
       if (store.sources.isNotEmpty) ...[
