@@ -391,6 +391,42 @@ Intern, Demo Ltd 2025 – Present''';
     expect(s.referralCount, 1);
   });
 
+  test('settings move between devices, newest change wins', () async {
+    Future<Store> device(Map<String, Object> saved) async {
+      SharedPreferences.setMockInitialValues(saved);
+      final s = Store();
+      await s.init(background: true);
+      return s;
+    }
+
+    final account = <String, dynamic>{};
+    void sync(Store s) {
+      for (final r in s.mergeSettings(jsonDecode(jsonEncode(account)) as Map<String, dynamic>)) {
+        account[r['id'] as String] = jsonDecode(jsonEncode(r['data']));
+      }
+    }
+
+    // Saved before settings synced, so it has no dates.
+    final phone = await device({'jr.profile': '{"name":"Asha R","city":"Kochi"}', 'jr.goal': 7});
+    final web = await device({});
+    sync(phone);
+    sync(web);
+    expect((web.pf('name'), web.pf('city'), web.goal), ('Asha R', 'Kochi', 7));
+    web.setProfile('city', 'Aluva');
+    web.cities = ['kochi', 'tvm'];
+    web.setKit({'kind': 'job-radar-kit', 'subject': 'Hi', 'resumes': []});
+    sync(web);
+    sync(phone);
+    expect((phone.pf('name'), phone.pf('city'), phone.cities.length, phone.kit!.s('subject')), ('Asha R', 'Aluva', 2, 'Hi'));
+    // Clearing a detail clears it everywhere, and nothing is sent twice.
+    phone.setProfile('city', '');
+    sync(phone);
+    sync(web);
+    expect(web.pf('city'), '');
+    expect(web.mergeSettings(account), isEmpty);
+    expect(phone.mergeSettings(account), isEmpty);
+  });
+
   test('streaks', () {
     DateTime d(int n) => DateTime.utc(2026, 12, n);
     Map<DateTime, int> on(List<int> l) => {for (final n in l) d(n): 1};

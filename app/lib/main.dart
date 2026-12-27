@@ -52,7 +52,10 @@ class _ShellState extends State<Shell> {
   int _page = 0;
   late String _tab = widget.store.orderedTabs.first.id;
 
-  late final AppLifecycleListener _life = AppLifecycleListener(onResume: () => unawaited(widget.updater.resumed()));
+  late final AppLifecycleListener _life = AppLifecycleListener(onResume: () {
+    unawaited(widget.updater.resumed());
+    unawaited(widget.store.syncNow());
+  }, onHide: () => unawaited(widget.store.syncNow()));
 
   @override
   void initState() {

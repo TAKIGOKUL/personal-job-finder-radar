@@ -138,7 +138,7 @@ class MePage extends StatelessWidget {
       ),
       const SizedBox(height: 10),
       fold('Cover note', 'A short note to paste into forms', [
-        TextFormField(initialValue: store.note, onChanged: (v) => store.note = v, minLines: 6, maxLines: 14, decoration: const InputDecoration(fillColor: C.raised)),
+        TextFormField(key: ValueKey('note${store.filled}'), initialValue: store.note, onChanged: (v) => store.note = v, minLines: 6, maxLines: 14, decoration: const InputDecoration(fillColor: C.raised)),
         Padding(padding: const EdgeInsets.fromLTRB(4, 8, 4, 0), child: Text('{role} and {company} change with each job. {name}, {phone} and {skills} come from your details.', style: context.t.bodySmall)),
       ]),
       fold('Resume text', store.resumeText.isEmpty ? 'Not added yet' : 'Sent to Claude when you tailor for a job', [
@@ -164,7 +164,7 @@ class MePage extends StatelessWidget {
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: details)),
         ])
       else ...[...top, ...details, ...apps],
-      Padding(padding: const EdgeInsets.fromLTRB(4, 6, 4, 0), child: Text('Your details${canFill ? ' and CV' : ''} stay on this device.', style: context.t.bodySmall)),
+      Padding(padding: const EdgeInsets.fromLTRB(4, 6, 4, 0), child: Text(store.user == null ? 'Sign in under Settings to have your details on all your devices.' : 'Your details sync with your own account.${canFill ? ' The CV file stays on this phone.' : ''}', style: context.t.bodySmall)),
     ]);
   }
 }
@@ -267,7 +267,8 @@ class SettingsPage extends StatelessWidget {
         gap('Sync'),
         Panel(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(u == null ? 'Sign in to share your queue, applications and referrals with the website.' : 'Signed in as ${u.email ?? 'you'}', style: u == null ? context.t.bodySmall : context.t.titleMedium),
+            Text(u == null ? 'Sign in with the same Google account on each device to share your jobs, details and settings.' : 'Signed in as ${u.email ?? 'you'}', style: u == null ? context.t.bodySmall : context.t.titleMedium),
+            if (u != null) Text(store.lastSync == null ? 'Not synced yet' : 'Last synced at ${TimeOfDay.fromDateTime(store.lastSync!).format(context)}. Use this account on every device.', style: context.t.bodySmall),
             if (store.syncError != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text('Sync failed: ${store.syncError}', style: context.t.bodySmall?.copyWith(color: C.coral))),
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, children: [

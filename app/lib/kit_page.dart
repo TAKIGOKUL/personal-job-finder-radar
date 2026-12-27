@@ -42,7 +42,7 @@ class KitPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(backgroundColor: C.bg, title: Text('Application style', style: context.t.titleLarge)),
       body: Page640(children: [
-        Text('Every application starts from this. {role}, {company}, {focus} and {highlights} are filled in for each job. It stays on this device.', style: context.t.bodySmall),
+        Text('Every application starts from this. {role}, {company}, {focus} and {highlights} are filled in for each job. It syncs with your own account.', style: context.t.bodySmall),
         gap('Subject'),
         field('subject', 2),
         gap('Email'),

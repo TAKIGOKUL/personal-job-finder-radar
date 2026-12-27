@@ -20,12 +20,35 @@ class MailPage extends StatelessWidget {
       if (email == null) return;
       final n = await store.addMail(email);
       if (context.mounted) toast(context, 'Connected $email. ${plural(n, 'job')} found.');
+    } on MailBlocked catch (e) {
+      if (context.mounted) await _blocked(context, e.email);
     } on MailSetup {
       if (context.mounted) await _setup(context);
     } catch (e) {
       if (context.mounted) toast(context, e is MailError ? e.message : 'Couldn’t add this account: $e');
     }
   }
+
+  Future<void> _blocked(BuildContext context, String email) => showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Google didn’t give access', style: context.t.headlineSmall),
+                const SizedBox(height: 8),
+                Text('Did it say the app hasn’t completed verification? Then add $email as a test user: open the page, choose Add users under Test users, paste the address and save. Then add the account here again.', style: context.t.bodyMedium),
+                const SizedBox(height: 16),
+                Wrap(spacing: 8, runSpacing: 8, children: [
+                  FilledButton(onPressed: () => launchUrl(Uri.parse('https://console.cloud.google.com/auth/audience'), mode: LaunchMode.externalApplication), child: const Text('Open page')),
+                  OutlinedButton(onPressed: () => copy(context, 'Address', email), child: const Text('Copy address')),
+                ]),
+                const SizedBox(height: 16),
+                Text('If Google says “Google hasn’t verified this app”, tap Continue. It is your own app. Keep the Gmail permission ticked.', style: context.t.bodySmall),
+              ]),
+            ),
+          ));
 
   Future<void> _setup(BuildContext context) => showModalBottomSheet<void>(
       context: context,

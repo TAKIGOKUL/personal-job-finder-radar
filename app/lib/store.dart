@@ -22,7 +22,7 @@ const _table = 'radar_items';
 
 typedef Json = Map<String, dynamic>;
 
-/// What you type once and reuse in every application. Kept on this device only.
+/// What you type once and reuse in every application. Kept on this device and in your own account.
 const profileFields = [
   ('name', 'Full name'), ('email', 'Email'), ('phone', 'Phone'), ('city', 'City'), ('linkedin', 'LinkedIn link'), ('github', 'GitHub link'),
   ('portfolio', 'Portfolio link'), ('degree', 'Degree'), ('college', 'College'), ('gradYear', 'Graduation year'), ('cgpa', 'CGPA'),
@@ -78,6 +78,8 @@ class Store extends ChangeNotifier {
     profile = (_get('profile') as Json?) ?? {};
     final k = _get('kit');
     if (k is Json) kit = Kit(k);
+    _setAt = (_get('setAt') as Json?) ?? {};
+    _setSnap = _settings();
     _loadMail();
     if (background) return _readJobs(_p.getString('jr.jobs'));
     unawaited(_readJobs(_p.getString('jr.jobs')).then((_) => refresh(mailToo: false)));
@@ -343,7 +345,7 @@ class Store extends ChangeNotifier {
   String get resumeText => _p.getString('jr.resume') ?? '';
   set resumeText(String v) => _pref(() => _p.setString('jr.resume', v));
 
-  /// Your application style, resumes and wording. Imported from a file and kept on this device.
+  /// Your application style, resumes and wording. Imported from a file.
   Kit? kit;
   void setKit(Json? j) {
     kit = j == null ? null : Kit(j);
@@ -355,6 +357,7 @@ class Store extends ChangeNotifier {
       _set('profile', profile);
       filled++;
     }
+    _stampSettings();
     notifyListeners();
   }
 
@@ -364,12 +367,14 @@ class Store extends ChangeNotifier {
   set skippedBuild(int v) => _pref(() => _p.setInt('jr.skipBuild', v));
   void _pref(void Function() f) {
     f();
+    _stampSettings();
     notifyListeners();
   }
 
   void setProfile(String k, String v) {
     profile[k] = v.trim();
     _set('profile', profile);
+    _stampSettings();
     notifyListeners();
   }
 
@@ -385,6 +390,7 @@ class Store extends ChangeNotifier {
     if (resumeText.isEmpty && text.trim().isNotEmpty) _p.setString('jr.resume', text.trim());
     _set('profile', profile);
     filled++;
+    _stampSettings();
     notifyListeners();
     return n;
   }
@@ -552,7 +558,7 @@ class Store extends ChangeNotifier {
     notifyListeners();
     try {
       final db = Supabase.instance.client.from(_table);
-      final remote = <String, Json>{'mark': {}, 'referral': {}};
+      final remote = <String, Json>{'mark': {}, 'referral': {}, 'setting': {}};
       for (var from = 0;; from += 1000) {
         final rows = await db.select('kind,id,data').range(from, from + 999);
         for (final r in rows) {
@@ -565,6 +571,9 @@ class Store extends ChangeNotifier {
       for (var i = 0; i < up.length; i += 500) {
         await db.upsert([for (final r in up.skip(i).take(500)) {...r, 'user_id': uid, 'updated_at': now}], onConflict: 'user_id,kind,id');
       }
+      // On their own, so a table without settings still syncs jobs.
+      final set = mergeSettings(remote['setting']!);
+      if (set.isNotEmpty) await db.upsert([for (final r in set) {...r, 'user_id': uid, 'updated_at': now}], onConflict: 'user_id,kind,id');
       lastSync = DateTime.now();
     } catch (e) {
       syncError = '$e';
@@ -575,6 +584,92 @@ class Store extends ChangeNotifier {
       _again = false;
       _scheduleSync();
     }
+  }
+
+  // ---------- settings that follow you to every device ----------
+  Json _setAt = {}; // when each one last changed here
+  Map<String, String> _setSnap = {};
+
+  /// Everything you typed or chose, as JSON text by id. The CV file, Gmail accounts and app updates stay per device.
+  Map<String, String> _settings() => {
+        for (final (k, _) in profileFields) if (pf(k).isNotEmpty) 'profile.$k': jsonEncode(pf(k)),
+        if (_p.getString('jr.note') case final v?) 'note': jsonEncode(v),
+        if (resumeText.isNotEmpty) 'resume': jsonEncode(resumeText),
+        if (claudeChat.isNotEmpty) 'claudeChat': jsonEncode(claudeChat),
+        if (kit != null) 'kit': jsonEncode(kit!.data),
+        if (_p.getStringList('jr.cities') != null) 'cities': jsonEncode(cities),
+        if (_p.getInt('jr.goal') case final v?) 'goal': jsonEncode(v),
+        if (_p.getInt('jr.alerts') case final v?) 'alerts': jsonEncode(v),
+      };
+
+  void _stampSettings() {
+    final next = _settings(), now = DateTime.now().toUtc().toIso8601String();
+    var changed = false;
+    for (final k in {...next.keys, ..._setSnap.keys}) {
+      if (next[k] == _setSnap[k]) continue;
+      _setAt[k] = now;
+      changed = true;
+    }
+    if (!changed) return;
+    _setSnap = next;
+    _set('setAt', _setAt);
+    _scheduleSync();
+  }
+
+  void _applySetting(String id, Object? v) {
+    void text(String key) => v is String && v.isNotEmpty ? _p.setString(key, v) : _p.remove(key);
+    if (id.startsWith('profile.')) {
+      profile[id.substring(8)] = v is String ? v : '';
+      return _set('profile', profile);
+    }
+    switch (id) {
+      case 'note':
+        text('jr.note');
+      case 'resume':
+        text('jr.resume');
+      case 'claudeChat':
+        text('jr.claudeChat');
+      case 'kit':
+        kit = v is Json ? Kit(v) : null;
+        v is Json ? _set('kit', v) : _p.remove('jr.kit');
+      case 'cities' when v is List:
+        _p.setStringList('jr.cities', [for (final c in v) '$c']);
+      case 'goal' when v is int:
+        _p.setInt('jr.goal', v);
+      case 'alerts' when v is int:
+        _p.setInt('jr.alerts', v);
+    }
+  }
+
+  /// The newest change to each setting wins. Settings from before this was tracked only fill gaps in the account.
+  @visibleForTesting
+  List<Json> mergeSettings(Json remote) {
+    var changed = false;
+    for (final e in remote.entries) {
+      final d = e.value as Json, at = '${d['at'] ?? ''}', mine = '${_setAt[e.key] ?? ''}';
+      if (at.compareTo(mine) <= 0) continue;
+      if (jsonEncode(d['value']) != (_setSnap[e.key] ?? 'null')) {
+        _applySetting(e.key, d['value']);
+        changed = true;
+      }
+      _setAt[e.key] = at;
+    }
+    final now = _settings();
+    if (changed) {
+      filled++;
+      unawaited(scheduleAlerts(this));
+    }
+    _setSnap = now;
+    final up = <Json>[];
+    for (final k in {...now.keys, ..._setAt.keys}) {
+      final d = remote[k] as Json?, at = '${_setAt[k] ?? ''}';
+      if (d != null && at.compareTo('${d['at'] ?? ''}') <= 0) continue;
+      // An unstamped setting is given an old date, so any later change replaces it.
+      if (at.isEmpty) _setAt[k] = '2000-01-01T00:00:00.000Z';
+      up.add({'kind': 'setting', 'id': k, 'data': {'value': now[k] == null ? null : jsonDecode(now[k]!), 'at': _setAt[k]}});
+    }
+    _set('setAt', _setAt);
+    return up;
   }
 
   /// Merges the account's rows into this device and returns the rows to upload.

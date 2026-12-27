@@ -29,6 +29,12 @@ class MailSetup extends MailError {
   const MailSetup() : super('Google Cloud needs a one-time setup for this app first.');
 }
 
+/// Google's permission screen closed without access: declined, or the address isn't a test user yet.
+class MailBlocked extends MailError {
+  const MailBlocked(this.email) : super('Google didn’t give access to this account.');
+  final String email;
+}
+
 /// Google's own account picker and permission screen. The app never sees a password and stores no token.
 class GoogleMail {
   static const _ch = MethodChannel('job_radar/install');
@@ -41,7 +47,8 @@ class GoogleMail {
     try {
       final t = await _ch.invokeMethod<String>('gmailToken', {'email': email, 'ask': ask, 'expired': expired});
       if (t != null) return t;
-      throw MailError(ask ? 'Permission wasn’t given, so this account wasn’t added.' : 'Google needs your permission again. Tap Reconnect.');
+      if (ask) throw MailBlocked(email);
+      throw const MailError('Google needs your permission again. Tap Reconnect.');
     } on PlatformException catch (e) {
       final m = '${e.message}';
       if (RegExp(r'^10:|\b10: |DEVELOPER_ERROR|UNREGISTERED|not registered', caseSensitive: false).hasMatch(m)) {
