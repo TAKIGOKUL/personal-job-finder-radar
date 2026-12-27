@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'alerts.dart';
 import 'apply.dart';
@@ -53,7 +56,10 @@ class TodayPage extends StatelessWidget {
         ]),
         const SizedBox(height: 4),
         if (store.loadError == null && hours != null && hours > 36) Text('The last daily refresh didn’t run. Start one under Settings > Job data.', style: context.t.bodySmall?.copyWith(color: C.amber)),
-        Text(store.loadError ?? (hours == null ? 'Loading jobs…' : 'Jobs updated ${hours < 1 ? 'less than an hour' : hours < 36 ? plural(hours, 'hour') : plural((hours / 24).round(), 'day')} ago'), style: context.t.bodySmall),
+        Row(children: [
+          Expanded(child: Text(store.searchNote ?? store.loadError ?? (hours == null ? 'Loading jobs…' : 'Jobs updated ${hours < 1 ? 'less than an hour' : hours < 36 ? plural(hours, 'hour') : plural((hours / 24).round(), 'day')} ago'), style: context.t.bodySmall)),
+          TextButton(onPressed: () => refreshJobs(context, store), child: const Text('Refresh now')),
+        ]),
         const SizedBox(height: 16),
         if (updater.state == UpdateState.available && updater.release!.build != store.skippedBuild || updater.state == UpdateState.downloading || updater.state == UpdateState.ready) ...[
           UpdatePanel(store: store, updater: updater),
@@ -213,3 +219,33 @@ class UpdatePanel extends StatelessWidget {
     );
   }
 }
+
+/// Loads the newest list, or starts a new search on GitHub.
+void refreshJobs(BuildContext context, Store store) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (sheet) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text('Refresh jobs', style: context.t.headlineSmall),
+              const SizedBox(height: 8),
+              Text('A search of every job site runs each day at 7:00 AM. To run one now, press “Run workflow” twice on GitHub, signed in as the owner. New jobs then load here by themselves.', style: context.t.bodySmall),
+              const SizedBox(height: 18),
+              FilledButton(
+                  onPressed: () {
+                    Navigator.pop(sheet);
+                    unawaited(store.watchSearch());
+                    unawaited(launchUrl(Uri.parse(refreshUrl), mode: LaunchMode.externalApplication));
+                  },
+                  child: const Text('Search job sites now')),
+              const SizedBox(height: 10),
+              OutlinedButton(
+                  onPressed: () {
+                    Navigator.pop(sheet);
+                    unawaited(store.refresh());
+                  },
+                  child: const Text('Load the latest list')),
+            ]),
+          ),
+        ));

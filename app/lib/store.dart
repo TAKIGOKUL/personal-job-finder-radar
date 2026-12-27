@@ -14,6 +14,8 @@ import 'rules.dart';
 import 'signin.dart' if (dart.library.js_interop) 'signin_web.dart';
 
 const jobsUrl = 'https://takigokul.github.io/personal-job-finder-radar/data/jobs.json';
+const _runsUrl = 'https://api.github.com/repos/TAKIGOKUL/personal-job-finder-radar/actions/workflows/refresh.yml/runs?per_page=10';
+const _searching = 'Searching job sites now. New jobs load by themselves.';
 const refreshUrl = 'https://github.com/TAKIGOKUL/personal-job-finder-radar/actions/workflows/refresh.yml';
 // The website's public project address and publishable key (docs/sync-config.js); each account can read only its own rows.
 const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
@@ -85,6 +87,10 @@ class Store extends ChangeNotifier {
     unawaited(_readJobs(_p.getString('jr.jobs')).then((_) => refresh(mailToo: false)));
     final last = DateTime.tryParse(_p.getString('jr.mailAt') ?? '');
     if (last == null || DateTime.now().difference(last).inHours >= 3) unawaited(checkMail());
+    if (_p.getBool('jr.oldSite') != true) {
+      importOldSite(oldSiteData('marks'), oldSiteData('refs'));
+      unawaited(_p.setBool('jr.oldSite', true));
+    }
     unawaited(_initSync());
   }
 
@@ -100,6 +106,56 @@ class Store extends ChangeNotifier {
     sources = src;
     notifyListeners();
   }
+
+  /// How the search started on GitHub is going, in words. Null when there is none.
+  String? searchNote;
+  bool _watching = false;
+
+  /// Follows the newest search on GitHub and loads its jobs when it is done.
+  Future<void> watchSearch() async {
+    if (_watching) return;
+    _watching = true;
+    void say(String? s) {
+      searchNote = s;
+      notifyListeners();
+    }
+
+    say('Waiting for the search to start on GitHub');
+    final from = DateTime.now().toUtc().subtract(const Duration(minutes: 1));
+    var seen = false;
+    // GitHub allows 60 of these questions an hour.
+    for (var i = 0; i < 45; i++) {
+      await Future<void>.delayed(const Duration(seconds: 30));
+      if (!seen && i >= 10) break; // it was never started
+      try {
+        final r = await http.get(Uri.parse(_runsUrl), headers: {'Accept': 'application/vnd.github+json'}).timeout(const Duration(seconds: 20));
+        if (r.statusCode != 200) continue;
+        final run = searchRun(jsonDecode(r.body) as Json, from);
+        if (run == null) continue;
+        seen = true;
+        if (run['status'] != 'completed') {
+          if (searchNote != _searching) say(_searching);
+          continue;
+        }
+        _watching = false;
+        if (run['conclusion'] != 'success') return say('The search didn’t finish. Open GitHub to see why.');
+        say(null);
+        await refresh();
+        return;
+      } catch (_) {
+        // offline for a moment: ask again
+      }
+    }
+    _watching = false;
+    say(null);
+  }
+
+  /// The newest search that you or the daily timer started, still going or begun after [from].
+  @visibleForTesting
+  static Json? searchRun(Json reply, DateTime from) => (reply['workflow_runs'] as List? ?? const [])
+      .cast<Json>()
+      .where((r) => r['event'] != 'push' && (r['status'] != 'completed' || (DateTime.tryParse('${r['created_at']}')?.isAfter(from) ?? false)))
+      .firstOrNull;
 
   /// How each job source did on the last refresh.
   Map<String, Json> sources = {};
@@ -480,6 +536,25 @@ class Store extends ChangeNotifier {
     final n = addReferrals(text);
     if (n == null) throw const FormatException('Nothing to import here. Choose job-radar-marks.json or your referral posts.');
     return n == 0 ? 'You already have these referral posts.' : 'Added $n referral ${n == 1 ? 'post' : 'posts'}.';
+  }
+
+  /// Takes over what the earlier website saved in this browser. What is here already stays, unless the old change is newer.
+  @visibleForTesting
+  void importOldSite(String? marksJson, String? refsJson) {
+    Object? read(String? s) {
+      try {
+        return s == null ? null : jsonDecode(s);
+      } on FormatException {
+        return null;
+      }
+    }
+
+    if (read(marksJson) case final Json m when m.isNotEmpty) _importMarks({for (final e in m.entries) if (e.value is Json) e.key: e.value as Json});
+    if (read(refsJson) case final List l when l.isNotEmpty) {
+      final have = {for (final r in _refs) Job(r).key};
+      final add = [for (final r in l.whereType<Json>()) if (!have.contains(Job(r).key) && !_refsGone.containsKey(Job(r).key)) r];
+      if (add.isNotEmpty) _saveRefs([..._refs, ...add]);
+    }
   }
 
   /// Every applied, deleted and queued job, in the website's backup format.

@@ -1,8 +1,9 @@
 # Job Radar app
 
-Flutter app for Android and the web. It reads the same `docs/data/jobs.json` as the website and applies the same rules.
+Flutter app for Android and the web. It reads `docs/data/jobs.json`, which the daily GitHub Action writes.
 
-- `lib/site_rules.g.dart` is generated from `docs/app.js`: `node tool/site_logic.js rules > lib/site_rules.g.dart`. `test/parity_test.dart` fails if the app and website disagree.
+- `lib/site_rules.dart` holds the tabs, companies and patterns; `lib/rules.dart` uses them.
+- **Refresh now** (`watchSearch` in `lib/store.dart`) opens the workflow on GitHub, follows its run and loads the new jobs when it is done.
 - `lib/scraper_rules.g.dart` is generated from `scraper/radar.py`: `python3 tool/scraper_rules.py > lib/scraper_rules.g.dart`. Email jobs use these rules.
 - `lib/mail.dart` reads extra Gmail accounts with Google's own sign-in: Android only, read-only, on the device. It needs this one-time setup in Google Cloud:
   1. Turn on the Gmail API.

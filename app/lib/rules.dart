@@ -1,10 +1,9 @@
-/// The website's rules in Dart. The data (regexes, tabs, companies) is generated from docs/app.js,
-/// and test/parity_test.dart checks the results against the website's own code.
+/// Which jobs go in which list, and in what order. The patterns, tabs and companies are in site_rules.dart.
 library;
 
 import 'dart:convert';
 
-import 'site_rules.g.dart';
+import 'site_rules.dart';
 
 final Map<String, dynamic> _r = jsonDecode(siteRulesJson) as Map<String, dynamic>;
 RegExp _re(String name) => RegExp((_r['re'] as Map)[name] as String, caseSensitive: false);
