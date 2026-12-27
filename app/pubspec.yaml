@@ -26,6 +26,7 @@ dependencies:
   timezone: ^0.11.2
   workmanager: ^0.10.11
   pdf: 3.13.1
+  pdfrx: 3.2.0
 
 dev_dependencies:
   flutter_test:

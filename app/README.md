@@ -10,6 +10,7 @@ Flutter app for Android and the web. It reads the same `docs/data/jobs.json` as 
   3. In Audience, add each Gmail address as a test user. In testing mode Google asks again every 7 days; publishing the app stops that, and Google then shows an "unverified app" warning.
   4. In Clients, create an Android client: package `com.takigokul.job_radar`, SHA-1 `6A:F4:19:B1:34:53:24:B9:41:93:D9:FA:65:16:B9:3B:60:66:E9:4F`.
 - `lib/kit.dart` writes the email, cover letter and resume from a private kit file that you import under Me. Never commit a kit.
+- `lib/cv_parse.dart` finds details in a CV's text; `lib/cv_text.dart` reads the PDF with pdfrx (PDFium).
 - `lib/alerts.dart` plans the daily job alerts and refreshes jobs in the background.
 - `lib/signin.dart`: Google sign-in for sync returns to a temporary `127.0.0.1` address on the phone, so Supabase needs no extra redirect URL.
 - `lib/theme.dart` holds every colour and shape.

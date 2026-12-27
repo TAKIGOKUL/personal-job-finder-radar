@@ -24,6 +24,11 @@ class MailError implements Exception {
   String toString() => message;
 }
 
+/// Google Cloud has no client for this app yet.
+class MailSetup extends MailError {
+  const MailSetup() : super('Google Cloud needs a one-time setup for this app first.');
+}
+
 /// Google's own account picker and permission screen. The app never sees a password and stores no token.
 class GoogleMail {
   static const _ch = MethodChannel('job_radar/install');
@@ -40,7 +45,7 @@ class GoogleMail {
     } on PlatformException catch (e) {
       final m = '${e.message}';
       if (RegExp(r'^10:|\b10: |DEVELOPER_ERROR|UNREGISTERED|not registered', caseSensitive: false).hasMatch(m)) {
-        throw const MailError('Google doesn’t know this app yet. It needs an Android client in your Google Cloud project. The app’s README has the steps.');
+        throw const MailSetup();
       }
       if (m.startsWith('7:')) throw const MailError('Couldn’t reach Google. Check your connection.');
       throw MailError('Google sign-in didn’t work: $m');
@@ -52,7 +57,7 @@ Future<Map<String, dynamic>> _get(http.Client c, String token, String path) asyn
   final r = await c.get(Uri.parse('https://gmail.googleapis.com/gmail/v1/users/me/$path'), headers: {'Authorization': 'Bearer $token'}).timeout(const Duration(seconds: 30));
   if (r.statusCode == 200) return jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
   if (r.statusCode == 401) throw const _Expired();
-  if (r.statusCode == 403 && r.body.contains('SERVICE_DISABLED')) throw const MailError('The Gmail API is off in your Google Cloud project. Turn it on, wait a minute and try again.');
+  if (r.statusCode == 403 && r.body.contains('SERVICE_DISABLED')) throw const MailSetup();
   if (r.statusCode == 403) throw const MailError('Google didn’t allow reading this mailbox. Remove the account, add it again and tick the Gmail permission.');
   throw MailError('Gmail answered with an error (${r.statusCode}). Try again later.');
 }

@@ -176,6 +176,32 @@ class Store extends ChangeNotifier {
   static bool needsFollowUp(Json m) =>
       (m['stage'] ?? 'applied') == 'applied' && appliedAt(m) != null && DateTime.now().difference(appliedAt(m)!).inDays >= 7;
 
+  /// Applications sent on each day.
+  Map<DateTime, int> get perDay {
+    final out = <DateTime, int>{};
+    for (final e in applications) {
+      final a = appliedAt(e.value);
+      if (a != null) out.update(DateTime.utc(a.year, a.month, a.day), (n) => n + 1, ifAbsent: () => 1);
+    }
+    return out;
+  }
+
+  /// Days in a row with an application. Today still counts as open until it is over.
+  static ({int now, int best}) streaks(Map<DateTime, int> days, DateTime today) {
+    const one = Duration(days: 1);
+    var best = 0, now = 0;
+    for (final d in days.keys) {
+      if (days.containsKey(d.subtract(one))) continue;
+      var n = 1;
+      while (days.containsKey(d.add(one * n))) {
+        n++;
+      }
+      if (n > best) best = n;
+      if (!d.add(one * (n - 1)).isBefore(today.subtract(one))) now = n;
+    }
+    return (now: now, best: best);
+  }
+
   /// Applications sent on each of the last 7 days, today last.
   List<int> get week {
     final out = List.filled(7, 0), t = today();
@@ -322,6 +348,7 @@ class Store extends ChangeNotifier {
         if (pf('${e.key}').isEmpty) profile['${e.key}'] = '${e.value}';
       }
       _set('profile', profile);
+      filled++;
     }
     notifyListeners();
   }
@@ -340,6 +367,25 @@ class Store extends ChangeNotifier {
     _set('profile', profile);
     notifyListeners();
   }
+
+  /// Fills empty details from a CV. What you typed yourself stays. Returns how many were added.
+  int fillFromCv(Map<String, String> found, String text) {
+    var n = 0;
+    for (final (k, _) in profileFields) {
+      final v = found[k] ?? '';
+      if (v.isEmpty || pf(k).isNotEmpty) continue;
+      profile[k] = v;
+      n++;
+    }
+    if (resumeText.isEmpty && text.trim().isNotEmpty) _p.setString('jr.resume', text.trim());
+    _set('profile', profile);
+    filled++;
+    notifyListeners();
+    return n;
+  }
+
+  /// Changes when details were filled in for you, so open text fields show them.
+  int filled = 0;
 
   String pf(String k) => '${profile[k] ?? ''}';
   bool get profileReady => pf('name').isNotEmpty && pf('email').isNotEmpty && pf('phone').isNotEmpty;

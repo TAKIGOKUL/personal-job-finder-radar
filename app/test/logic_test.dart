@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:job_radar/alerts.dart';
+import 'package:job_radar/cv_parse.dart';
 import 'package:job_radar/job_text.dart';
 import 'package:job_radar/kit.dart';
 import 'package:job_radar/kit_pdf.dart';
@@ -346,6 +347,37 @@ View job: https://www.linkedin.com/comm/jobs/view/4312345678/?trackingId=PERSONA
     expect({for (final r in up) r['id']}, {'mnew1', 'mold2', 'mdel4'});
     expect(s.importData(file), 'You already have everything in this backup.');
     expect(() => s.importData('{"a": 1}'), throwsFormatException);
+  });
+
+  // A made-up CV, in the line order PDF readers give.
+  test('details in a CV', () {
+    const cv = '''Asha R Nair
+Kochi, Kerala, India | asha@example.com | +91 98765-43210 | asha.dev | linkedin.com/in/asha-r | github.com/asha
+PROFESSIONAL SUMMARY
+Developer (B.Tech CSE, 2026) who shipped 3 apps in 2024 - 2025.
+EDUCATION
+B.Tech. Computer Science & Engineering, Example College of Engineering (ECE), Kerala Aug. 2022 – May 2026
+CGPA: 8.4
+TECHNICAL SKILLS
+Mobile: Flutter, Dart, Firebase
+Languages Java, JavaScript (ES6+, TypeScript), SQL
+EXPERIENCE
+Intern, Demo Ltd 2025 – Present''';
+    expect(cvDetails(cv), {
+      'email': 'asha@example.com', 'phone': '+91 9876543210', 'linkedin': 'https://linkedin.com/in/asha-r', 'github': 'https://github.com/asha', 'portfolio': 'https://asha.dev',
+      'name': 'Asha R Nair', 'city': 'Kochi, Kerala, India', 'degree': 'B.Tech. Computer Science & Engineering', 'college': 'Example College of Engineering', 'gradYear': '2026', 'cgpa': '8.4',
+      'skills': 'Flutter, Dart, Firebase, Java, JavaScript, SQL',
+    });
+    expect(cvDetails(''), isEmpty);
+  });
+
+  test('streaks', () {
+    DateTime d(int n) => DateTime.utc(2026, 12, n);
+    Map<DateTime, int> on(List<int> l) => {for (final n in l) d(n): 1};
+    expect(Store.streaks(on([20, 21, 22, 23, 26, 27]), d(28)), (now: 2, best: 4));
+    expect(Store.streaks(on([26, 27, 28]), d(28)), (now: 3, best: 3));
+    expect(Store.streaks(on([25]), d(28)), (now: 0, best: 1));
+    expect(Store.streaks({}, d(28)), (now: 0, best: 0));
   });
 
   test('updater picks the highest build with a finished APK', () {

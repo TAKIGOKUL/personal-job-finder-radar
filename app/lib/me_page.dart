@@ -8,11 +8,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'alerts.dart';
 import 'apply.dart';
+import 'cv_parse.dart';
+import 'cv_text.dart';
 import 'job_card.dart';
 import 'kit_page.dart';
 import 'mail_page.dart';
 import 'rules.dart';
 import 'store.dart';
+import 'streak_card.dart';
 import 'theme.dart';
 import 'today_page.dart';
 import 'updater.dart';
@@ -32,62 +35,127 @@ class MePage extends StatelessWidget {
       final out = File('${dir.path}/${f.name.replaceAll(RegExp(r'[^\w.\- ]'), '_')}');
       await out.writeAsBytes(await f.readAsBytes());
       store.cvPath = out.path;
+      if (context.mounted) await _readCv(context, out.path);
     } catch (e) {
       if (context.mounted) toast(context, 'Couldn’t save that file: $e');
     }
   }
 
+  /// Reads the CV on this device and fills the empty details.
+  Future<void> _readCv(BuildContext context, String path) async {
+    if (!path.toLowerCase().endsWith('.pdf')) return toast(context, 'CV saved. Details can only be read from a PDF.');
+    try {
+      final text = await pdfText(path);
+      if (!context.mounted) return;
+      if (text.trim().length < 40) return toast(context, 'This PDF has no text to read. It may be a scan.');
+      final n = store.fillFromCv(cvDetails(text), text);
+      toast(context, n == 0 ? 'CV read. Your details were already filled in.' : 'Filled ${plural(n, 'detail')} from your CV. Check them below.');
+    } catch (e) {
+      if (context.mounted) toast(context, 'Couldn’t read this PDF: $e');
+    }
+  }
+
+  static const _groups = [
+    ('Contact', ['name', 'email', 'phone', 'city']),
+    ('Links', ['linkedin', 'github', 'portfolio']),
+    ('Education', ['degree', 'college', 'gradYear', 'cgpa']),
+    ('Work and pay', ['skills', 'experience', 'expected', 'current', 'notice']),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    final cv = store.cvPath;
+    final cv = store.cvPath, kit = store.kit, labels = {for (final (k, l) in profileFields) k: l};
+    final name = store.pf('name');
     Widget gap(String t) => Padding(padding: const EdgeInsets.fromLTRB(4, 28, 4, 12), child: Text(t, style: context.t.titleLarge));
+    Widget fold(String title, String note, List<Widget> children) => Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Material(
+            color: C.card,
+            borderRadius: BorderRadius.circular(rCard),
+            clipBehavior: Clip.antiAlias,
+            child: ExpansionTile(
+              shape: const Border(),
+              collapsedShape: const Border(),
+              iconColor: C.dim,
+              collapsedIconColor: C.dim,
+              tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+              title: Text(title, style: context.t.titleMedium),
+              subtitle: Text(note, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.bodySmall),
+              children: children,
+            ),
+          ),
+        );
+    Widget field(String k) => Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: TextFormField(
+            key: ValueKey('$k${store.filled}'),
+            initialValue: store.pf(k),
+            onChanged: (v) => store.setProfile(k, v),
+            keyboardType: switch (k) { 'email' => TextInputType.emailAddress, 'phone' => TextInputType.phone, 'linkedin' || 'github' || 'portfolio' => TextInputType.url, _ => TextInputType.text },
+            decoration: InputDecoration(fillColor: C.raised, labelText: labels[k])));
+
     return Page640(children: [
       Row(children: [
-        Expanded(child: Text('Me', style: context.t.headlineMedium)),
+        Expanded(child: Text(name.isEmpty ? 'Me' : name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.headlineMedium)),
         IconButton(tooltip: 'Settings', onPressed: () => openSettings(context, store, updater), icon: const Icon(Icons.settings_outlined)),
       ]),
-      const SizedBox(height: 6),
-      Text('Used to fill in applications. These details${canFill ? ' and your CV' : ''} stay on this device.', style: context.t.bodySmall),
       const SizedBox(height: 16),
-      for (final (k, label) in profileFields)
-        Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: TextFormField(
-                key: ValueKey(k),
-                initialValue: store.pf(k),
-                onChanged: (v) => store.setProfile(k, v),
-                keyboardType: switch (k) { 'email' => TextInputType.emailAddress, 'phone' => TextInputType.phone, 'linkedin' || 'github' || 'portfolio' => TextInputType.url, _ => TextInputType.text },
-                decoration: InputDecoration(labelText: label))),
+      StreakCard(store: store),
       if (canFill) ...[
-        gap('CV'),
+        const SizedBox(height: 10),
         Panel(
-          child: Row(children: [
-            Expanded(child: Text(cv == null ? 'Add a PDF or Word file. The app attaches it to forms for you.' : cv.split('/').last, style: cv == null ? context.t.bodySmall : context.t.titleMedium)),
-            const SizedBox(width: 12),
-            OutlinedButton(onPressed: () => _pickCv(context), child: Text(cv == null ? 'Add CV' : 'Replace')),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(cv == null ? 'Add your CV' : cv.split('/').last, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.titleMedium),
+            const SizedBox(height: 4),
+            Text(cv == null ? 'A PDF fills in your details below. Forms then attach it for you.' : 'Attached to application forms for you.', style: context.t.bodySmall),
+            const SizedBox(height: 14),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              if (cv == null) FilledButton(onPressed: () => _pickCv(context), child: const Text('Choose file')) else ...[
+                FilledButton(onPressed: () => _readCv(context, cv), child: const Text('Fill my details')),
+                OutlinedButton(onPressed: () => _pickCv(context), child: const Text('Replace')),
+              ],
+            ]),
           ]),
         ),
       ],
-      gap('Application style'),
+      gap('My details'),
+      for (final (title, keys) in _groups)
+        fold(title, keys.map(store.pf).where((v) => v.isNotEmpty).join(', ').ifEmpty('Not filled in yet'), [for (final k in keys) field(k)]),
+      gap('My applications'),
       Panel(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(store.kit == null ? 'Import your style file' : plural(store.kit!.resumes.length, 'resume'), style: context.t.titleMedium),
+          Text(kit == null ? 'Import your style file' : 'Application style', style: context.t.titleMedium),
           const SizedBox(height: 4),
-          Text(store.kit == null ? 'The app then writes the email, cover letter and resume for each job.' : store.kit!.resumes.map((r) => r['name']).join(', '), style: context.t.bodySmall),
+          Text(kit == null ? 'The app then writes the email, cover letter and resume for each job.' : '${plural(kit.resumes.length, 'resume')}: ${kit.resumes.map((r) => r['name']).join(', ')}', style: context.t.bodySmall),
           const SizedBox(height: 14),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            if (store.kit != null) FilledButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => KitPage(store: store))), child: const Text('Edit')),
-            OutlinedButton(onPressed: () => importKit(context, store), child: Text(store.kit == null ? 'Import' : 'Replace')),
+            if (kit != null) FilledButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => KitPage(store: store))), child: const Text('Edit')),
+            OutlinedButton(onPressed: () => importKit(context, store), child: Text(kit == null ? 'Import' : 'Replace')),
           ]),
         ]),
       ),
-      gap('Cover note'),
-      TextFormField(initialValue: store.note, onChanged: (v) => store.note = v, minLines: 6, maxLines: 14),
-      Padding(padding: const EdgeInsets.fromLTRB(4, 8, 4, 0), child: Text('{role} and {company} change with each job. {name}, {phone} and {skills} come from above.', style: context.t.bodySmall)),
-      gap('Resume text'),
-      TextFormField(initialValue: store.resumeText, onChanged: (v) => store.resumeText = v, minLines: 4, maxLines: 12, decoration: const InputDecoration(hintText: 'Paste your resume as text. It is added to your message when you tailor for a job.')),
+      const SizedBox(height: 10),
+      fold('Cover note', 'A short note to paste into forms', [
+        TextFormField(initialValue: store.note, onChanged: (v) => store.note = v, minLines: 6, maxLines: 14, decoration: const InputDecoration(fillColor: C.raised)),
+        Padding(padding: const EdgeInsets.fromLTRB(4, 8, 4, 0), child: Text('{role} and {company} change with each job. {name}, {phone} and {skills} come from your details.', style: context.t.bodySmall)),
+      ]),
+      fold('Resume text', store.resumeText.isEmpty ? 'Not added yet' : 'Sent to Claude when you tailor for a job', [
+        TextFormField(
+            key: ValueKey('resume${store.filled}'),
+            initialValue: store.resumeText,
+            onChanged: (v) => store.resumeText = v,
+            minLines: 4,
+            maxLines: 12,
+            decoration: const InputDecoration(fillColor: C.raised, hintText: 'Paste your resume as text')),
+      ]),
+      Padding(padding: const EdgeInsets.fromLTRB(4, 6, 4, 0), child: Text('Your details${canFill ? ' and CV' : ''} stay on this device.', style: context.t.bodySmall)),
     ]);
   }
+}
+
+extension on String {
+  String ifEmpty(String other) => isEmpty ? other : this;
 }
 
 void openSettings(BuildContext context, Store store, Updater updater) => Navigator.of(context).push(MaterialPageRoute<void>(
