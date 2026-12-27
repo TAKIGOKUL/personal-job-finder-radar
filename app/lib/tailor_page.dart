@@ -129,14 +129,16 @@ class _TailorPageState extends State<TailorPage> {
               ],
               if (s.resumeText.isEmpty && s.kit == null)
                 Padding(padding: const EdgeInsets.only(bottom: 12), child: Text('Tip: add your CV or resume text under Me, and the message includes it.', style: context.t.bodySmall)),
-              AiButtons(filled: s.kit == null, onAsk: _loading ? null : _ask),
+              AiButtons(store: s, filled: s.kit == null, onAsk: _loading ? null : _ask),
               const SizedBox(height: 8),
               Text('Opens a new chat that reads the job link, then makes one email and one resume PDF in your design. You press send.', style: context.t.bodySmall),
+              if (s.assistant != 'gemini') ...[
               const SizedBox(height: 12),
               SizedBox(
                   width: double.infinity,
                   child: OutlinedButton(onPressed: _loading ? null : () => chat ? _myChat() : editChatLink(context, s), child: Text(chat ? 'Copy and open my Claude chat' : 'Use one Claude chat for every job'))),
               if (chat) Center(child: TextButton(onPressed: () => editChatLink(context, s), child: const Text('Change chat'))),
+              ],
             ]),
           );
         },

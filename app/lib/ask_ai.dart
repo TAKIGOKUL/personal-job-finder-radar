@@ -14,6 +14,9 @@ enum Ai {
 
   const Ai(this.label, this.package, this.site);
   final String label, package, site;
+
+  /// The ones chosen in Settings.
+  static List<Ai> chosen(Store s) => [for (final a in values) if (s.assistant == 'both' || s.assistant == a.name) a];
 }
 
 /// Claude's site fills in the message from its link. Gemini's has no such link, and long links get cut off.
@@ -51,15 +54,16 @@ Future<void> askAboutJob(BuildContext context, Store store, Job j, Ai ai) async 
   if (context.mounted) await askAi(context, ai, promptFor(store, j, text));
 }
 
-/// One button per assistant, side by side.
+/// One button per assistant chosen in Settings, side by side.
 class AiButtons extends StatelessWidget {
-  const AiButtons({super.key, required this.onAsk, this.filled = false});
+  const AiButtons({super.key, required this.store, required this.onAsk, this.filled = false});
+  final Store store;
   final void Function(Ai)? onAsk;
   final bool filled;
   @override
   Widget build(BuildContext context) => Row(children: [
-        for (final ai in Ai.values) ...[
-          if (ai != Ai.values.first) const SizedBox(width: 8),
+        for (final (i, ai) in Ai.chosen(store).indexed) ...[
+          if (i > 0) const SizedBox(width: 8),
           Expanded(
               child: filled
                   ? FilledButton(onPressed: onAsk == null ? null : () => onAsk!(ai), child: Text('Ask ${ai.label}'))

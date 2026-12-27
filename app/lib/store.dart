@@ -340,6 +340,9 @@ class Store extends ChangeNotifier {
   set note(String v) => _pref(() => _p.setString('jr.note', v));
   String? get cvPath => _p.getString('jr.cv');
   set cvPath(String? v) => _pref(() => v == null ? _p.remove('jr.cv') : _p.setString('jr.cv', v));
+  /// Which assistants the Ask buttons offer: 'claude', 'gemini' or 'both'.
+  String get assistant => const ['claude', 'gemini'].contains(_p.getString('jr.assistant')) ? _p.getString('jr.assistant')! : 'both';
+  set assistant(String v) => _pref(() => _p.setString('jr.assistant', v));
   String get claudeChat => _p.getString('jr.claudeChat') ?? '';
   set claudeChat(String v) => _pref(() => _p.setString('jr.claudeChat', v));
   String get resumeText => _p.getString('jr.resume') ?? '';
@@ -596,6 +599,7 @@ class Store extends ChangeNotifier {
         if (_p.getString('jr.note') case final v?) 'note': jsonEncode(v),
         if (resumeText.isNotEmpty) 'resume': jsonEncode(resumeText),
         if (claudeChat.isNotEmpty) 'claudeChat': jsonEncode(claudeChat),
+        if (_p.getString('jr.assistant') != null) 'assistant': jsonEncode(assistant),
         if (kit != null) 'kit': jsonEncode(kit!.data),
         if (_p.getStringList('jr.cities') != null) 'cities': jsonEncode(cities),
         if (_p.getInt('jr.goal') case final v?) 'goal': jsonEncode(v),
@@ -629,6 +633,8 @@ class Store extends ChangeNotifier {
         text('jr.resume');
       case 'claudeChat':
         text('jr.claudeChat');
+      case 'assistant':
+        text('jr.assistant');
       case 'kit':
         kit = v is Json ? Kit(v) : null;
         v is Json ? _set('kit', v) : _p.remove('jr.kit');

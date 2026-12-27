@@ -17,6 +17,7 @@ import 'mail_page.dart';
 import 'rules.dart';
 import 'store.dart';
 import 'streak_card.dart';
+import 'tailor_page.dart';
 import 'theme.dart';
 import 'today_page.dart';
 import 'updater.dart';
@@ -141,7 +142,7 @@ class MePage extends StatelessWidget {
         TextFormField(key: ValueKey('note${store.filled}'), initialValue: store.note, onChanged: (v) => store.note = v, minLines: 6, maxLines: 14, decoration: const InputDecoration(fillColor: C.raised)),
         Padding(padding: const EdgeInsets.fromLTRB(4, 8, 4, 0), child: Text('{role} and {company} change with each job. {name}, {phone} and {skills} come from your details.', style: context.t.bodySmall)),
       ]),
-      fold('Resume text', store.resumeText.isEmpty ? 'Not added yet' : 'Sent to Claude when you tailor for a job', [
+      fold('Resume text', store.resumeText.isEmpty ? 'Not added yet' : 'Included when you ask your AI assistant about a job', [
         TextFormField(
             key: ValueKey('resume${store.filled}'),
             initialValue: store.resumeText,
@@ -254,6 +255,21 @@ class SettingsPage extends StatelessWidget {
           ]),
         ),
       ],
+      gap('AI assistant'),
+      Panel(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Used by the Ask buttons to write your email and resume for a job.', style: context.t.bodySmall),
+          const SizedBox(height: 14),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final (id, label) in const [('claude', 'Claude'), ('gemini', 'Gemini'), ('both', 'Show both')])
+              ChoiceChip(backgroundColor: C.raised, label: Text(label), selected: store.assistant == id, onSelected: (_) => store.assistant = id),
+          ]),
+          if (store.assistant != 'gemini') ...[
+            const SizedBox(height: 14),
+            OutlinedButton(onPressed: () => editChatLink(context, store), child: Text(store.claudeChat.isEmpty ? 'Use one Claude chat for every job' : 'Change my Claude chat')),
+          ],
+        ]),
+      ),
       gap('Daily goal'),
       Panel(
         padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),

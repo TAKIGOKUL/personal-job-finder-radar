@@ -126,7 +126,7 @@ void showJob(BuildContext context, Store store, Job j) => showModalBottomSheet<v
                   },
                   child: const Text('Prepare application')),
               const SizedBox(height: 10),
-              AiButtons(onAsk: (ai) {
+              AiButtons(store: store, onAsk: (ai) {
                 Navigator.pop(sheet);
                 askAboutJob(context, store, j, ai);
               }),

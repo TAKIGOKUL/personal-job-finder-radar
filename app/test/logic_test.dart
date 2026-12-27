@@ -420,11 +420,14 @@ Intern, Demo Ltd 2025 – Present''';
     sync(web);
     expect((web.pf('name'), web.pf('city'), web.goal), ('Asha R', 'Kochi', 7));
     web.setProfile('city', 'Aluva');
+    expect(Ai.chosen(web), Ai.values);
+    web.assistant = 'gemini';
     web.cities = ['kochi', 'tvm'];
     web.setKit({'kind': 'job-radar-kit', 'subject': 'Hi', 'resumes': []});
     sync(web);
     sync(phone);
     expect((phone.pf('name'), phone.pf('city'), phone.cities.length, phone.kit!.s('subject')), ('Asha R', 'Aluva', 2, 'Hi'));
+    expect(Ai.chosen(phone), [Ai.gemini]);
     // Clearing a detail clears it everywhere, and nothing is sent twice.
     phone.setProfile('city', '');
     sync(phone);
