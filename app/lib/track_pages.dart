@@ -15,7 +15,7 @@ class QueuePage extends StatelessWidget {
     return Page640(children: [
       Text('Queue', style: context.t.headlineMedium),
       const SizedBox(height: 6),
-      Text('Roles you saved, Kochi first, then closing soonest.', style: context.t.bodySmall),
+      Text('Roles you saved, your cities first, then closing soonest.', style: context.t.bodySmall),
       const SizedBox(height: 16),
       if (q.isEmpty)
         Padding(padding: const EdgeInsets.only(top: 60), child: Text('Swipe a role right, or tap its bookmark, to line it up here. Then apply to all of them in one go.', textAlign: TextAlign.center, style: context.t.bodySmall))

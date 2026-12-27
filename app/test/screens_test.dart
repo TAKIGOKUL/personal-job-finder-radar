@@ -10,6 +10,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:job_radar/jobs_page.dart';
+import 'package:job_radar/mail_page.dart';
 import 'package:job_radar/main.dart';
 import 'package:job_radar/rules.dart';
 import 'package:job_radar/store.dart';
@@ -51,6 +52,9 @@ void main() {
         s.mark(j, {'saved': true});
       }
       s.setStage(kochi.first.markId, 'interview');
+      s.cities = ['kochi', 'tvm', 'chennai'];
+      s.mailAccounts = ['someone@example.com'];
+      s.mailReplies = [{'subject': 'Interview invitation', 'from': 'Example Labs', 'date': '2026-12-20T10:00:00Z', 'id': 'x', 'account': 'someone@example.com'}];
       final u = Updater()
         ..version = '1.0.1'
         ..build = 1
@@ -78,11 +82,12 @@ void main() {
       await t.tap(find.byTooltip('Settings'));
       await snap('settings');
 
-      for (final (page, name) in [(TailorPage(store: s, job: kochi[4], description: 'Build Flutter apps with Dart and SQL. ' * 12) as Widget, 'tailor'), (CompaniesPage(store: s) as Widget, 'companies')]) {
+      for (final (page, name) in [(TailorPage(store: s, job: kochi[4], description: 'Build Flutter apps with Dart and SQL. ' * 12) as Widget, 'tailor'), (CompaniesPage(store: s) as Widget, 'companies'), (MailPage(store: s) as Widget, 'mail')]) {
         await t.pumpWidget(RepaintBoundary(key: key, child: MaterialApp(key: ValueKey(name), debugShowCheckedModeBanner: false, theme: appTheme(), home: page)));
         await snap(name);
       }
       await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 4)); // the alert planner waits 3 s after a change
       await t.pump(const Duration(seconds: 1));
     });
   }

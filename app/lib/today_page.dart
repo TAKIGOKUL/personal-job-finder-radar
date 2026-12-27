@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'apply.dart';
 import 'job_card.dart';
+import 'mail_page.dart';
 import 'me_page.dart';
 import 'rules.dart';
 import 'store.dart';
@@ -21,11 +22,14 @@ class TodayPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final open = store.allOpen, week = store.week, done = week.last, goal = store.goal;
-    final kochi = open.where((j) => j.isKochi).toList();
-    final closing = sortJobs(open.where((j) => j.closingSoon), 'deadline');
+    // The first city in the user's order leads this page.
+    final top = store.cities.firstOrNull ?? 'kochi', city = cityLabel(top);
+    final cityJobs = open.where((j) => j.places.contains(top)).toList();
+    void openCity() => openTab(tabs.any((t) => t.id == top) ? top : 'elsewhere');
+    final closing = store.sorted(open.where((j) => j.closingSoon), 'deadline');
     final follow = store.applications.where((e) => Store.needsFollowUp(e.value)).length;
     final queue = store.queue;
-    final picks = sortJobs(open.where((j) => j.isKochi && j.isNew && !store.saved(j)), 'newest').take(3).toList();
+    final picks = store.sorted(open.where((j) => j.places.contains(top) && j.isNew && !store.saved(j)), 'newest').take(3).toList();
     final built = store.builtAt;
     final hours = built == null ? null : DateTime.now().difference(built).inHours;
 
@@ -81,12 +85,12 @@ class TodayPage extends StatelessWidget {
             SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                    onPressed: () => queue.isEmpty ? openTab('kochi') : applyQueue(context, store), child: Text(queue.isEmpty ? 'Find Kochi roles' : 'Apply to ${plural(queue.length, 'queued role')}'))),
+                    onPressed: () => queue.isEmpty ? openCity() : applyQueue(context, store), child: Text(queue.isEmpty ? 'Find $city roles' : 'Apply to ${plural(queue.length, 'queued role')}'))),
           ]),
         ),
         const SizedBox(height: 10),
         Row(children: [
-          tile('${kochi.length}', 'Kochi roles open', C.ink, () => openTab('kochi')),
+          tile('${cityJobs.length}', '$city roles open', C.ink, openCity),
           const SizedBox(width: 10),
           tile('${open.where((j) => j.isNew).length}', 'New in 3 days', C.accent, () {
             store.sort = 'newest';
@@ -95,10 +99,20 @@ class TodayPage extends StatelessWidget {
         ]),
         const SizedBox(height: 10),
         Row(children: [
-          tile('${closing.length}', 'Closing within 3 days', closing.isEmpty ? C.ink : C.amber, () => _list(context, 'Closing within 3 days', () => sortJobs(store.allOpen.where((j) => j.closingSoon), 'deadline'))),
+          tile('${closing.length}', 'Closing within 3 days', closing.isEmpty ? C.ink : C.amber, () => _list(context, 'Closing within 3 days', () => store.sorted(store.allOpen.where((j) => j.closingSoon), 'deadline'))),
           const SizedBox(width: 10),
           tile('$follow', 'Need a follow-up', follow == 0 ? C.ink : C.mint, () => openPage(3)),
         ]),
+        if (store.mailReplies.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Panel(
+            onTap: () => openMail(context, store),
+            child: Row(children: [
+              Expanded(child: Text('${store.mailReplies.length} ${store.mailReplies.length == 1 ? 'answer' : 'answers'} to your applications', style: context.t.titleMedium)),
+              const Icon(Icons.chevron_right_rounded, color: C.dim),
+            ]),
+          ),
+        ],
         if (!store.profileReady) ...[
           const SizedBox(height: 10),
           Panel(
@@ -114,7 +128,7 @@ class TodayPage extends StatelessWidget {
             ]),
           ),
         ],
-        if (picks.isNotEmpty) Padding(padding: const EdgeInsets.fromLTRB(4, 28, 4, 12), child: Text('New in Kochi', style: context.t.titleLarge)),
+        if (picks.isNotEmpty) Padding(padding: const EdgeInsets.fromLTRB(4, 28, 4, 12), child: Text('New in $city', style: context.t.titleLarge)),
         for (final j in picks) Padding(padding: const EdgeInsets.only(bottom: 10), child: JobCard(key: ValueKey(j.key), store: store, job: j)),
       ]),
     );

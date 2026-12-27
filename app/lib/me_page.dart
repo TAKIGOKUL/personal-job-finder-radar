@@ -5,7 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'alerts.dart';
 import 'apply.dart';
+import 'mail_page.dart';
+import 'rules.dart';
 import 'store.dart';
 import 'theme.dart';
 import 'today_page.dart';
@@ -87,6 +90,41 @@ class SettingsPage extends StatelessWidget {
         body: Page640(children: [
       Padding(padding: const EdgeInsets.fromLTRB(4, 0, 4, 12), child: Text('App updates', style: context.t.titleLarge)),
       if (Updater.supported) UpdatePanel(store: store, updater: updater) else Text('The website is always the latest version.', style: context.t.bodySmall),
+      if (canFill) ...[
+        gap('Job mail'),
+        Panel(
+          onTap: () => openMail(context, store),
+          child: Row(children: [
+            Expanded(child: Text(store.mailAccounts.isEmpty ? 'Add Gmail accounts to find jobs in their alert emails' : '${store.mailAccounts.length} Gmail ${store.mailAccounts.length == 1 ? 'account' : 'accounts'} connected', style: context.t.titleMedium)),
+            const Icon(Icons.chevron_right_rounded, color: C.dim),
+          ]),
+        ),
+      ],
+      gap('City priority'),
+      Text('Jobs in these cities come first everywhere, in this order. Drag to reorder.', style: context.t.bodySmall),
+      const SizedBox(height: 10),
+      CityOrder(store: store),
+      if (canFill) ...[
+        gap('Job alerts'),
+        Panel(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(store.alertsPerDay == 0 ? 'Off' : '${store.alertsPerDay} a day for ${store.cities.isEmpty ? 'all cities' : cityLabel(store.cities.first)}, 9 AM to 9 PM', style: context.t.titleMedium),
+            const SizedBox(height: 12),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final n in const [0, 5, 7, 10])
+                ChoiceChip(
+                    backgroundColor: C.raised,
+                    label: Text(n == 0 ? 'Off' : '$n'),
+                    selected: store.alertsPerDay == n,
+                    onSelected: (_) async {
+                      store.alertsPerDay = n;
+                      if (n > 0 && !await askToNotify() && context.mounted) toast(context, 'Allow notifications for Job Radar in Android settings to get alerts.');
+                    }),
+              if (store.alertsPerDay > 0) ActionChip(backgroundColor: C.raised, label: const Text('Send one now'), onPressed: () => sendAlertNow(store)),
+            ]),
+          ]),
+        ),
+      ],
       gap('Daily goal'),
       Panel(
         padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
@@ -123,5 +161,49 @@ class SettingsPage extends StatelessWidget {
         ]),
       ),
     ]));
+  }
+}
+
+class CityOrder extends StatelessWidget {
+  const CityOrder({super.key, required this.store});
+  final Store store;
+  @override
+  Widget build(BuildContext context) {
+    final on = store.cities;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      ReorderableListView(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        buildDefaultDragHandles: false,
+        onReorderItem: (from, to) {
+          final l = [...on];
+          l.insert(to, l.removeAt(from));
+          store.cities = l;
+        },
+        children: [
+          for (final (i, c) in on.indexed)
+            Padding(
+              key: ValueKey(c),
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ReorderableDragStartListener(
+                index: i,
+                child: Panel(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 8, 4),
+                  child: Row(children: [
+                    SizedBox(width: 28, child: Text('${i + 1}', style: context.t.titleMedium?.copyWith(color: C.accent))),
+                    Expanded(child: Text(cityLabel(c), style: context.t.titleMedium)),
+                    const Icon(Icons.drag_handle_rounded, color: C.dim),
+                    IconButton(tooltip: 'Remove ${cityLabel(c)}', onPressed: () => store.cities = [for (final x in on) if (x != c) x], icon: const Icon(Icons.close_rounded, color: C.dim)),
+                  ]),
+                ),
+              ),
+            ),
+        ],
+      ),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        for (final c in cityChoices)
+          if (!on.contains(c.id)) ActionChip(avatar: const Icon(Icons.add_rounded, size: 18, color: C.accent), label: Text(c.label), onPressed: () => store.cities = [...on, c.id]),
+      ]),
+    ]);
   }
 }

@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:job_radar/alerts.dart';
 import 'package:job_radar/job_text.dart';
+import 'package:job_radar/mail_parse.dart';
 import 'package:job_radar/referrals.dart';
 import 'package:job_radar/rules.dart';
 import 'package:job_radar/store.dart';
@@ -136,6 +140,113 @@ void main() {
     expect(claudeLink('https://claude.ai/project/ab-12'), 'https://claude.ai/project/ab-12');
     expect([claudeLink('https://evil.example/chat/ab'), claudeLink('hello')], [null, null]);
     expect(tailorPrompt(job('Dev'), 'Needs SQL', 'I know SQL'), allOf(contains('Role: Dev'), contains('Needs SQL'), contains('I know SQL'), contains('don’t invent')));
+  });
+
+  test('generated title rules are up to date with scraper/radar.py', () {
+    final r = Process.runSync('python3', ['tool/scraper_rules.py']);
+    expect(File('lib/scraper_rules.g.dart').readAsStringSync(), r.stdout, reason: 'Run: python3 tool/scraper_rules.py > lib/scraper_rules.g.dart ${r.stderr}');
+  });
+
+  // Made-up emails in the layout each site uses.
+  test('jobs in alert emails', () {
+    final d = DateTime.utc(2026, 12, 27);
+    const indeed = '''Indeed Job Alert
+New jobs in Kochi
+
+Jobs 1-3 of 3 new jobs
+See matching results on Indeed: https://in.indeed.com/jobs?q=dev&tmtk=1
+
+Flutter Developer Trainee
+Sample-Soft - Labs - Kochi, Kerala
+₹30,000 - ₹35,000 a month
+Easily apply
+Build apps with a small team…
+4 days ago
+https://in.indeed.com/rc/clk/dl?jk=8a0e019effa1bed1&from=ja&bb=PERSONAL
+
+Senior Data Engineer
+Example Corp - India
+Easily apply
+Pipelines…
+https://in.indeed.com/rc/clk/dl?jk=5fd7fcf4686c14e2&bb=PERSONAL
+
+Web Developer
+Demo Ltd - Kochi, Kerala
+Needs 3+ years in PHP…
+https://in.indeed.com/rc/clk/dl?jk=5fd7fcf4686c14e3&bb=PERSONAL
+
+Privacy Policy: https://in.indeed.com/legal?hl=en''';
+    final a = jobsInEmail(indeed, d);
+    expect(a, hasLength(3));
+    expect([a[0]['title'], a[0]['company'], a[0]['location'], a[0]['salary_min_monthly_inr'], a[0]['is_fresher'], a[0]['category'], a[0]['apply_url']],
+        ['Flutter Developer Trainee', 'Sample-Soft - Labs', 'Kochi, Kerala', 30000, true, 'Mobile', 'https://in.indeed.com/viewjob?jk=8a0e019effa1bed1']);
+    expect([a[1]['is_fresher'], a[2]['is_fresher']], [false, false]);
+    expect('$a', isNot(contains('PERSONAL')));
+    expect(Job(a[0]).city, 'kochi');
+
+    const wellfound = '''Hi! I've found 2 new jobs
+
+ Ready to Interview Open to offers
+
+AI Developer
+
+Example / 11-50 Employees
+
+ \$20–25k | Remote only, Everywhere | 0 years of exp | Full-time
+
+Actively Hiring
+
+Learn More
+<https://wellfound.com/jobs?from=email&job_listing_slug=11-ai-developer>
+
+Python Engineer
+
+Demo AI (backed by X) / 11-50 Employees
+
+ ₹20L–₹50L | Onsite or remote, Mumbai, Remote (India) | 2 years of exp |
+Full-time
+
+Learn More
+<https://wellfound.com/jobs?from=email&job_listing_slug=12-python>''';
+    final w = jobsInEmail(wellfound, d);
+    expect([for (final j in w) [j['title'], j['company'], j['location'], j['is_fresher']]], [
+      ['AI Developer', 'Example', 'Remote only, Everywhere', true],
+      ['Python Engineer', 'Demo AI (backed by X)', 'Onsite or remote, Mumbai, Remote (India)', false],
+    ]);
+    expect(w[1]['salary_min_monthly_inr'], 166666);
+
+    const linkedin = '''Your job alert for developer in Kochi
+
+Junior Developer
+Sample Labs
+Kochi, Kerala, India
+
+View job: https://www.linkedin.com/comm/jobs/view/4312345678/?trackingId=PERSONAL
+
+---------------------------------------------------------
+''';
+    final l = jobsInEmail(linkedin, d);
+    expect([l.single['title'], l.single['company'], l.single['location'], l.single['apply_url']], ['Junior Developer', 'Sample Labs', 'Kochi, Kerala, India', 'https://www.linkedin.com/jobs/view/4312345678']);
+    expect(jobsInEmail('Hello https://example.com/x', d), isEmpty);
+    expect([isReply('Interview invitation: Dev at X'), isReply('Your application was received'), isReply('Top interview questions'), isReply('Sale today')], [true, true, false, false]);
+  });
+
+  test('city priority orders jobs, and ties keep the sort', () {
+    final l = [job('a', {'location': 'Pune'}), job('b', {'location': 'Chennai'}), job('c', {'location': 'Kochi / Bangalore'}), job('d', {'location': 'Bangalore'})];
+    String order(List<String> p) => [for (final j in sortJobs(l, 'newest', p)) j.title].join();
+    expect([order(['kochi']), order(['bangalore', 'chennai']), order([])], ['cabd', 'cdba', 'abcd']);
+  });
+
+  test('alerts: five a day for the first city, closing jobs first, never a closed one', () {
+    final now = DateTime.now(), at8 = DateTime(now.year, now.month, now.day, 8);
+    String day(int d) => DateTime(now.year, now.month, now.day + d).toIso8601String().substring(0, 10);
+    final jobs = [job('Old', {'location': 'Kochi'}), job('Today', {'location': 'Kochi', 'deadline': day(0)}), job('Pune', {'location': 'Pune'})];
+    final p = planAlerts(jobs, ['kochi'], 5, at8, days: 2);
+    expect(p, hasLength(10));
+    expect([p.first.at.hour, p[4].at.hour, p.first.title, p.first.body], [9, 21, 'Today at X', 'Last day to apply · 2 open in Kochi']);
+    expect(p.any((a) => a.title.startsWith('Pune')), isFalse);
+    expect(p.skip(5).every((a) => a.title.startsWith('Old')), isTrue);
+    expect([planAlerts(jobs, ['kochi'], 0, at8), planAlerts([], ['kochi'], 5, at8)], [isEmpty, isEmpty]);
   });
 
   test('updater picks the highest build with a finished APK', () {

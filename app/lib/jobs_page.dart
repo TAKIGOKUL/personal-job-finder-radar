@@ -36,7 +36,7 @@ class _JobsPageState extends State<JobsPage> {
       out.addAll(jobs);
     }
 
-    final closing = _view == 'open' && tab != 'elapsed' ? sortJobs(all.where((j) => j.closingSoon), 'deadline') : <Job>[];
+    final closing = _view == 'open' && tab != 'elapsed' ? s.sorted(all.where((j) => j.closingSoon), 'deadline') : <Job>[];
     final list = all.where((j) => !closing.contains(j)).toList();
     group('Closing within 3 days', '', closing);
     switch (tab) {
@@ -50,7 +50,7 @@ class _JobsPageState extends State<JobsPage> {
       default:
         group('Pay listed', '₹25k a month or more', list.where((j) => j.salary != null).toList());
         final unpaid = list.where((j) => j.salary == null);
-        group('Pay not listed', '', sort.startsWith('salary') ? sortJobs(unpaid, 'newest') : unpaid.toList());
+        group('Pay not listed', '', sort.startsWith('salary') ? s.sorted(unpaid, 'newest') : unpaid.toList());
     }
     return out;
   }
@@ -71,7 +71,7 @@ class _JobsPageState extends State<JobsPage> {
                     ]),
                     const SizedBox(height: 20),
                     Text('Sort', style: context.t.titleMedium),
-                    Text('Kochi roles always come first.', style: context.t.bodySmall),
+                    Text(s.cities.isEmpty ? 'No city is put first. Choose some in Settings.' : '${s.cities.map(cityLabel).join(', then ')} first. Change this in Settings.', style: context.t.bodySmall),
                     const SizedBox(height: 10),
                     Wrap(spacing: 8, runSpacing: 8, children: [
                       for (final e in sorts.entries) ChoiceChip(backgroundColor: C.raised, label: Text(e.value), selected: s.sort == e.key, onSelected: (_) => s.sort = e.key),
@@ -110,7 +110,7 @@ class _JobsPageState extends State<JobsPage> {
     for (final j in base) {
       counts.update(s.viewOf(j), (n) => n + 1);
     }
-    final rows = _rows(sortJobs(base.where((j) => s.viewOf(j) == _view), s.sort));
+    final rows = _rows(s.sorted(base.where((j) => s.viewOf(j) == _view), s.sort));
     final filtered = s.cat != 'all' || s.sort != 'salary-desc';
     final empty = _q.text.isNotEmpty || s.cat != 'all'
         ? 'No roles match. Clear the search or pick “All fields”.'
@@ -161,7 +161,7 @@ class _JobsPageState extends State<JobsPage> {
       SizedBox(
         height: 60,
         child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), children: [
-          for (final t in tabs)
+          for (final t in s.orderedTabs)
             Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(label: Text(t.label), selected: t.id == widget.tab, onSelected: (_) => widget.onTab(t.id))),
         ]),
       ),

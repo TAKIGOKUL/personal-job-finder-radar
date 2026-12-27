@@ -72,6 +72,25 @@ String markIdOf(String k) {
   return 'm${h.toRadixString(36)}${k.length.toRadixString(36)}';
 }
 
+typedef City = ({String id, String label, RegExp re});
+
+/// Cities you can put first. Kochi, Trivandrum and Bangalore use the website's own patterns.
+final List<City> cityChoices = [
+  (id: 'kochi', label: 'Kochi', re: _kochiRe),
+  (id: 'tvm', label: 'Trivandrum', re: _tvmRe),
+  (id: 'bangalore', label: 'Bangalore', re: _blrRe),
+  (id: 'kozhikode', label: 'Kozhikode', re: _i(r'kozhikode|calicut|cyberpark')),
+  (id: 'thrissur', label: 'Thrissur', re: _i(r'thrissur|koratty')),
+  (id: 'chennai', label: 'Chennai', re: _i(r'chennai|tidel')),
+  (id: 'coimbatore', label: 'Coimbatore', re: _i('coimbatore')),
+  (id: 'hyderabad', label: 'Hyderabad', re: _i(r'hyderabad|secunderabad')),
+  (id: 'pune', label: 'Pune', re: _i(r'\bpune\b')),
+  (id: 'mumbai', label: 'Mumbai', re: _i(r'mumbai|\bthane\b')),
+  (id: 'delhi', label: 'Delhi NCR', re: _i(r'delhi|noida|gurgaon|gurugram')),
+  (id: 'remote', label: 'Remote', re: _i(r'remote|work from home|\bwfh\b')),
+];
+String cityLabel(String id) => cityChoices.firstWhere((c) => c.id == id).label;
+
 class Job {
   Job(this.raw);
   final Map<String, dynamic> raw;
@@ -139,6 +158,18 @@ class Job {
   }();
   late final bool isKochi = city == 'kochi' || _kochiName.hasMatch(_place);
 
+  /// Which of [cityChoices] this job is in; a listing can name several.
+  late final Set<String> places = {
+    for (final c in cityChoices)
+      if (c.id == 'kochi' ? isKochi : c.id == 'tvm' ? _tvmRe.hasMatch(_place) : c.id == 'bangalore' ? _blrRe.hasMatch(_place) : c.re.hasMatch(_place)) c.id,
+  };
+
+  /// Place in the user's city order; cities they didn't pick share the last place.
+  int rank(List<String> priority) {
+    final i = priority.indexWhere(places.contains);
+    return i < 0 ? priority.length : i;
+  }
+
   late final bool inIndia = () {
     final country = _s('country'), remote = _remote.hasMatch(_placeCountry);
     if (country.isNotEmpty && !_i('india').hasMatch(country) && !remote) return false;
@@ -173,7 +204,7 @@ class Job {
   late final String _hay = '$title $company $location $category ${_s('experience_text')} ${_s('job_type')} ${_s('source')} ${_s('details')}'.toLowerCase();
 
   /// Works out the slow parts now, so lists can filter without running any pattern.
-  void warm() => (key, markId, city, isKochi, inIndia, _walkinPlace, _inGermany, bigCompany, _hay);
+  void warm() => (key, markId, city, places, isKochi, inIndia, _walkinPlace, _inGermany, bigCompany, _hay);
 }
 
 /// One job per title and company; a later one replaces an earlier one.
@@ -207,13 +238,14 @@ int _cmp(String sort, Job a, Job b) {
   };
 }
 
-/// Kochi first, then the chosen sort. Ties keep their order, as on the website.
-List<Job> sortJobs(Iterable<Job> jobs, String sort) {
+/// The user's cities first, in their order (Kochi, as on the website, unless they change it), then the chosen sort. Ties keep their order.
+List<Job> sortJobs(Iterable<Job> jobs, String sort, [List<String> priority = const ['kochi']]) {
   final l = jobs.indexed.toList()
     ..sort((x, y) {
       final (i, a) = x;
       final (k, b) = y;
-      if (a.isKochi != b.isKochi) return a.isKochi ? -1 : 1;
+      final p = a.rank(priority) - b.rank(priority);
+      if (p != 0) return p;
       final c = _cmp(sort, a, b);
       return c != 0 ? c : i - k;
     });

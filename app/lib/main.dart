@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 
+import 'alerts.dart';
+import 'job_card.dart';
 import 'jobs_page.dart';
 import 'me_page.dart';
 import 'store.dart';
@@ -13,6 +17,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = Store();
   await store.init();
+  unawaited(startAlerts(store));
   runApp(JobRadar(store: store, updater: Updater()..check()));
 }
 
@@ -45,7 +50,30 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _page = 0;
-  String _tab = 'kochi';
+  late String _tab = widget.store.orderedTabs.first.id;
+
+  @override
+  void initState() {
+    super.initState();
+    tappedAlert.addListener(_openAlert);
+    widget.store.addListener(_openAlert); // the list may still be loading when an alert starts the app
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openAlert());
+  }
+
+  @override
+  void dispose() {
+    tappedAlert.removeListener(_openAlert);
+    widget.store.removeListener(_openAlert);
+    super.dispose();
+  }
+
+  void _openAlert() {
+    final key = tappedAlert.value;
+    if (key == null || widget.store.jobs.isEmpty || !mounted) return;
+    tappedAlert.value = null;
+    final j = widget.store.jobs.where((j) => j.key == key).firstOrNull;
+    if (j != null) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? showJob(context, widget.store, j) : null);
+  }
 
   void _go(int i) {
     FocusManager.instance.primaryFocus?.unfocus();

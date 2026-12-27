@@ -6,6 +6,8 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'alerts.dart';
+import 'mail.dart';
 import 'referrals.dart';
 import 'rules.dart';
 
@@ -64,7 +66,7 @@ class Store extends ChangeNotifier {
 
   void _set(String k, Object v) => unawaited(_p.setString('jr.$k', jsonEncode(v)));
 
-  Future<void> init() async {
+  Future<void> init({bool background = false}) async {
     _p = await SharedPreferences.getInstance();
     marks = (_get('marks') as Json?) ?? {};
     _markSnap = {for (final e in marks.entries) e.key: _strip(e.value as Json)};
@@ -72,7 +74,11 @@ class Store extends ChangeNotifier {
     _refs = ((_get('refs') as List?) ?? []).cast<Json>();
     _snapRefs();
     profile = (_get('profile') as Json?) ?? {};
-    unawaited(_readJobs(_p.getString('jr.jobs')).then((_) => refresh()));
+    _loadMail();
+    if (background) return _readJobs(_p.getString('jr.jobs'));
+    unawaited(_readJobs(_p.getString('jr.jobs')).then((_) => refresh(mailToo: false)));
+    final last = DateTime.tryParse(_p.getString('jr.mailAt') ?? '');
+    if (last == null || DateTime.now().difference(last).inHours >= 3) unawaited(checkMail());
     unawaited(_initSync());
   }
 
@@ -81,13 +87,16 @@ class Store extends ChangeNotifier {
   Future<void> _readJobs(String? body) async {
     if (body == null) return;
     final (d, list) = await compute(_parseJobs, body);
-    jobs = list;
+    _feed = list;
+    _merge();
+    unawaited(scheduleAlerts(this));
     builtAt = DateTime.tryParse(d);
     notifyListeners();
   }
 
-  Future<void> refresh() async {
+  Future<void> refresh({bool mailToo = true}) async {
     if (loading) return;
+    if (mailToo) unawaited(checkMail());
     loading = true;
     loadError = null;
     notifyListeners();
@@ -144,10 +153,13 @@ class Store extends ChangeNotifier {
     _markSnap[id] = _strip(next);
     _set('marks', marks);
     _scheduleSync();
+    _alertTimer?.cancel();
+    _alertTimer = Timer(const Duration(seconds: 3), () => scheduleAlerts(this));
     notifyListeners();
   }
 
-  List<Job> get queue => sortJobs(jobs.followedBy(referrals).where((j) => saved(j) && viewOf(j) == 'open' && !j.expired), 'deadline');
+  Timer? _alertTimer;
+  List<Job> get queue => sorted(jobs.followedBy(referrals).where((j) => saved(j) && viewOf(j) == 'open' && !j.expired), 'deadline');
 
   List<MapEntry<String, Json>> get applications => [
         for (final e in marks.entries)
@@ -172,7 +184,101 @@ class Store extends ChangeNotifier {
     return out;
   }
 
+  // ---------- job mail: more Gmail accounts, read on this device ----------
+  List<Job> _feed = [];
+  List<Json> _mailJobs = [], mailReplies = [];
+  List<String> mailAccounts = [];
+  final Map<String, String> mailErrors = {};
+  bool mailBusy = false;
+  int mailJobCount(String email) => _mailJobs.where((j) => j['account'] == email).length;
+
+  void _loadMail() {
+    mailAccounts = _p.getStringList('jr.mailAccounts') ?? [];
+    _mailJobs = ((_get('mailJobs') as List?) ?? []).cast<Json>();
+    mailReplies = ((_get('mailReplies') as List?) ?? []).cast<Json>();
+  }
+
+  /// The daily list first, then jobs that only your mail has. Mail jobs go after 30 days, like other one-off posts.
+  void _merge() {
+    final limit = DateTime.now().subtract(const Duration(days: 30)).toIso8601String();
+    _mailJobs = [for (final j in _mailJobs) if ('${j['first_seen']}'.compareTo(limit) > 0) j];
+    final known = {for (final j in _feed) j.key};
+    jobs = [..._feed, for (final j in mergeJobs(_mailJobs)) if (!known.contains(j.key)) j];
+  }
+
+  void _saveMail() {
+    unawaited(_p.setStringList('jr.mailAccounts', mailAccounts));
+    _set('mailJobs', _mailJobs);
+    _set('mailReplies', mailReplies);
+    _merge();
+    notifyListeners();
+  }
+
+  Future<void> addMail(String email, String password) async {
+    await MailVault.save(email, password);
+    if (!mailAccounts.contains(email)) mailAccounts = [...mailAccounts, email];
+    mailErrors.remove(email);
+    _saveMail();
+    unawaited(checkMail());
+  }
+
+  Future<void> removeMail(String email) async {
+    await MailVault.remove(email);
+    mailAccounts = [for (final e in mailAccounts) if (e != email) e];
+    mailErrors.remove(email);
+    _mailJobs = [for (final j in _mailJobs) if (j['account'] != email) j];
+    mailReplies = [for (final r in mailReplies) if (r['account'] != email) r];
+    _saveMail();
+  }
+
+  Future<void> checkMail() async {
+    if (mailBusy || mailAccounts.isEmpty || kIsWeb) return;
+    mailBusy = true;
+    notifyListeners();
+    for (final email in [...mailAccounts]) {
+      try {
+        final pass = await MailVault.read(email);
+        if (pass == null) throw const MailError('Remove this account and add it again.');
+        final r = await readMailbox(email, pass);
+        if (!mailAccounts.contains(email)) continue; // removed meanwhile
+        _mailJobs = {for (final j in _mailJobs) '${j['account']} ${j['apply_url']}': j, for (final j in r.jobs) '$email ${j['apply_url']}': j}.values.toList();
+        mailReplies = [for (final x in mailReplies) if (x['account'] != email) x, ...r.replies]..sort((a, b) => '${b['date']}'.compareTo('${a['date']}'));
+        mailErrors.remove(email);
+      } catch (e) {
+        mailErrors[email] = e is MailError ? e.message : 'Couldn’t read this mailbox: $e';
+      }
+    }
+    mailBusy = false;
+    unawaited(_p.setString('jr.mailAt', DateTime.now().toIso8601String()));
+    _saveMail();
+  }
+
   // ---------- small settings ----------
+  /// Cities to put first, in order.
+  List<String> get cities {
+    final l = _p.getStringList('jr.cities');
+    return l == null ? const ['kochi'] : [for (final c in l) if (cityChoices.any((x) => x.id == c)) c];
+  }
+
+  set cities(List<String> v) => _pref(() {
+        _p.setStringList('jr.cities', v);
+        unawaited(scheduleAlerts(this));
+      });
+
+  /// The website's tabs, with the user's cities moved to the front in their order.
+  List<TabInfo> get orderedTabs {
+    final front = [for (final c in cities) ...tabs.where((t) => t.id == c)];
+    return [...front, ...tabs.where((t) => !front.contains(t))];
+  }
+
+  List<Job> sorted(Iterable<Job> jobs, String sort) => sortJobs(jobs, sort, cities);
+
+  /// Job alerts a day; 0 is off.
+  int get alertsPerDay => _p.getInt('jr.alerts') ?? 5;
+  set alertsPerDay(int v) => _pref(() {
+        _p.setInt('jr.alerts', v);
+        unawaited(scheduleAlerts(this));
+      });
   int get goal => _p.getInt('jr.goal') ?? 5;
   set goal(int v) => _pref(() => _p.setInt('jr.goal', v));
   String get sort => _p.getString('jr.app.sort') ?? 'salary-desc';
