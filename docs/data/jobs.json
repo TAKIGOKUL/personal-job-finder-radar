@@ -1,12 +1,12 @@
 {
-"built": "27 Dec 2026, 17:42 UTC",
-"built_at": "2026-12-27T17:42:47+00:00",
+"built": "27 Dec 2026, 19:33 UTC",
+"built_at": "2026-12-27T19:33:44+00:00",
 "sources": {
 "LinkedIn": {
 "ok": true,
-"found": 285,
-"new": 47,
-"secs": 119
+"found": 160,
+"new": 0,
+"secs": 80
 },
 "Google Careers": {
 "ok": true,
@@ -18,13 +18,13 @@
 "ok": true,
 "found": 21,
 "new": 0,
-"secs": 9
+"secs": 11
 },
 "Microsoft Careers": {
 "ok": true,
-"found": 15,
+"found": 0,
 "new": 0,
-"secs": 8
+"secs": 43
 },
 "Workday careers (Adobe, NVIDIA, Intel, Salesforce)": {
 "ok": true,
@@ -34,21 +34,21 @@
 },
 "Telegram channels": {
 "ok": true,
-"found": 60,
-"new": 9,
+"found": 63,
+"new": 7,
 "secs": 13
 },
 "Fresher job blogs (RSS)": {
 "ok": true,
 "found": 6,
-"new": 1,
-"secs": 3
+"new": 0,
+"secs": 2
 },
 "Infopark": {
 "ok": true,
-"found": 30,
-"new": 1,
-"secs": 15
+"found": 28,
+"new": 0,
+"secs": 16
 },
 "Technopark": {
 "ok": true,
@@ -58,27 +58,27 @@
 },
 "Unstop": {
 "ok": true,
-"found": 175,
-"new": 4,
-"secs": 59
+"found": 171,
+"new": 0,
+"secs": 74
 },
 "Foundit": {
 "ok": true,
 "found": 292,
-"new": 14,
-"secs": 10
+"new": 0,
+"secs": 15
 },
 "Shine walk-ins": {
 "ok": true,
-"found": 14,
+"found": 16,
 "new": 0,
-"secs": 56
+"secs": 77
 },
 "Arbeitnow (Germany visa)": {
 "ok": true,
-"found": 4,
-"new": 0,
-"secs": 4
+"found": 5,
+"new": 1,
+"secs": 5
 },
 "Remotive": {
 "ok": true,
@@ -658,6 +658,128 @@
 "salary_text": "₹12,000–22,000 per month",
 "salary_min_monthly_inr": 12000,
 "job_type": "internship",
+"first_seen": "2026-12-27",
+"last_seen": "2026-12-27"
+},
+{
+"title": "Cyber Security Engineer, Intern",
+"company": "PayPal",
+"location": "Bengaluru, Karnataka",
+"apply_url": "https://paypal.eightfold.ai/careers/job/274924182109",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-27",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Students",
+"salary_text": "₹50,000 to 80,000 per month (Expected)",
+"salary_min_monthly_inr": 50000,
+"job_type": "internship",
+"first_seen": "2026-12-27",
+"last_seen": "2026-12-27"
+},
+{
+"title": "Associate Project Engineer",
+"company": "ABB (ABB Global Industries and Services)",
+"location": "Bengaluru, Karnataka (Hybrid)",
+"apply_url": "https://careers.abb/global/en/job/ABB1GLOBALJR00055784EXTERNALENGLOBAL",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-27",
+"category": "Software Dev",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Entry level (freshers with drives and automation knowledge)",
+"salary_text": "₹5 to 8 LPA (Expected)",
+"salary_min_monthly_inr": 41666,
+"first_seen": "2026-12-27",
+"last_seen": "2026-12-27"
+},
+{
+"title": "AI/ML Computational Science Analyst",
+"company": "Accenture services Pvt Ltd",
+"location": "Gurugram",
+"apply_url": "https://www.linkedin.com/jobs/view/4505510697/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-27",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"first_seen": "2026-12-27",
+"last_seen": "2026-12-27"
+},
+{
+"title": "Full-Stack AI Developer Intern",
+"company": "Bildx AI",
+"location": "India",
+"apply_url": "https://www.linkedin.com/jobs/view/4506655273/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-27",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-27",
+"last_seen": "2026-12-27"
+},
+{
+"title": "Agentic AI Research & Development Intern",
+"company": "MacroEdtech ™",
+"location": "Pune District",
+"apply_url": "https://www.linkedin.com/jobs/view/4504741306/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-27",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-27",
+"last_seen": "2026-12-27"
+},
+{
+"title": "Machine Learning Engineer",
+"company": "Xander Continental LLP",
+"location": "India",
+"apply_url": "https://www.linkedin.com/jobs/view/4505518466/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-27",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"first_seen": "2026-12-27",
+"last_seen": "2026-12-27"
+},
+{
+"title": "Machine Learning Intern",
+"company": "ThinkNovaa Pvt. Ltd.",
+"location": "India",
+"apply_url": "https://www.linkedin.com/jobs/view/4505520499/",
+"source": "Telegram @fresherearth",
+"posted_or_email_date": "2026-12-27",
+"category": "AI/ML",
+"is_kochi": false,
+"is_fresher": true,
+"experience_text": "Fresher / Entry level",
+"job_type": "internship",
+"first_seen": "2026-12-27",
+"last_seen": "2026-12-27"
+},
+{
+"title": "Security Engineer",
+"company": "Augustus",
+"location": "Berlin, Germany",
+"apply_url": "https://www.arbeitnow.com/jobs/companies/augustus/security-engineer-berlin-148871",
+"source": "Arbeitnow (visa sponsorship)",
+"posted_or_email_date": "2026-12-27",
+"category": "DevOps/Cloud",
+"is_kochi": false,
+"city": "Germany",
+"country": "Germany",
+"visa_sponsorship": true,
+"experience_text": "Not stated",
 "first_seen": "2026-12-27",
 "last_seen": "2026-12-27"
 },
@@ -11577,7 +11699,7 @@
 "job_type": "walk-in",
 "experience_text": "0 to 4 Yrs",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-25"
+"last_seen": "2026-12-27"
 },
 {
 "title": "Drive Java Developer 2016 21 Oct - 28 Oct (Indore)",
@@ -14516,7 +14638,7 @@
 "is_kochi": false,
 "deadline": "2026-12-29",
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-26"
+"last_seen": "2026-12-27"
 },
 {
 "title": "Laravel Developer",
@@ -16821,7 +16943,8 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-20",
-"last_seen": "2026-12-27"
+"last_seen": "2026-12-27",
+"experience_text": "Fresher / Entry level"
 },
 {
 "title": "QA Automation Engineer Junior to Mid Level AI First",
@@ -25129,7 +25252,8 @@
 "is_kochi": false,
 "is_fresher": true,
 "first_seen": "2026-12-02",
-"last_seen": "2026-12-27"
+"last_seen": "2026-12-27",
+"experience_text": "Fresher / Entry level"
 },
 {
 "title": "Associate Software Engineer Analytics",
