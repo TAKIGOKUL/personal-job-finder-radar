@@ -48,7 +48,7 @@ Future<void> askAboutJob(BuildContext context, Store store, Job j, Ai ai) async 
     final got = await readDescription(j);
     if (got.isNotEmpty) text = store.descriptions[j.key] = got;
   }
-  if (context.mounted) await askAi(context, ai, tailorPrompt(j, text, store.resumeText));
+  if (context.mounted) await askAi(context, ai, promptFor(store, j, text));
 }
 
 /// One button per assistant, side by side.

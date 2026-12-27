@@ -147,7 +147,13 @@ void main() {
     expect(claudeLink('https://claude.ai/chat/ab-12?x=1'), 'https://claude.ai/chat/ab-12');
     expect(claudeLink('https://claude.ai/project/ab-12'), 'https://claude.ai/project/ab-12');
     expect([claudeLink('https://evil.example/chat/ab'), claudeLink('hello')], [null, null]);
-    expect(tailorPrompt(job('Dev'), 'Needs SQL', 'I know SQL'), allOf(contains('Role: Dev'), contains('Needs SQL'), contains('I know SQL'), contains('don’t invent')));
+    final j = Job({'title': 'Dev', 'company': 'Example Labs', 'location': 'Kochi', 'apply_url': 'https://example.com/jobs/1'});
+    final p = applyPrompt(j, 'Needs SQL', resume: 'I know SQL');
+    expect(p, allOf(contains('Role: Dev'), contains('Job link: https://example.com/jobs/1'), contains('Needs SQL'), contains('I know SQL'), contains('Don’t invent'), contains('single column')));
+    expect(applyPrompt(j, '', resume: ''), isNot(contains('"""')));
+    // Its markers are the ones the app reads back.
+    const old = (subject: 'a', email: 'b', letter: 'c', resume: 'd', resumeName: 'e');
+    expect(readReply('Missing: none\n=== SUBJECT ===\nHi\n=== EMAIL ===\nDear team\n=== RESUME ===\n# Asha R\n=== END ===', old), (subject: 'Hi', email: 'Dear team', letter: 'c', resume: '# Asha R', resumeName: 'e'));
   });
 
   test('generated title rules are up to date with scraper/radar.py', () {

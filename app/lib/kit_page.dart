@@ -157,7 +157,7 @@ class _DraftPageState extends State<DraftPage> {
       });
 
   Future<void> _ask(Ai ai) => _run(() async {
-        final prompt = kitPrompt(k, j, widget.description, _now), chat = widget.store.claudeChat;
+        final prompt = applyPrompt(j, widget.description, resume: _now.resume, email: _now.email, style: k.s('style')), chat = widget.store.claudeChat;
         if (ai == Ai.gemini || chat.isEmpty) return askAi(context, ai, prompt, then: 'Press send, then copy the whole reply.');
         await Clipboard.setData(ClipboardData(text: prompt));
         final ok = await launchUrl(Uri.parse(chat), mode: LaunchMode.externalApplication);
