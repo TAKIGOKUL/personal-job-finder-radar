@@ -15,6 +15,7 @@ import 'job_card.dart';
 import 'kit_page.dart';
 import 'mail_page.dart';
 import 'rules.dart';
+import 'home_widgets.dart';
 import 'store.dart';
 import 'streak_card.dart';
 import 'tailor_page.dart';
@@ -251,6 +252,26 @@ class SettingsPage extends StatelessWidget {
                       if (n > 0 && !await askToNotify() && context.mounted) toast(context, 'Allow notifications for Job Radar in Android settings to get alerts.');
                     }),
               if (store.alertsPerDay > 0) ActionChip(backgroundColor: C.raised, label: const Text('Send one now'), onPressed: () => sendAlertNow(store)),
+            ]),
+          ]),
+        ),
+      ],
+      if (canFill) ...[
+        gap('Home screen widgets'),
+        Panel(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Tap one to add it to your home screen.', style: context.t.bodySmall),
+            const SizedBox(height: 14),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final (id, label) in homeWidgets)
+                ActionChip(
+                    backgroundColor: C.raised,
+                    avatar: const Icon(Icons.add_rounded, size: 18, color: C.accent),
+                    label: Text(label),
+                    onPressed: () async {
+                      final ok = await addWidget(store, id);
+                      if (!ok && context.mounted) toast(context, 'Hold an empty spot on your home screen, choose Widgets, then Job Radar.');
+                    }),
             ]),
           ]),
         ),

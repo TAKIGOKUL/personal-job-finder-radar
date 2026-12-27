@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'apply.dart';
 import 'ask_ai.dart';
+import 'compose.dart';
 import 'kit.dart';
 import 'kit_pdf.dart';
 import 'rules.dart';
@@ -127,13 +128,9 @@ class _DraftPageState extends State<DraftPage> {
   }
 
   Future<void> _mail() => _run(() async {
-        if (!canFill) {
-          await launchUrl(Uri.parse('mailto:${Uri.encodeComponent(_to.text.trim())}?subject=${Uri.encodeComponent(_subject.text)}&body=${Uri.encodeComponent(_email.text)}'));
-          if (mounted) toast(context, 'Save the PDFs and attach them. Browsers can’t attach files for you.');
-          return;
-        }
-        final files = await _write([await _resumeFile(), if (_attachLetter) await _letterFile()]);
-        await _ch.invokeMethod('mail', {'to': _to.text.trim(), 'subject': _subject.text, 'body': _email.text, 'files': files});
+        final ok = await composeMail(widget.store,
+            to: _to.text.trim(), subject: _subject.text, body: _email.text, files: canFill ? [await _resumeFile(), if (_attachLetter) await _letterFile()] : const []);
+        if (mounted && (!ok || !canFill)) toast(context, ok ? 'Save the PDFs and attach them. Websites can’t attach files for you.' : 'Couldn’t open Gmail.');
       });
 
   Future<void> _pdf(Future<(String, Uint8List)> Function() make, {bool save = false}) => _run(() async {
@@ -191,7 +188,7 @@ class _DraftPageState extends State<DraftPage> {
         const SizedBox(height: 6),
         SwitchListTile(contentPadding: const EdgeInsets.symmetric(horizontal: 4), title: Text('Attach the cover letter too', style: context.t.bodyMedium), value: _attachLetter, onChanged: (v) => setState(() => _attachLetter = v)),
         const SizedBox(height: 6),
-        FilledButton(onPressed: _busy ? null : _mail, child: Text(canFill ? 'Open in Gmail with PDFs' : 'Open in mail app')),
+        FilledButton(onPressed: _busy ? null : _mail, child: Text(canFill ? 'Open in Gmail with PDFs' : 'Open in Gmail')),
         const SizedBox(height: 10),
         btn('Copy email', () => copy(context, 'Email', _email.text)),
       ],

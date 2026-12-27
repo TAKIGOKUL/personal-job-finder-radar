@@ -7,6 +7,7 @@ import 'package:workmanager/workmanager.dart';
 
 import 'job_card.dart' show fmtDate;
 import 'rules.dart';
+import 'home_widgets.dart';
 import 'store.dart';
 
 final _n = FlutterLocalNotificationsPlugin();
@@ -121,5 +122,6 @@ void alertWorker() => Workmanager().executeTask((_, _) async {
       await s.init(background: true);
       await s.refresh(mailToo: false);
       await scheduleAlerts(s);
+      await saveWidgets(s);
       return s.loadError == null;
     });

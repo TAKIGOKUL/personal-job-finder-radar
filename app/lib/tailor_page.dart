@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'apply.dart';
 import 'apply_browser.dart';
 import 'ask_ai.dart';
+import 'compose.dart';
 import 'job_text.dart';
 import 'kit.dart';
 import 'kit_page.dart';
@@ -88,6 +89,15 @@ class _TailorPageState extends State<TailorPage> {
     }
   }
 
+  Future<void> _compose() async {
+    try {
+      final ok = await composeFor(widget.store, j, _text.text);
+      if (mounted && (!ok || !canFill)) toast(context, ok ? 'Attach your resume in Gmail. Websites can’t attach files for you.' : 'Couldn’t open Gmail.');
+    } catch (e) {
+      if (mounted) toast(context, 'Couldn’t open Gmail: ${e is PlatformException ? e.message : e}');
+    }
+  }
+
   void _ask(Ai ai) => askAi(context, ai, promptFor(widget.store, j, _text.text));
 
   /// A link can't put text into a chat that already exists, so the message is copied for pasting.
@@ -132,6 +142,23 @@ class _TailorPageState extends State<TailorPage> {
               AiButtons(store: s, filled: s.kit == null, onAsk: _loading ? null : _ask),
               const SizedBox(height: 8),
               Text('Opens a new chat that reads the job link, then makes one email and one resume PDF in your design. You press send.', style: context.t.bodySmall),
+              const SizedBox(height: 20),
+              Semantics(
+                link: true,
+                child: Panel(
+                  onTap: _loading ? null : _compose,
+                  child: Row(children: [
+                    const Icon(Icons.mail_outline_rounded, color: C.accent),
+                    const SizedBox(width: 14),
+                    Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Compose email in Gmail', style: context.t.titleMedium),
+                      Text(s.pf('email').isEmpty ? 'Add your email under Me to choose the account' : 'From ${s.pf('email')}', maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.bodySmall),
+                    ])),
+                    const Icon(Icons.open_in_new_rounded, size: 20, color: C.dim),
+                  ]),
+                ),
+              ),
               if (s.assistant != 'gemini') ...[
               const SizedBox(height: 12),
               SizedBox(

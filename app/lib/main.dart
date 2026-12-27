@@ -7,6 +7,7 @@ import 'alerts.dart';
 import 'job_card.dart';
 import 'jobs_page.dart';
 import 'me_page.dart';
+import 'home_widgets.dart';
 import 'store.dart';
 import 'theme.dart';
 import 'today_page.dart';
@@ -55,12 +56,36 @@ class _ShellState extends State<Shell> {
   late final AppLifecycleListener _life = AppLifecycleListener(onResume: () {
     unawaited(widget.updater.resumed());
     unawaited(widget.store.syncNow());
-  }, onHide: () => unawaited(widget.store.syncNow()));
+    unawaited(_openWidget());
+  }, onHide: () {
+    unawaited(widget.store.syncNow());
+    unawaited(updateWidgets(widget.store));
+  });
+
+  /// Shows what was tapped on a home screen widget.
+  Future<void> _openWidget() async {
+    final t = await tappedWidget();
+    if (t == null || !mounted) return;
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    switch (t) {
+      case 'new':
+        _go(0);
+      case 'jobs':
+        _go(1);
+      case 'applied':
+        _go(3);
+      case 'me':
+        _go(4);
+      default:
+        _openTab(t);
+    }
+  }
 
   @override
   void initState() {
     super.initState();
     _life;
+    unawaited(_openWidget());
     tappedAlert.addListener(_openAlert);
     widget.store.addListener(_openAlert); // the list may still be loading when an alert starts the app
     WidgetsBinding.instance.addPostFrameCallback((_) => _openAlert());

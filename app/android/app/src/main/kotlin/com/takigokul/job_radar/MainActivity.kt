@@ -2,6 +2,8 @@ package com.takigokul.job_radar
 
 import android.accounts.Account
 import android.accounts.AccountManager
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -19,6 +21,19 @@ import java.io.File
 
 class MainActivity : FlutterActivity() {
     private var waiting: MethodChannel.Result? = null
+    private var tapped: String? = null
+
+    override fun onCreate(state: android.os.Bundle?) {
+        // Opening from the recent apps list repeats the old intent; that is not a tap.
+        if (state == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) tapped = intent.getStringExtra("open")
+        super.onCreate(state)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra("open")?.let { tapped = it }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "job_radar/install").setMethodCallHandler { call, result ->
@@ -29,6 +44,18 @@ class MainActivity : FlutterActivity() {
                 // Closes the browser tab that sits on top of the app.
                 startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                 return@setMethodCallHandler result.success(true)
+            }
+            if (call.method == "tappedWidget") return@setMethodCallHandler result.success(tapped.also { tapped = null })
+            if (call.method == "widgets") {
+                JobWidget.redraw(this)
+                return@setMethodCallHandler result.success(true)
+            }
+            if (call.method == "pinWidget") {
+                val m = getSystemService(AppWidgetManager::class.java)
+                val kind = JobWidget.all[call.argument<String>("id")]!!
+                val ok = Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported
+                if (ok) kind.getDeclaredConstructor().newInstance().preview(this)
+                return@setMethodCallHandler result.success(ok && m.requestPinAppWidget(ComponentName(this, kind), null, null))
             }
             // Puts text in another app's message box. The user sends it there.
             if (call.method == "share") return@setMethodCallHandler try {
@@ -125,12 +152,15 @@ class MainActivity : FlutterActivity() {
         try {
             val files = ArrayList((args!!["files"] as List<*>).map { FileProvider.getUriForFile(this, "$packageName.updates", File(it as String)) })
             val to = args["to"] as String
-            val intent = Intent(Intent.ACTION_SEND_MULTIPLE).setType("application/pdf")
+            val from = args["from"] as? String ?: ""
+            val intent = (if (files.isEmpty()) Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")) else Intent(Intent.ACTION_SEND_MULTIPLE).setType("application/pdf"))
                 .putExtra(Intent.EXTRA_SUBJECT, args["subject"] as String)
                 .putExtra(Intent.EXTRA_TEXT, args["body"] as String)
-                .putParcelableArrayListExtra(Intent.EXTRA_STREAM, files)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            if (files.isNotEmpty()) intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, files)
             if (to.isNotEmpty()) intent.putExtra(Intent.EXTRA_EMAIL, arrayOf(to))
+            // Gmail starts the message from this account when it is signed in on the phone.
+            if (from.isNotEmpty()) intent.putExtra("fromAccountString", from)
             try {
                 startActivity(Intent(intent).setPackage("com.google.android.gm"))
             } catch (e: android.content.ActivityNotFoundException) {

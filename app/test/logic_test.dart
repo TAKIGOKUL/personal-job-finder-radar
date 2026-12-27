@@ -4,7 +4,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:job_radar/alerts.dart';
 import 'package:job_radar/ask_ai.dart';
+import 'package:job_radar/compose.dart';
 import 'package:job_radar/cv_parse.dart';
+import 'package:job_radar/home_widgets.dart';
 import 'package:job_radar/job_text.dart';
 import 'package:job_radar/kit.dart';
 import 'package:job_radar/kit_pdf.dart';
@@ -435,6 +437,26 @@ Intern, Demo Ltd 2025 – Present''';
     expect(web.pf('city'), '');
     expect(web.mergeSettings(account), isEmpty);
     expect(phone.mergeSettings(account), isEmpty);
+  });
+
+  test('Gmail link starts from the chosen account', () {
+    final u = gmailLink(from: 'asha@example.com', to: 'hr@example.in', subject: 'Dev & QA + more', body: 'Line 1\nLine 2');
+    expect(u.host, 'mail.google.com');
+    expect(u.query, isNot(contains('+')));
+    expect(u.queryParameters, {'authuser': 'asha@example.com', 'view': 'cm', 'fs': '1', 'tf': 'cm', 'to': 'hr@example.in', 'su': 'Dev & QA + more', 'body': 'Line 1\nLine 2'});
+  });
+
+  test('home screen widget numbers', () async {
+    SharedPreferences.setMockInitialValues({});
+    final s = Store();
+    await s.init(background: true);
+    final day = DateTime.now().toIso8601String();
+    Job j(String id, String city, {bool fresh = false}) => Job({'title': 'Software Engineer $id', 'company': 'Example $id', 'location': '$city, India', 'category': 'Software Dev', 'apply_url': 'https://example.com/$id', 'first_seen': fresh ? day.substring(0, 10) : '2026-01-01'});
+    s.jobs = [j('1', 'Kochi', fresh: true), j('2', 'Kochi'), j('3', 'Bangalore')];
+    s.mark(s.jobs[1], {'applied': true});
+    final d = widgetData(s);
+    expect([d['new'], d['total'], d['all'], d['kochi'], d['mnc'], d['goal']], [1, 2, 3, 1, 0, 5]);
+    expect((d['days'] as Map).values, [1]);
   });
 
   test('links to Claude and Gemini', () {

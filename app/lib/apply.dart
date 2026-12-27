@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'apply_browser.dart';
+import 'compose.dart';
 import 'rules.dart';
 import 'store.dart';
 import 'theme.dart';
@@ -34,9 +35,7 @@ Future<bool> applyTo(BuildContext context, Store store, Job j, {String? progress
       opened = await launchUrl(j.url!, mode: LaunchMode.externalApplication);
     }
   } else if (j.applyEmail.isNotEmpty) {
-    final subject = '${j.raw['apply_subject'] ?? ''}';
-    String q(String s) => Uri.encodeComponent(s);
-    opened = await launchUrl(Uri.parse('mailto:${j.applyEmail}?subject=${q(subject.isEmpty ? 'Application for ${j.title}' : subject)}&body=${q(store.noteFor(j))}'));
+    opened = await composeFor(store, j);
   } else {
     opened = false;
   }
