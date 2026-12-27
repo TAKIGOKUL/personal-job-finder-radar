@@ -1,0 +1,60 @@
+name: Release app
+
+# Every push builds a signed APK and publishes it on GitHub Releases, where the app looks for updates.
+# The daily data commit is made by the workflow's own token, so it doesn't start a release.
+on:
+  push:
+    branches: [main, flutter-app]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-app
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Build the signed APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.APP_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.APP_KEYSTORE_PASSWORD }}
+        run: |
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=jobradar\nkeyPassword=%s\n' "$RUNNER_TEMP/release.jks" "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > "$RUNNER_TEMP/key.properties"
+          JOB_RADAR_KEY="$RUNNER_TEMP/key.properties" tool/build.sh apk "$GITHUB_RUN_NUMBER"
+          rm "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/key.properties"
+      - name: Check it is signed with the app's own key
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          signer=$("$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs "$apk" | sed -nE 's/.*certificate SHA-256 digest: //p' | head -1)
+          test "$signer" = "$(cat tool/signer.sha256)"
+          cp "$apk" "job-radar-1.0.$GITHUB_RUN_NUMBER.apk"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "app-v1.0.$GITHUB_RUN_NUMBER" "job-radar-1.0.$GITHUB_RUN_NUMBER.apk" \
+            --target "$GITHUB_SHA" --title "Job Radar 1.0.$GITHUB_RUN_NUMBER" \
+            --notes "Install the APK on Android, or update from inside the app. Commit: $GITHUB_SHA"

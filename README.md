@@ -33,6 +33,10 @@ Jobs disappear the day after their deadline. Deadlines come from the job boards,
 
 Kochi roles are listed first in every tab; the sort you pick applies within the Kochi part and the rest.
 
+## App
+
+A Flutter app for Android and the web lives in [`app/`](app/README.md). Every push builds a signed APK on the Releases page, and the app updates itself from there.
+
 ## Refresh
 
 - **Automatic**: daily at 07:00 IST.

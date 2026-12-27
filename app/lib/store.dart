@@ -1,0 +1,372 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'referrals.dart';
+import 'rules.dart';
+
+const jobsUrl = 'https://takigokul.github.io/personal-job-finder-radar/data/jobs.json';
+const refreshUrl = 'https://github.com/TAKIGOKUL/personal-job-finder-radar/actions/workflows/refresh.yml';
+// The website's public project address and publishable key (docs/sync-config.js); each account can read only its own rows.
+const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const _supabaseKey = String.fromEnvironment('SUPABASE_KEY');
+const _table = 'radar_items';
+
+typedef Json = Map<String, dynamic>;
+
+/// What you type once and reuse in every application. Kept on this device only.
+const profileFields = [
+  ('name', 'Full name'), ('email', 'Email'), ('phone', 'Phone'), ('city', 'City'), ('linkedin', 'LinkedIn link'), ('github', 'GitHub link'),
+  ('portfolio', 'Portfolio link'), ('degree', 'Degree'), ('college', 'College'), ('gradYear', 'Graduation year'), ('cgpa', 'CGPA'),
+  ('skills', 'Key skills'), ('experience', 'Years of experience'), ('expected', 'Expected pay'), ('current', 'Current pay'), ('notice', 'Notice period'),
+];
+const defaultNote = '''Hello,
+
+I'm applying for the {role} role at {company}. I have hands-on experience with {skills}, and I'd like to bring that to your team.
+
+My CV has the details. I'm available for an interview at your convenience.
+
+Regards,
+{name}
+{phone}''';
+
+const stages = {'applied': 'Applied', 'interview': 'Interview', 'offer': 'Offer', 'rejected': 'Closed'};
+
+(String, List<Job>) _parseJobs(String body) {
+  final d = jsonDecode(body) as Json;
+  final jobs = mergeJobs((d['jobs'] as List).cast())..forEach((j) => j.warm());
+  return ('${d['built_at']}', jobs);
+}
+
+class Store extends ChangeNotifier {
+  late SharedPreferences _p;
+  List<Job> jobs = [];
+  DateTime? builtAt;
+  bool loading = false;
+  String? loadError;
+
+  Json marks = {}, _markSnap = {}, _refsGone = {}, profile = {};
+  List<Json> _refs = [];
+  Map<String, String> _refSnap = {};
+
+  Object? _get(String k) {
+    final s = _p.getString('jr.$k');
+    try {
+      return s == null ? null : jsonDecode(s);
+    } on FormatException {
+      return null;
+    }
+  }
+
+  void _set(String k, Object v) => unawaited(_p.setString('jr.$k', jsonEncode(v)));
+
+  Future<void> init() async {
+    _p = await SharedPreferences.getInstance();
+    marks = (_get('marks') as Json?) ?? {};
+    _markSnap = {for (final e in marks.entries) e.key: _strip(e.value as Json)};
+    _refsGone = (_get('refsGone') as Json?) ?? {};
+    _refs = ((_get('refs') as List?) ?? []).cast<Json>();
+    _snapRefs();
+    profile = (_get('profile') as Json?) ?? {};
+    unawaited(_readJobs(_p.getString('jr.jobs')).then((_) => refresh()));
+    unawaited(_initSync());
+  }
+
+  // ---------- jobs ----------
+  /// Read and sorted into tabs off the main thread, so the app opens without a stutter.
+  Future<void> _readJobs(String? body) async {
+    if (body == null) return;
+    final (d, list) = await compute(_parseJobs, body);
+    jobs = list;
+    builtAt = DateTime.tryParse(d);
+    notifyListeners();
+  }
+
+  Future<void> refresh() async {
+    if (loading) return;
+    loading = true;
+    loadError = null;
+    notifyListeners();
+    try {
+      final r = await http.get(Uri.parse('$jobsUrl?t=${DateTime.now().millisecondsSinceEpoch ~/ 60000}')).timeout(const Duration(seconds: 30));
+      if (r.statusCode != 200) throw Exception('the site answered ${r.statusCode}');
+      final body = utf8.decode(r.bodyBytes);
+      if (body != _p.getString('jr.jobs') || jobs.isEmpty) await _readJobs(body);
+      unawaited(_p.setString('jr.jobs', body).catchError((_) => false)); // offline copy; a full browser store is fine
+    } catch (e) {
+      loadError = jobs.isEmpty ? 'Couldn’t load the jobs. Check your connection and pull down to retry.' : 'Offline: showing the last saved list.';
+    }
+    loading = false;
+    notifyListeners();
+  }
+
+  List<Job> get referrals => [for (final r in _refs) Job(r)].where((j) => !j.referralExpired).toList();
+  List<Job> tab(String id) => id == 'referrals' ? referrals : jobs.where((j) => inTab(id, j)).toList();
+  List<Job> get allOpen => {for (final j in jobs.where((j) => j.eligible || j.isGermany || j.isWalkin).followedBy(referrals)) j.key: j}.values.where((j) => viewOf(j) == 'open').toList();
+
+  // ---------- marks: same ids and shape as the website ----------
+  static String _strip(Json m) => jsonEncode({...m}..remove('at'));
+  Json markOf(Job j) => (marks[j.markId] as Json?) ?? const {};
+  bool saved(Job j) => markOf(j)['saved'] == true;
+  String viewOf(Job j) {
+    final m = markOf(j);
+    return m['deleted'] == true ? 'deleted' : m['applied'] == true ? 'applied' : 'open';
+  }
+
+  /// Applies [patch] and returns an undo.
+  VoidCallback mark(Job j, Json patch) {
+    final before = marks[j.markId] as Json?;
+    final next = <String, dynamic>{...?before, ...patch, 'key': j.key, 'title': j.title, 'company': j.company};
+    if (patch['applied'] == true) {
+      next['applied_at'] = DateTime.now().toUtc().toIso8601String();
+      next['stage'] = 'applied';
+      next['saved'] = false;
+      next['job'] = {for (final k in const ['title', 'company', 'location', 'apply_url', 'category', 'source']) k: j.raw[k]}; // outlives the listing
+      if (j.referral) next.remove('job');
+    }
+    final empty = next['applied'] != true && next['deleted'] != true && next['saved'] != true;
+    _putMark(j.markId, empty ? null : next);
+    return () => _putMark(j.markId, before);
+  }
+
+  void setStage(String id, String stage) => _putMark(id, {...marks[id] as Json, 'stage': stage, 'stage_at': DateTime.now().toUtc().toIso8601String()});
+  void setNote(String id, String note) => _putMark(id, {...marks[id] as Json, 'note': note});
+  void unapply(String id) => _putMark(id, null);
+
+  /// A cleared mark stays as { at }, so the change reaches other devices.
+  void _putMark(String id, Json? m) {
+    final next = <String, dynamic>{...?m, 'at': DateTime.now().toUtc().toIso8601String()};
+    marks[id] = next;
+    _markSnap[id] = _strip(next);
+    _set('marks', marks);
+    _scheduleSync();
+    notifyListeners();
+  }
+
+  List<Job> get queue => sortJobs(jobs.followedBy(referrals).where((j) => saved(j) && viewOf(j) == 'open' && !j.expired), 'deadline');
+
+  List<MapEntry<String, Json>> get applications => [
+        for (final e in marks.entries)
+          if ((e.value as Json)['applied'] == true && (e.value as Json)['deleted'] != true) MapEntry(e.key, e.value as Json),
+      ]..sort((a, b) => '${b.value['applied_at'] ?? b.value['at']}'.compareTo('${a.value['applied_at'] ?? a.value['at']}'));
+
+  static DateTime? appliedAt(Json m) => DateTime.tryParse('${m['applied_at'] ?? m['at']}')?.toLocal();
+
+  /// Applied over a week ago with no news.
+  static bool needsFollowUp(Json m) =>
+      (m['stage'] ?? 'applied') == 'applied' && appliedAt(m) != null && DateTime.now().difference(appliedAt(m)!).inDays >= 7;
+
+  /// Applications sent on each of the last 7 days, today last.
+  List<int> get week {
+    final out = List.filled(7, 0), t = today();
+    for (final e in applications) {
+      final a = appliedAt(e.value);
+      if (a == null) continue;
+      final d = t.difference(DateTime.utc(a.year, a.month, a.day)).inDays;
+      if (d >= 0 && d < 7) out[6 - d]++;
+    }
+    return out;
+  }
+
+  // ---------- small settings ----------
+  int get goal => _p.getInt('jr.goal') ?? 5;
+  set goal(int v) => _pref(() => _p.setInt('jr.goal', v));
+  String get sort => _p.getString('jr.app.sort') ?? 'salary-desc';
+  set sort(String v) => _pref(() => _p.setString('jr.app.sort', v));
+  String get cat => tech.contains(_p.getString('jr.app.cat')) ? _p.getString('jr.app.cat')! : 'all';
+  set cat(String v) => _pref(() => _p.setString('jr.app.cat', v));
+  String get note => _p.getString('jr.note') ?? defaultNote;
+  set note(String v) => _pref(() => _p.setString('jr.note', v));
+  String? get cvPath => _p.getString('jr.cv');
+  set cvPath(String? v) => _pref(() => v == null ? _p.remove('jr.cv') : _p.setString('jr.cv', v));
+  String get claudeChat => _p.getString('jr.claudeChat') ?? '';
+  set claudeChat(String v) => _pref(() => _p.setString('jr.claudeChat', v));
+  String get resumeText => _p.getString('jr.resume') ?? '';
+  set resumeText(String v) => _pref(() => _p.setString('jr.resume', v));
+
+  /// Job descriptions read in this session.
+  final Map<String, String> descriptions = {};
+  int get skippedBuild => _p.getInt('jr.skipBuild') ?? 0;
+  set skippedBuild(int v) => _pref(() => _p.setInt('jr.skipBuild', v));
+  void _pref(void Function() f) {
+    f();
+    notifyListeners();
+  }
+
+  void setProfile(String k, String v) {
+    profile[k] = v.trim();
+    _set('profile', profile);
+    notifyListeners();
+  }
+
+  String pf(String k) => '${profile[k] ?? ''}';
+  bool get profileReady => pf('name').isNotEmpty && pf('email').isNotEmpty && pf('phone').isNotEmpty;
+
+  String noteFor(Job j) => note
+      .replaceAll('{role}', j.title)
+      .replaceAll('{company}', j.company)
+      .replaceAllMapped(RegExp(r'\{(\w+)\}'), (m) => pf(m[1]!))
+      .trim();
+
+  // ---------- referrals ----------
+  void _snapRefs() => _refSnap = {for (final r in _refs) Job(r).key: _strip(r)};
+
+  void _saveRefs(List<Json> next) {
+    final now = DateTime.now().toUtc().toIso8601String();
+    next = [for (final r in next) _refSnap[Job(r).key] == _strip(r) ? r : {...r, 'at': now}];
+    final keys = {for (final r in next) Job(r).key};
+    for (final k in _refSnap.keys) {
+      if (!keys.contains(k)) _refsGone[k] = now;
+    }
+    keys.forEach(_refsGone.remove);
+    _refs = next;
+    _snapRefs();
+    _set('refs', _refs);
+    _set('refsGone', _refsGone);
+    _scheduleSync();
+    notifyListeners();
+  }
+
+  /// Returns how many new posts were added, or null when the text has none.
+  int? addReferrals(String text) {
+    final d = DateTime.now().toIso8601String().substring(0, 10);
+    final found = parseReferrals(text, d);
+    if (found.isEmpty) return null;
+    final map = {for (final r in _refs) Job(r).key: r};
+    var fresh = 0;
+    for (final r in found) {
+      final k = Job(r).key, old = map[k];
+      if (old == null) fresh++;
+      if (old != null && '${old['first_seen']}'.compareTo('${r['first_seen']}') < 0) r['first_seen'] = old['first_seen'];
+      map[k] = r;
+    }
+    _saveRefs(map.values.toList());
+    return fresh;
+  }
+
+  // ---------- sync: the newest change to each item wins, as on the website ----------
+  bool syncReady = false, syncing = false;
+  bool _again = false;
+  String? syncError;
+  DateTime? lastSync;
+  Timer? _timer;
+  User? get user => syncReady ? Supabase.instance.client.auth.currentUser : null;
+
+  Future<void> _initSync() async {
+    if (_supabaseUrl.isEmpty || _supabaseKey.isEmpty) return;
+    try {
+      await Supabase.initialize(url: _supabaseUrl, publishableKey: _supabaseKey);
+      syncReady = true;
+      Supabase.instance.client.auth.onAuthStateChange.listen((s) {
+        notifyListeners();
+        if (s.event == AuthChangeEvent.signedIn || s.event == AuthChangeEvent.initialSession) syncNow();
+      }, onError: (Object e) {
+        syncError = '$e';
+        notifyListeners();
+      });
+      Timer.periodic(const Duration(minutes: 2), (_) => syncNow());
+    } catch (e) {
+      syncError = '$e';
+    }
+    notifyListeners();
+  }
+
+  Future<void> signIn() => Supabase.instance.client.auth.signInWithOAuth(OAuthProvider.google,
+      redirectTo: kIsWeb ? Uri.base.removeFragment().replace(query: '').toString().replaceAll('?', '') : 'jobradar://login-callback',
+      authScreenLaunchMode: LaunchMode.externalApplication);
+  Future<void> signOut() async {
+    await Supabase.instance.client.auth.signOut();
+    notifyListeners();
+  }
+
+  void _scheduleSync() {
+    if (user == null) return;
+    _timer?.cancel();
+    _timer = Timer(const Duration(milliseconds: 1200), syncNow);
+  }
+
+  Future<void> syncNow() async {
+    if (user == null) return;
+    if (syncing) {
+      _again = true;
+      return;
+    }
+    syncing = true;
+    syncError = null;
+    notifyListeners();
+    try {
+      final db = Supabase.instance.client.from(_table);
+      final remote = <String, Json>{'mark': {}, 'referral': {}};
+      for (var from = 0;; from += 1000) {
+        final rows = await db.select('kind,id,data').range(from, from + 999);
+        for (final r in rows) {
+          remote[r['kind']]?[r['id'] as String] = r['data'] ?? <String, dynamic>{};
+        }
+        if (rows.length < 1000) break;
+      }
+      final up = mergeRemote(remote['mark']!, remote['referral']!);
+      final now = DateTime.now().toUtc().toIso8601String(), uid = user!.id;
+      for (var i = 0; i < up.length; i += 500) {
+        await db.upsert([for (final r in up.skip(i).take(500)) {...r, 'user_id': uid, 'updated_at': now}], onConflict: 'user_id,kind,id');
+      }
+      lastSync = DateTime.now();
+    } catch (e) {
+      syncError = '$e';
+    }
+    syncing = false;
+    notifyListeners();
+    if (_again) {
+      _again = false;
+      _scheduleSync();
+    }
+  }
+
+  /// Merges the account's rows into this device and returns the rows to upload.
+  @visibleForTesting
+  List<Json> mergeRemote(Json rMarks, Json rRefs) {
+    bool newer(Object? a, Object? b) => '${a ?? ''}'.compareTo('${b ?? ''}') > 0;
+    final up = <Json>[];
+    for (final e in rMarks.entries) {
+      final l = marks[e.key] as Json?, d = e.value as Json;
+      if (l == null || newer(d['at'], l['at'])) {
+        marks[e.key] = d;
+        _markSnap[e.key] = _strip(d);
+      }
+    }
+    for (final e in marks.entries) {
+      final d = rMarks[e.key] as Json?;
+      if (d == null || newer((e.value as Json)['at'], d['at'])) up.add({'kind': 'mark', 'id': e.key, 'data': e.value});
+    }
+    final live = {for (final r in _refs) Job(r).key: r};
+    for (final e in rRefs.entries) {
+      final l = live[e.key], gone = _refsGone[e.key], d = e.value as Json;
+      if ((l == null && gone == null) || newer(d['at'], l != null ? l['at'] : gone)) {
+        if (d['removed'] == true) {
+          live.remove(e.key);
+          _refsGone[e.key] = d['at'] ?? '';
+        } else {
+          live[e.key] = d;
+          _refsGone.remove(e.key);
+        }
+      }
+    }
+    for (final e in live.entries) {
+      final d = rRefs[e.key] as Json?;
+      if (d == null || newer(e.value['at'], d['at'])) up.add({'kind': 'referral', 'id': e.key, 'data': e.value});
+    }
+    for (final e in _refsGone.entries) {
+      final d = rRefs[e.key] as Json?;
+      if (d != null && d['removed'] != true && newer(e.value, d['at'])) up.add({'kind': 'referral', 'id': e.key, 'data': {'removed': true, 'at': e.value}});
+    }
+    _refs = live.values.toList();
+    _snapRefs();
+    _set('marks', marks);
+    _set('refs', _refs);
+    _set('refsGone', _refsGone);
+    return up;
+  }
+}
