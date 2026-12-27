@@ -386,6 +386,52 @@ class Store extends ChangeNotifier {
     return fresh;
   }
 
+  // ---------- import: the website's backup, referral posts or a style kit ----------
+  /// Reads any file this app or the website can save. Returns what happened, in words.
+  /// Throws a [FormatException] with a readable reason when the file is something else.
+  String importData(String text) {
+    Object? j;
+    try {
+      j = jsonDecode(text);
+    } on FormatException {
+      j = null; // plain text: referral posts
+    }
+    if (j is Json && j['kind'] == 'job-radar-kit') {
+      setKit(Kit.check(j));
+      return 'Your application style is ready.';
+    }
+    final from = j is Json ? (j['marks'] is Json ? j['marks'] as Json : j) : null;
+    final found = {
+      for (final e in (from ?? const {}).entries)
+        if (e.value case final Json m when RegExp(r'^m[0-9a-z]+$').hasMatch(e.key) && (m['applied'] == true || m['deleted'] == true || m['saved'] == true)) e.key: m,
+    };
+    if (found.isNotEmpty) return _importMarks(found);
+    final n = addReferrals(text);
+    if (n == null) throw const FormatException('Nothing to import here. Choose job-radar-marks.json or your referral posts.');
+    return n == 0 ? 'You already have these referral posts.' : 'Added $n referral ${n == 1 ? 'post' : 'posts'}.';
+  }
+
+  /// The newest change to each job wins, as in sync. Entries without a date only fill gaps.
+  String _importMarks(Json found) {
+    var applied = 0, deleted = 0, saved = 0;
+    for (final e in found.entries) {
+      final m = e.value as Json, old = marks[e.key] as Json?, at = '${m['at'] ?? ''}';
+      if (old != null && at.compareTo('${old['at'] ?? ''}') <= 0) continue;
+      // Keeps an old application from counting as sent today.
+      final next = <String, dynamic>{...?old, ...m, 'at': at, if (m['applied'] == true) 'applied_at': m['applied_at'] ?? old?['applied_at'] ?? at};
+      marks[e.key] = next;
+      _markSnap[e.key] = _strip(next);
+      m['deleted'] == true ? deleted++ : m['applied'] == true ? applied++ : saved++;
+    }
+    final n = applied + deleted + saved;
+    if (n == 0) return 'You already have everything in this backup.';
+    _set('marks', marks);
+    _scheduleSync();
+    unawaited(scheduleAlerts(this));
+    notifyListeners();
+    return 'Imported ${[if (applied > 0) '$applied applied', if (deleted > 0) '$deleted deleted', if (saved > 0) '$saved saved'].join(', ')}.';
+  }
+
   // ---------- sync: the newest change to each item wins, as on the website ----------
   bool syncReady = false, syncing = false;
   bool _again = false;

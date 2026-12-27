@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -96,6 +97,22 @@ class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, required this.store, required this.updater});
   final Store store;
   final Updater updater;
+
+  Future<void> _import(BuildContext context) async {
+    try {
+      final f = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: const ['json', 'txt']);
+      if (f == null) return;
+      final done = store.importData(utf8.decode(await f.readAsBytes(), allowMalformed: true));
+      if (store.user != null) await store.syncNow();
+      if (!context.mounted) return;
+      toast(context, store.user == null ? '$done Sign in to sync it.' : store.syncError == null ? '$done Synced with your account.' : '$done Sync will try again later.');
+    } on FormatException catch (e) {
+      if (context.mounted) toast(context, e.message);
+    } catch (e) {
+      if (context.mounted) toast(context, 'Couldn’t read that file: $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final u = store.user;
@@ -167,6 +184,14 @@ class SettingsPage extends StatelessWidget {
           ]),
         ),
       ],
+      gap('Your data'),
+      Panel(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Bring in job-radar-marks.json from the website, or your referral posts. ${u == null ? 'Sign in above to sync them with your account.' : 'They sync with your account.'}', style: context.t.bodySmall),
+          const SizedBox(height: 12),
+          OutlinedButton(onPressed: () => _import(context), child: const Text('Import a file')),
+        ]),
+      ),
       gap('Job data'),
       Panel(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

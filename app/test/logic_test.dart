@@ -324,6 +324,30 @@ View job: https://www.linkedin.com/comm/jobs/view/4312345678/?trackingId=PERSONA
     expect(planAlerts(l, ['kochi'], 5, DateTime(now.year, now.month, now.day, 8)).first.title, startsWith('Walk-in Drive'));
   });
 
+  test('importing a website backup: newest change wins, dates stay, a second import adds nothing', () async {
+    SharedPreferences.setMockInitialValues({});
+    final s = Store();
+    await s.init(background: true);
+    s.marks['mnew1'] = {'applied': true, 'stage': 'interview', 'at': '2026-12-20T00:00:00Z'};
+    s.marks['mold2'] = {'deleted': true, 'at': '2026-11-01T00:00:00Z'};
+    final file = jsonEncode({
+      'mnew1': {'deleted': true, 'at': '2026-12-01T00:00:00Z'},
+      'mold2': {'applied': true, 'deleted': false, 'at': '2026-12-02T00:00:00Z'},
+      'mgap3': {'applied': true, 'title': 'Dev'},
+      'mdel4': {'deleted': true, 'at': '2026-12-02T00:00:00Z'},
+    });
+    expect(s.importData(file), 'Imported 2 applied, 1 deleted.');
+    expect((s.marks['mnew1'] as Map)['stage'], 'interview');
+    expect([(s.marks['mold2'] as Map)['deleted'], (s.marks['mold2'] as Map)['applied_at']], [false, '2026-12-02T00:00:00Z']);
+    expect([s.applications.length, s.week.last], [3, 0]);
+    // Undated entries never replace what the account has, but reach it when it has nothing.
+    final up = s.mergeRemote({'mgap3': {'deleted': true, 'at': '2026-10-01T00:00:00Z'}}, {});
+    expect((s.marks['mgap3'] as Map)['deleted'], true);
+    expect({for (final r in up) r['id']}, {'mnew1', 'mold2', 'mdel4'});
+    expect(s.importData(file), 'You already have everything in this backup.');
+    expect(() => s.importData('{"a": 1}'), throwsFormatException);
+  });
+
   test('updater picks the highest build with a finished APK', () {
     final r = Release.newest([rel('app-v1.0.9', 1), rel('app-v1.0.12', 2), rel('v99', 3), rel('app-v1.0.40', 4, state: 'starter')]);
     expect([r!.build, r.size, r.sha256, r.name], [12, 2, 'ab', '1.0.12']);
