@@ -5,3 +5,6 @@ __pycache__/
 *-marks.json
 *referrals*.txt
 result.json
+docs/app/
+*.jks
+key.properties

@@ -24,6 +24,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -90,7 +91,7 @@ def one_line(s, n=160):
 
 
 CATS = [
-    ("AI/ML", r"\b(ai|a\.i\.|ml|machine learning|deep learning|gen ?ai|generative|llm|nlp|computer vision|data scien|artificial intelligence|mlops|prompt|agentic|research (engineer|scientist|intern))\b"),
+    ("AI/ML", r"\b(ai|a\.i\.|ml|machine learning|deep learning|gen ?ai|generative|llm|nlp|computer vision|data scien(?:ce|tists?)|artificial intelligence|mlops|prompt|agentic|research (engineer|scientist|intern))\b"),
     ("Data", r"\b(data (engineer|analyst|analytics)|analytics|business intelligence|\bbi\b|power bi|sql|etl|big data|data annotation)\b"),
     ("DevOps/Cloud", r"\b(devops|cloud|sre|site reliability|aws|azure|gcp|kubernetes|platform engineer|infrastructure|system(s)? (admin|engineer)|network engineer|cyber ?security|security engineer|support engineer|technical support|it support)\b"),
     ("Mobile", r"\b(android|ios|flutter|react native|mobile|kotlin|swift)\b"),
@@ -352,6 +353,8 @@ def src_workday():
                 if path in seen:
                     continue
                 seen.add(path)
+                if c.get("junior_only") and not JUNIOR_TITLE.search(p.get("title", "")):
+                    continue
                 loc = p.get("locationsText", "")
                 if not (INDIA_PATH.search(loc) or INDIA_PATH.search(path.split("/")[2] if path.count("/") > 2 else "")):
                     continue
@@ -369,6 +372,83 @@ def src_workday():
                 if j and j.get("is_fresher") is not False:
                     out.append(j)
             time.sleep(1)
+    return out
+
+
+def src_ibm():
+    """IBM careers search: entry-level and internship roles in India."""
+    out = []
+    for level in ("Entry Level", "Internship"):
+        d = fetch_json("https://www-api.ibm.com/search/api/v2", data={
+            "appId": "careers", "scopes": ["careers2"], "query": {"bool": {"must": []}},
+            "post_filter": {"bool": {"must": [{"term": {"field_keyword_05": "India"}}, {"term": {"field_keyword_18": level}}]}},
+            "size": 100, "sort": [{"dcdate": "desc"}], "lang": "zz", "localeSelector": {}, "sm": {"query": "", "lang": "zz"},
+            "_source": ["title", "url", "field_keyword_19", "dcdate"]})
+        if d is None:
+            raise RuntimeError("IBM careers search did not answer")
+        for h in d["hits"]["hits"]:
+            x = h["_source"]
+            if re.search(r"referral", x.get("title", ""), re.I):
+                continue  # not open to the public
+            loc = re.sub(r",? IN$", ", India", x.get("field_keyword_19") or "India")
+            j = make(x.get("title"), "IBM", loc, x.get("url"), "IBM Careers", x.get("dcdate"),
+                     is_fresher=True, experience_text=level)
+            if j:
+                out.append(j)
+    return out
+
+
+# These boards list every opening worldwide, so a role must say it is junior in its title.
+JUNIOR_TITLE = re.compile(r"\bintern(ship)?\b|graduate|new ?grad|junior|fresher|trainee|apprentice|\bassociate\b|early career|campus|"
+                          r"\b(sde|swe|developer|engineer|analyst)\s*-?\s*(i|1)\b", re.I)
+INDIA_LOC = re.compile(r"\bindia\b|bangalore|bengaluru|hyderabad|\bpune\b|chennai|mumbai|noida|gurgaon|gurugram|new delhi|kochi|trivandrum|thiruvananthapuram", re.I)
+
+
+def src_boards():
+    """Public job-board feeds (Greenhouse, Lever, SmartRecruiters) of the companies in config "boards"."""
+    def board(kind, slug, company):
+        """→ [(title, location, url, posted)] or None when the board did not answer."""
+        if kind == "greenhouse":
+            d = fetch_json(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs")
+            return d and [(x["title"], (x.get("location") or {}).get("name"), x["absolute_url"], x.get("first_published") or x.get("updated_at"))
+                          for x in d.get("jobs", [])]
+        if kind == "lever":
+            d = fetch_json(f"https://api.lever.co/v0/postings/{slug}?mode=json")
+            return d and [(x["text"], (x.get("categories") or {}).get("location"), x["hostedUrl"],
+                           dt.datetime.fromtimestamp(x.get("createdAt", 0) / 1000, dt.timezone.utc).date().isoformat()) for x in d]
+        rows, answered = [], False
+        for q in ("intern", "junior", "graduate", "trainee", "associate"):
+            d = fetch_json(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?country=in&limit=100&q={q}")
+            answered = answered or d is not None
+            rows += [(x["name"], f"{(x.get('location') or {}).get('city', '')}, India",
+                      f"https://jobs.smartrecruiters.com/{slug}/{x['id']}", x.get("releasedDate")) for x in (d or {}).get("content", [])]
+        return rows if answered else None
+
+    todo = [(kind, slug, company) for kind, boards in CFG["boards"].items() for slug, company in boards.items()]
+    with ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(lambda t: board(*t), todo))
+    if todo and all(r is None for r in results):
+        raise RuntimeError("no job board answered")
+    out, seen = [], set()
+    for (_, _, company), rows in zip(todo, results):
+        for title, loc, url, posted in rows or []:
+            if url in seen or not JUNIOR_TITLE.search(title or "") or not INDIA_LOC.search(loc or ""):
+                continue
+            seen.add(url)
+            j = make(title, company, loc, url, f"{company} Careers", (posted or "")[:10] or None)
+            if j:
+                out.append(j)
+    return out
+
+
+def src_picks():
+    """Hand-checked jobs from Gmail alerts and web searches (config/picks.json). They expire like any other post."""
+    out = []
+    for x in json.loads((ROOT / "config" / "picks.json").read_text()):
+        x = dict(x)
+        j = make(x.pop("title"), x.pop("company"), x.pop("location"), x.pop("apply_url"), x.pop("source"), x.pop("posted"), **x)
+        if j:
+            out.append(j)
     return out
 
 
@@ -860,6 +940,8 @@ def norm_key(j):
 SOURCES = [
     ("LinkedIn", src_linkedin), ("Google Careers", src_google), ("Amazon Jobs", src_amazon),
     ("Microsoft Careers", src_microsoft), ("Workday careers (Adobe, NVIDIA, Intel, Salesforce)", src_workday),
+    ("IBM Careers", src_ibm), ("Company job boards (Greenhouse, Lever, SmartRecruiters)", src_boards),
+    ("Hand-checked picks (Gmail and web)", src_picks),
     ("Telegram channels", src_telegram), ("Fresher job blogs (RSS)", src_rss), ("Infopark", src_infopark),
     ("Technopark", src_technopark), ("Unstop", src_unstop), ("Foundit", src_foundit), ("Shine walk-ins", src_shine),
     ("Arbeitnow (Germany visa)", src_arbeitnow), ("Remotive", src_remotive),
@@ -908,7 +990,7 @@ def main(only=None):
 
     keep_days, post_days = CFG["keep_days_without_sighting"], CFG["undated_post_days"]
     # One-off posts (Telegram, blogs, email alerts) are never "seen again" by a search, so without a deadline they get a fixed life.
-    one_off = re.compile(r"^Telegram @|\(verify on careers site\)$| alert$")
+    one_off = re.compile(r"^Telegram @|\(verify on careers site\)$| alert$| pick$")
     kept = []
     for j in jobs.values():
         dl = j.get("deadline")
