@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -66,7 +67,7 @@ class MePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final cv = store.cvPath, kit = store.kit, labels = {for (final (k, l) in profileFields) k: l};
     final name = store.pf('name');
-    Widget gap(String t) => Padding(padding: const EdgeInsets.fromLTRB(4, 28, 4, 12), child: Text(t, style: context.t.titleLarge));
+    Widget gap(String t, [double top = 28]) => Padding(padding: EdgeInsets.fromLTRB(4, top, 4, 12), child: Text(t, style: context.t.titleLarge));
     Widget fold(String title, String note, List<Widget> children) => Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Material(
@@ -95,12 +96,8 @@ class MePage extends StatelessWidget {
             keyboardType: switch (k) { 'email' => TextInputType.emailAddress, 'phone' => TextInputType.phone, 'linkedin' || 'github' || 'portfolio' => TextInputType.url, _ => TextInputType.text },
             decoration: InputDecoration(fillColor: C.raised, labelText: labels[k])));
 
-    return Page640(children: [
-      Row(children: [
-        Expanded(child: Text(name.isEmpty ? 'Me' : name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.headlineMedium)),
-        IconButton(tooltip: 'Settings', onPressed: () => openSettings(context, store, updater), icon: const Icon(Icons.settings_outlined)),
-      ]),
-      const SizedBox(height: 16),
+    final wide = MediaQuery.sizeOf(context).width >= 1100;
+    final top = [
       StreakCard(store: store),
       if (canFill) ...[
         const SizedBox(height: 10),
@@ -119,9 +116,13 @@ class MePage extends StatelessWidget {
           ]),
         ),
       ],
-      gap('My details'),
+    ];
+    final details = [
+      gap('My details', wide ? 6 : 28),
       for (final (title, keys) in _groups)
         fold(title, keys.map(store.pf).where((v) => v.isNotEmpty).join(', ').ifEmpty('Not filled in yet'), [for (final k in keys) field(k)]),
+    ];
+    final apps = [
       gap('My applications'),
       Panel(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -149,6 +150,20 @@ class MePage extends StatelessWidget {
             maxLines: 12,
             decoration: const InputDecoration(fillColor: C.raised, hintText: 'Paste your resume as text')),
       ]),
+    ];
+    return Page640(maxWidth: wide ? listWidth : 720, children: [
+      Row(children: [
+        Expanded(child: Text(name.isEmpty ? 'Me' : name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.headlineMedium)),
+        IconButton(tooltip: 'Settings', onPressed: () => openSettings(context, store, updater), icon: const Icon(Icons.settings_outlined)),
+      ]),
+      const SizedBox(height: 16),
+      if (wide)
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [...top, ...apps])),
+          const SizedBox(width: 24),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: details)),
+        ])
+      else ...[...top, ...details, ...apps],
       Padding(padding: const EdgeInsets.fromLTRB(4, 6, 4, 0), child: Text('Your details${canFill ? ' and CV' : ''} stay on this device.', style: context.t.bodySmall)),
     ]);
   }
@@ -158,6 +173,8 @@ extension on String {
   String ifEmpty(String other) => isEmpty ? other : this;
 }
 
+String sourceLine(Map s) => switch (s['ok']) { true => (s['found'] ?? 0) == 0 ? 'Nothing today' : '${s['found']} found, ${s['new'] ?? 0} new', null => 'Not connected', _ => 'Failed' };
+
 void openSettings(BuildContext context, Store store, Updater updater) => Navigator.of(context).push(MaterialPageRoute<void>(
     builder: (_) => ListenableBuilder(listenable: Listenable.merge([store, updater]), builder: (_, _) => SettingsPage(store: store, updater: updater))));
 
@@ -165,6 +182,18 @@ class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, required this.store, required this.updater});
   final Store store;
   final Updater updater;
+
+  /// The same file the website saves, so either can read it.
+  Future<void> _backup(BuildContext context) async {
+    final (text, n) = store.backup();
+    if (n == 0) return toast(context, 'Nothing to back up yet.');
+    try {
+      final at = await FilePicker.saveFile(fileName: 'job-radar-marks.json', bytes: utf8.encode(text));
+      if ((at != null || kIsWeb) && context.mounted) toast(context, 'Saved ${plural(n, 'job')} to job-radar-marks.json');
+    } catch (e) {
+      if (context.mounted) toast(context, 'Couldn’t save the backup: $e');
+    }
+  }
 
   Future<void> _import(BuildContext context) async {
     try {
@@ -257,7 +286,10 @@ class SettingsPage extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Bring in job-radar-marks.json from the website, or your referral posts. ${u == null ? 'Sign in above to sync them with your account.' : 'They sync with your account.'}', style: context.t.bodySmall),
           const SizedBox(height: 12),
-          OutlinedButton(onPressed: () => _import(context), child: const Text('Import a file')),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            OutlinedButton(onPressed: () => _import(context), child: const Text('Import a file')),
+            OutlinedButton(onPressed: () => _backup(context), child: const Text('Save backup')),
+          ]),
         ]),
       ),
       gap('Job data'),
@@ -268,6 +300,38 @@ class SettingsPage extends StatelessWidget {
           OutlinedButton(onPressed: () => launchUrl(Uri.parse(refreshUrl), mode: LaunchMode.externalApplication), child: const Text('Open on GitHub')),
         ]),
       ),
+      if (store.sources.isNotEmpty) ...[
+        const SizedBox(height: 10),
+        Material(
+          color: C.card,
+          borderRadius: BorderRadius.circular(rCard),
+          clipBehavior: Clip.antiAlias,
+          child: ExpansionTile(
+            shape: const Border(),
+            collapsedShape: const Border(),
+            iconColor: C.dim,
+            collapsedIconColor: C.dim,
+            tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+            childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            title: Text('Sources', style: context.t.titleMedium),
+            subtitle: Text(store.sourcesFailed == 0 ? '${store.sources.length} checked on each refresh' : '${store.sourcesFailed} of ${store.sources.length} failed last time', style: context.t.bodySmall),
+            children: [
+              for (final e in store.sources.entries)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(children: [
+                    Expanded(child: Text(e.key.replaceAll(RegExp(r'\s*\(.*\)'), ''), style: context.t.bodyMedium)),
+                    const SizedBox(width: 12),
+                    Text(sourceLine(e.value), style: context.t.bodySmall?.copyWith(color: e.value['ok'] == false ? C.coral : null)),
+                  ]),
+                ),
+            ],
+          ),
+        ),
+      ],
+      Padding(
+          padding: const EdgeInsets.fromLTRB(4, 16, 4, 0),
+          child: Text('Listings come from job boards, company sites, Telegram channels and emails. Confirm each one on the employer’s own site before you apply.', style: context.t.bodySmall)),
     ]));
   }
 }

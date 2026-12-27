@@ -36,7 +36,12 @@ class JobCard extends StatelessWidget {
             Text(job.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.t.titleMedium),
             const SizedBox(height: 4),
             Text(job.company.isEmpty ? 'Company not listed' : job.company, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.bodyMedium),
-            Text(job.location, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.bodySmall),
+            const SizedBox(height: 3),
+            Row(children: [
+              const Icon(Icons.place_outlined, size: 13, color: C.dim),
+              const SizedBox(width: 4),
+              Expanded(child: Text(job.location, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.bodySmall?.copyWith(fontSize: 12))),
+            ]),
             const SizedBox(height: 12),
             Wrap(spacing: 6, runSpacing: 6, children: [
               if (job.salary != null) Tag(cut(job.pay, 28), color: C.mint),
@@ -132,3 +137,17 @@ void showJob(BuildContext context, Store store, Job j) => showModalBottomSheet<v
         ),
       ),
     );
+
+/// Job cards in as many columns as fit.
+class JobGrid extends StatelessWidget {
+  const JobGrid({super.key, required this.store, required this.jobs});
+  final Store store;
+  final List<Job> jobs;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        final cols = cardColumns(box.maxWidth);
+        return Column(children: [
+          for (final r in CardRow.rows(jobs, cols)) CardRow(key: ValueKey(r.first.key), columns: cols, children: [for (final j in r) JobCard(key: ValueKey(j.key), store: store, job: j)]),
+        ]);
+      });
+}

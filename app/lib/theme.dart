@@ -49,8 +49,10 @@ class Panel extends StatelessWidget {
   final Color color;
   final EdgeInsets padding;
   @override
-  Widget build(BuildContext context) => Material(
-      color: color, borderRadius: BorderRadius.circular(rCard), clipBehavior: Clip.antiAlias, child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)));
+  Widget build(BuildContext context) => SizedBox(
+      width: double.infinity,
+      child: Material(
+      color: color, borderRadius: BorderRadius.circular(rCard), clipBehavior: Clip.antiAlias, child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child))));
 }
 
 class Tag extends StatelessWidget {
@@ -65,10 +67,37 @@ class Tag extends StatelessWidget {
 }
 
 /// A page's list, centred and capped in width on large screens.
-class Page640 extends StatelessWidget {
-  const Page640({super.key, required this.children});
+/// Widths. Phones get one column and the bottom bar; wide windows get the side menu and card columns.
+const wideNav = 900.0, listWidth = 1280.0;
+int cardColumns(double width) => width < 720 ? 1 : width < 1080 ? 2 : 3;
+
+/// Cards side by side, equally tall in each row.
+class CardRow extends StatelessWidget {
+  const CardRow({super.key, required this.columns, required this.children});
+  final int columns;
   final List<Widget> children;
+
+  /// Splits [items] into rows, so long lists still build only what is on screen.
+  static List<List<T>> rows<T>(List<T> items, int columns) => [for (var i = 0; i < items.length; i += columns) items.sublist(i, i + columns > items.length ? items.length : i + columns)];
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: columns == 1
+            ? children.single
+            : IntrinsicHeight(
+                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  for (var i = 0; i < columns; i++) ...[if (i > 0) const SizedBox(width: 10), Expanded(child: i < children.length ? children[i] : const SizedBox())],
+                ]),
+              ),
+      );
+}
+
+class Page640 extends StatelessWidget {
+  const Page640({super.key, required this.children, this.maxWidth = 720});
+  final List<Widget> children;
+  final double maxWidth;
   @override
   Widget build(BuildContext context) => Center(
-      child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: ListView(padding: const EdgeInsets.fromLTRB(16, 20, 16, 130), children: children)));
+      child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: ListView(padding: const EdgeInsets.fromLTRB(16, 20, 16, 130), children: children)));
 }

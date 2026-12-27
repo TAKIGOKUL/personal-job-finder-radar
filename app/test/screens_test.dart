@@ -31,7 +31,7 @@ void main() {
     if (File(icons).existsSync()) await (FontLoader('MaterialIcons')..addFont(f(icons))).load();
   });
 
-  for (final (width, scale) in [(400.0, 1.0), (360.0, 1.3), (1200.0, 1.0)]) {
+  for (final (width, scale) in [(400.0, 1.0), (360.0, 1.3), (820.0, 1.0), (1440.0, 1.0)]) {
     testWidgets('screens fit at $width, text ×$scale', (t) async {
       SharedPreferences.setMockInitialValues({});
       t.view.devicePixelRatio = 1;

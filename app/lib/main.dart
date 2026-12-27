@@ -93,7 +93,7 @@ class _ShellState extends State<Shell> {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: Listenable.merge([widget.store, widget.updater]),
         builder: (context, _) {
-          final s = widget.store;
+          final s = widget.store, wide = MediaQuery.sizeOf(context).width >= wideNav;
           final body = switch (_page) {
             0 => TodayPage(store: s, updater: widget.updater, openPage: _go, openTab: _openTab),
             1 => JobsPage(store: s, tab: _tab, onTab: (t) => setState(() => _tab = t)),
@@ -106,11 +106,53 @@ class _ShellState extends State<Shell> {
             onPopInvokedWithResult: (did, _) => did ? null : _go(0),
             child: Scaffold(
               extendBody: true,
-              body: SafeArea(bottom: false, child: body),
-              bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom > 0 ? null : _Nav(page: _page, queued: s.queue.length, onTap: _go),
+              body: SafeArea(
+                  bottom: false,
+                  child: wide ? Row(children: [_Side(page: _page, queued: s.queue.length, onTap: _go), Expanded(child: body)]) : body),
+              bottomNavigationBar: wide || MediaQuery.viewInsetsOf(context).bottom > 0 ? null : _Nav(page: _page, queued: s.queue.length, onTap: _go),
             ),
           );
         },
+      );
+}
+
+/// Side menu for wide windows.
+class _Side extends StatelessWidget {
+  const _Side({required this.page, required this.queued, required this.onTap});
+  final int page, queued;
+  final ValueChanged<int> onTap;
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 208,
+        padding: const EdgeInsets.fromLTRB(16, 26, 8, 16),
+        child: ListView(children: [
+          Padding(padding: const EdgeInsets.fromLTRB(16, 0, 0, 24), child: Text('Job Radar', style: context.t.titleLarge)),
+          for (final (i, (label, icon)) in _pages.indexed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Semantics(
+                selected: i == page,
+                button: true,
+                child: Material(
+                  color: i == page ? C.raised : Colors.transparent,
+                  shape: const StadiumBorder(),
+                  child: InkWell(
+                    customBorder: const StadiumBorder(),
+                    onTap: () => onTap(i),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                      child: Row(children: [
+                        Icon(icon, size: 22, color: i == page ? C.accent : C.dim),
+                        const SizedBox(width: 14),
+                        Expanded(child: Text(label, style: context.t.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: i == page ? C.ink : C.dim))),
+                        if (i == 2 && queued > 0) Text('$queued', style: context.t.bodySmall?.copyWith(color: C.accent)),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ]),
       );
 }
 

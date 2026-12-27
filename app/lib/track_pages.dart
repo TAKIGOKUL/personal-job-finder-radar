@@ -12,7 +12,7 @@ class QueuePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final q = store.queue;
-    return Page640(children: [
+    return Page640(maxWidth: listWidth, children: [
       Text('Queue', style: context.t.headlineMedium),
       const SizedBox(height: 6),
       Text('Roles you saved, your cities first, then closing soonest.', style: context.t.bodySmall),
@@ -20,9 +20,9 @@ class QueuePage extends StatelessWidget {
       if (q.isEmpty)
         Padding(padding: const EdgeInsets.only(top: 60), child: Text('Swipe a role right, or tap its bookmark, to line it up here. Then apply to all of them in one go.', textAlign: TextAlign.center, style: context.t.bodySmall))
       else
-        FilledButton(onPressed: () => applyQueue(context, store), child: Text('Apply to ${q.length == 1 ? 'it' : 'all ${q.length}, one by one'}')),
+        Align(alignment: Alignment.centerLeft, child: FilledButton(onPressed: () => applyQueue(context, store), child: Text('Apply to ${q.length == 1 ? 'it' : 'all ${q.length}, one by one'}'))),
       const SizedBox(height: 16),
-      for (final j in q) Padding(padding: const EdgeInsets.only(bottom: 10), child: JobCard(key: ValueKey(j.key), store: store, job: j)),
+      JobGrid(store: store, jobs: q),
     ]);
   }
 }
@@ -62,10 +62,12 @@ class _AppliedPageState extends State<AppliedPage> {
     ];
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
-        child: ListView.builder(
+        constraints: const BoxConstraints(maxWidth: listWidth),
+        child: LayoutBuilder(builder: (context, box) {
+          final cols = cardColumns(box.maxWidth), lines = CardRow.rows(list, cols);
+          return ListView.builder(
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 130),
-          itemCount: list.length + 1,
+          itemCount: lines.length + 1,
           itemBuilder: (context, i) {
             if (i == 0) {
               return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -80,11 +82,18 @@ class _AppliedPageState extends State<AppliedPage> {
                 if (list.isEmpty) Padding(padding: const EdgeInsets.only(top: 48), child: Center(child: Text(all.isEmpty ? 'Applications you send show up here, with their progress.' : 'None at this stage.', style: context.t.bodySmall))),
               ]);
             }
-            final e = list[i - 1], m = e.value, at = Store.appliedAt(m), stage = _stage(m), note = '${m['note'] ?? ''}';
+            return CardRow(columns: cols, children: [for (final e in lines[i - 1]) _card(e)]);
+          },
+          );
+        }),
+      ),
+    );
+  }
+
+  Widget _card(MapEntry<String, Json> e) {
+            final m = e.value, at = Store.appliedAt(m), stage = _stage(m), note = '${m['note'] ?? ''}';
             final url = Uri.tryParse('${(m['job'] as Map?)?['apply_url'] ?? ''}');
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Panel(
+            return Panel(
                 padding: const EdgeInsets.fromLTRB(20, 18, 8, 14),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Expanded(
@@ -122,11 +131,6 @@ class _AppliedPageState extends State<AppliedPage> {
                     ],
                   ),
                 ]),
-              ),
-            );
-          },
-        ),
-      ),
-    );
+              );
   }
 }

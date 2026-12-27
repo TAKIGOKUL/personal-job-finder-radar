@@ -22,6 +22,7 @@ class TodayPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 760;
     final open = store.allOpen, week = store.week, done = week.last, goal = store.goal;
     // The first city in the user's order leads this page.
     final top = store.cities.firstOrNull ?? 'kochi', city = cityLabel(top);
@@ -30,28 +31,28 @@ class TodayPage extends StatelessWidget {
     final closing = store.sorted(open.where((j) => j.closingSoon), 'deadline');
     final follow = store.applications.where((e) => Store.needsFollowUp(e.value)).length;
     final queue = store.queue, walkins = store.kochiWalkins;
-    final picks = store.sorted(open.where((j) => j.places.contains(top) && j.isNew && !store.saved(j)), 'newest').take(3).toList();
+    final picks = store.sorted(open.where((j) => j.places.contains(top) && j.isNew && !store.saved(j)), 'newest').take(wide ? 6 : 3).toList();
     final built = store.builtAt;
     final hours = built == null ? null : DateTime.now().difference(built).inHours;
 
-    Widget tile(String n, String label, Color c, VoidCallback onTap) => Expanded(
-        child: Panel(
+    Widget tile(String n, String label, Color c, VoidCallback onTap) => Panel(
             onTap: onTap,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(n, style: context.t.headlineMedium?.copyWith(color: c)),
               const SizedBox(height: 6),
               Text(label, style: context.t.bodySmall),
-            ])));
+            ]));
 
     return RefreshIndicator(
       onRefresh: store.refresh,
-      child: Page640(children: [
+      child: Page640(maxWidth: listWidth, children: [
         Row(children: [
           Expanded(child: Text('Today', style: context.t.headlineMedium)),
           if (store.loading) const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)),
           IconButton(tooltip: 'Settings', onPressed: () => openSettings(context, store, updater), icon: const Icon(Icons.settings_outlined)),
         ]),
         const SizedBox(height: 4),
+        if (store.loadError == null && hours != null && hours > 36) Text('The last daily refresh didn’t run. Start one under Settings > Job data.', style: context.t.bodySmall?.copyWith(color: C.amber)),
         Text(store.loadError ?? (hours == null ? 'Loading jobs…' : 'Jobs updated ${hours < 1 ? 'less than an hour' : hours < 36 ? plural(hours, 'hour') : plural((hours / 24).round(), 'day')} ago'), style: context.t.bodySmall),
         const SizedBox(height: 16),
         if (updater.state == UpdateState.available && updater.release!.build != store.skippedBuild || updater.state == UpdateState.downloading || updater.state == UpdateState.ready) ...[
@@ -105,22 +106,16 @@ class TodayPage extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 10),
-        Row(children: [
+        for (final r in CardRow.rows([
           tile('${cityJobs.length}', '$city roles open', C.ink, openCity),
-          const SizedBox(width: 10),
           tile('${open.where((j) => j.isNew).length}', 'New in 3 days', C.accent, () {
             store.sort = 'newest';
             openTab('elsewhere');
           }),
-        ]),
-        const SizedBox(height: 10),
-        Row(children: [
           tile('${closing.length}', 'Closing within 3 days', closing.isEmpty ? C.ink : C.amber, () => _list(context, 'Closing within 3 days', () => store.sorted(store.allOpen.where((j) => j.closingSoon), 'deadline'))),
-          const SizedBox(width: 10),
           tile('$follow', 'Need a follow-up', follow == 0 ? C.ink : C.mint, () => openPage(3)),
-        ]),
+        ], wide ? 4 : 2)) CardRow(columns: wide ? 4 : 2, children: r),
         if (store.mailReplies.isNotEmpty) ...[
-          const SizedBox(height: 10),
           Panel(
             onTap: () => openMail(context, store),
             child: Row(children: [
@@ -130,7 +125,7 @@ class TodayPage extends StatelessWidget {
           ),
         ],
         if (!store.profileReady) ...[
-          const SizedBox(height: 10),
+          if (store.mailReplies.isNotEmpty) const SizedBox(height: 10),
           Panel(
             onTap: () => openPage(4),
             child: Row(children: [
@@ -145,7 +140,7 @@ class TodayPage extends StatelessWidget {
           ),
         ],
         if (picks.isNotEmpty) Padding(padding: const EdgeInsets.fromLTRB(4, 28, 4, 12), child: Text('New in $city', style: context.t.titleLarge)),
-        for (final j in picks) Padding(padding: const EdgeInsets.only(bottom: 10), child: JobCard(key: ValueKey(j.key), store: store, job: j)),
+        JobGrid(store: store, jobs: picks),
       ]),
     );
   }
@@ -155,8 +150,8 @@ class TodayPage extends StatelessWidget {
           listenable: store,
           builder: (context, _) => Scaffold(
               appBar: AppBar(backgroundColor: C.bg, title: Text(title, style: context.t.titleLarge)),
-              body: Page640(children: [
-                for (final j in jobs()) Padding(padding: const EdgeInsets.only(bottom: 10), child: JobCard(key: ValueKey(j.key), store: store, job: j)),
+              body: Page640(maxWidth: listWidth, children: [
+                JobGrid(store: store, jobs: jobs()),
                 if (jobs().isEmpty) Padding(padding: const EdgeInsets.only(top: 60), child: Text('Nothing here right now.', textAlign: TextAlign.center, style: context.t.bodySmall)),
               ])))));
 }

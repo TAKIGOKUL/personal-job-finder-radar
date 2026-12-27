@@ -155,6 +155,29 @@ class _JobsPageState extends State<JobsPage> {
         for (final v in const [('open', 'Open'), ('applied', 'Applied'), ('deleted', 'Deleted')])
           ChoiceChip(label: Text('${v.$2} ${counts[v.$1]}'), selected: _view == v.$1, onSelected: (_) => setState(() => _view = v.$1)),
       ]),
+      if (widget.tab == 'germany')
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Panel(
+            onTap: () => launchUrl(Uri.parse('https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card'), mode: LaunchMode.externalApplication),
+            child: Row(children: [
+              Expanded(child: Text('Most of these employers use the EU Blue Card, which has a minimum salary. Check the current amount and German-language needs before you apply.', style: context.t.bodySmall)),
+              const SizedBox(width: 12),
+              const Icon(Icons.open_in_new_rounded, size: 20, color: C.dim),
+            ]),
+          ),
+        ),
+      if (widget.tab == 'referrals' && s.referralCount > 0)
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            if (s.closedReferrals > 0) ...[
+              Text('${plural(s.closedReferrals, 'closed post')} hidden', style: context.t.bodySmall),
+              OutlinedButton(onPressed: () => toast(context, 'Removed closed posts', s.removeReferrals(closedOnly: true)), child: const Text('Remove closed')),
+            ],
+            OutlinedButton(onPressed: () => toast(context, 'Removed all referral posts', s.removeReferrals()), child: const Text('Remove all')),
+          ]),
+        ),
       if (rows.isEmpty) Padding(padding: const EdgeInsets.symmetric(vertical: 48), child: Center(child: s.loading ? const CircularProgressIndicator() : Text(empty, textAlign: TextAlign.center, style: context.t.bodySmall))),
     ]);
     return Column(children: [
@@ -170,22 +193,35 @@ class _JobsPageState extends State<JobsPage> {
           onRefresh: s.refresh,
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 720),
-              child: ListView.builder(
-                key: PageStorageKey('${widget.tab}/$_view'),
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 130),
-                itemCount: rows.length + 1,
-                itemBuilder: (context, i) {
-                  if (i == 0) return head;
-                  final r = rows[i - 1];
-                  if (r is Job) return Padding(padding: const EdgeInsets.only(bottom: 10), child: JobCard(key: ValueKey(r.key), store: s, job: r));
-                  final (title, n, note) = r as (String, int, String);
-                  return Padding(
-                      padding: const EdgeInsets.fromLTRB(4, 24, 4, 12),
-                      child: Text.rich(TextSpan(text: '$title  ', style: context.t.titleLarge, children: [TextSpan(text: note.isEmpty ? '$n' : '$n · $note', style: context.t.bodySmall)])));
-                },
-              ),
+              constraints: const BoxConstraints(maxWidth: listWidth),
+              child: LayoutBuilder(builder: (context, box) {
+                final cols = cardColumns(box.maxWidth), lines = <Object>[];
+                for (final r in rows) {
+                  final last = lines.lastOrNull;
+                  if (r is! Job) {
+                    lines.add(r);
+                  } else if (last is List<Job> && last.length < cols) {
+                    last.add(r);
+                  } else {
+                    lines.add(<Job>[r]);
+                  }
+                }
+                return ListView.builder(
+                  key: PageStorageKey('${widget.tab}/$_view'),
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 130),
+                  itemCount: lines.length + 1,
+                  itemBuilder: (context, i) {
+                    if (i == 0) return head;
+                    final r = lines[i - 1];
+                    if (r is List<Job>) return CardRow(key: ValueKey(r.first.key), columns: cols, children: [for (final j in r) JobCard(key: ValueKey(j.key), store: s, job: j)]);
+                    final (title, n, note) = r as (String, int, String);
+                    return Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 24, 4, 12),
+                        child: Text.rich(TextSpan(text: '$title  ', style: context.t.titleLarge, children: [TextSpan(text: note.isEmpty ? '$n' : '$n · $note', style: context.t.bodySmall)])));
+                  },
+                );
+              }),
             ),
           ),
         ),

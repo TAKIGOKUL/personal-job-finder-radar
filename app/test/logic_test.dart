@@ -371,6 +371,26 @@ Intern, Demo Ltd 2025 – Present''';
     expect(cvDetails(''), isEmpty);
   });
 
+  test('backup reads back; referrals can be removed and restored', () async {
+    SharedPreferences.setMockInitialValues({});
+    final s = Store();
+    await s.init();
+    const marks = '{"m1a":{"applied":true,"title":"Dev","at":"2026-12-01T00:00:00.000Z","applied_at":"2026-12-01T00:00:00.000Z"},"m2b":{"deleted":true,"at":"2026-12-01T00:00:00.000Z"}}';
+    s.importData(marks);
+    final (text, n) = s.backup();
+    expect(n, 2);
+    expect(jsonDecode(text), jsonDecode(marks));
+    s.addReferrals('Company - Example Labs\nRole - Software Engineer\nHow to Apply: https://example.com/a');
+    expect(s.referralCount, 1);
+    final undo = s.removeReferrals(closedOnly: true);
+    expect(s.referralCount, 1);
+    undo();
+    final undoAll = s.removeReferrals();
+    expect(s.referralCount, 0);
+    undoAll();
+    expect(s.referralCount, 1);
+  });
+
   test('streaks', () {
     DateTime d(int n) => DateTime.utc(2026, 12, n);
     Map<DateTime, int> on(List<int> l) => {for (final n in l) d(n): 1};

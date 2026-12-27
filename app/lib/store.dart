@@ -40,10 +40,10 @@ Regards,
 
 const stages = {'applied': 'Applied', 'interview': 'Interview', 'offer': 'Offer', 'rejected': 'Closed'};
 
-(String, List<Job>) _parseJobs(String body) {
+(String, List<Job>, Map<String, Json>) _parseJobs(String body) {
   final d = jsonDecode(body) as Json;
   final jobs = mergeJobs((d['jobs'] as List).cast())..forEach((j) => j.warm());
-  return ('${d['built_at']}', jobs);
+  return ('${d['built_at']}', jobs, {for (final e in ((d['sources'] as Map?) ?? const {}).entries) if (e.value case final Json s) '${e.key}': s});
 }
 
 class Store extends ChangeNotifier {
@@ -90,13 +90,18 @@ class Store extends ChangeNotifier {
   /// Read and sorted into tabs off the main thread, so the app opens without a stutter.
   Future<void> _readJobs(String? body) async {
     if (body == null) return;
-    final (d, list) = await compute(_parseJobs, body);
+    final (d, list, src) = await compute(_parseJobs, body);
     _feed = list;
     _merge();
     unawaited(scheduleAlerts(this));
     builtAt = DateTime.tryParse(d);
+    sources = src;
     notifyListeners();
   }
+
+  /// How each job source did on the last refresh.
+  Map<String, Json> sources = {};
+  int get sourcesFailed => sources.values.where((s) => s['ok'] == false).length;
 
   Future<void> refresh({bool mailToo = true}) async {
     if (loading) return;
@@ -415,6 +420,17 @@ class Store extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Posts past their deadline, or older than 30 days without one. They are not listed.
+  int get closedReferrals => _refs.where((r) => Job(r).referralExpired).length;
+  int get referralCount => _refs.length;
+
+  /// Removes closed posts, or all of them. Returns an undo.
+  VoidCallback removeReferrals({bool closedOnly = false}) {
+    final before = [..._refs];
+    _saveRefs([if (closedOnly) for (final r in _refs) if (!Job(r).referralExpired) r]);
+    return () => _saveRefs(before);
+  }
+
   /// Returns how many new posts were added, or null when the text has none.
   int? addReferrals(String text) {
     final d = DateTime.now().toIso8601String().substring(0, 10);
@@ -455,6 +471,12 @@ class Store extends ChangeNotifier {
     final n = addReferrals(text);
     if (n == null) throw const FormatException('Nothing to import here. Choose job-radar-marks.json or your referral posts.');
     return n == 0 ? 'You already have these referral posts.' : 'Added $n referral ${n == 1 ? 'post' : 'posts'}.';
+  }
+
+  /// Every applied, deleted and queued job, in the website's backup format.
+  (String, int) backup() {
+    final out = {for (final e in marks.entries) if (e.value case final Json m when m['applied'] == true || m['deleted'] == true || m['saved'] == true) e.key: m};
+    return (const JsonEncoder.withIndent(' ').convert(out), out.length);
   }
 
   /// The newest change to each job wins, as in sync. Entries without a date only fill gaps.
