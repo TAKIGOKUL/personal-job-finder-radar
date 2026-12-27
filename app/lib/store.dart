@@ -282,6 +282,13 @@ class Store extends ChangeNotifier {
     return [...front, ...tabs.where((t) => !front.contains(t))];
   }
 
+  /// Open walk-in drives in Kochi, the soonest first.
+  List<Job> get kochiWalkins => sorted(allOpen.where((j) => j.isKochiWalkin), 'deadline');
+
+  /// Walk-ins you were already notified about.
+  Set<String> get toldWalkins => {...?_p.getStringList('jr.toldWalkins')};
+  set toldWalkins(Set<String> v) => unawaited(_p.setStringList('jr.toldWalkins', v.toList()));
+
   List<Job> sorted(Iterable<Job> jobs, String sort) => sortJobs(jobs, sort, cities);
 
   /// Job alerts a day; 0 is off.

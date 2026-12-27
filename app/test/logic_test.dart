@@ -315,6 +315,15 @@ View job: https://www.linkedin.com/comm/jobs/view/4312345678/?trackingId=PERSONA
         await server.close(force: true);
       }, createHttpClient: (c) => _RealHttp().createHttpClient(c)));
 
+  test('Kochi walk-ins are found in the title, type or description, and lead the alerts', () {
+    String day(int d) => DateTime.now().add(Duration(days: d)).toIso8601String().substring(0, 10);
+    bool w(Map<String, dynamic> m) => job(m['title'] as String? ?? 'Developer', {'location': 'Infopark, Kochi', ...m}).isKochiWalkin;
+    expect([w({'title': 'Mega Walk-in Drive - Java'}), w({'job_type': 'Walk-in'}), w({'details': 'Walkin interview on Saturday'})], [true, true, true]);
+    expect([w({}), w({'title': 'Walk-in Drive', 'location': 'Chennai'}), w({'title': 'Walk-in Drive', 'deadline': day(-2)}), w({'details': 'Please apply online, no walk-ins.'})], [false, false, false, false]);
+    final now = DateTime.now(), l = [job('Closing', {'location': 'Kochi', 'deadline': day(1)}), job('Walk-in Drive', {'location': 'Kochi'})];
+    expect(planAlerts(l, ['kochi'], 5, DateTime(now.year, now.month, now.day, 8)).first.title, startsWith('Walk-in Drive'));
+  });
+
   test('updater picks the highest build with a finished APK', () {
     final r = Release.newest([rel('app-v1.0.9', 1), rel('app-v1.0.12', 2), rel('v99', 3), rel('app-v1.0.40', 4, state: 'starter')]);
     expect([r!.build, r.size, r.sha256, r.name], [12, 2, 'ab', '1.0.12']);

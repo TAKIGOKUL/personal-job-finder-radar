@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:workmanager/workmanager.dart';
 
+import 'job_card.dart' show fmtDate;
 import 'rules.dart';
 import 'store.dart';
 
@@ -18,6 +19,8 @@ final tappedAlert = ValueNotifier<String?>(null);
 const _days = 4, _testId = 999;
 const _style = AndroidNotificationDetails('jobs', 'Job alerts', channelDescription: 'New and closing jobs in your first city', icon: 'ic_alert', importance: Importance.high, priority: Priority.high);
 
+const _walkinStyle = AndroidNotificationDetails('walkins', 'Kochi walk-in drives', channelDescription: 'As soon as a walk-in drive in Kochi is found', icon: 'ic_alert', importance: Importance.max, priority: Priority.max);
+
 typedef Alert = ({DateTime at, String title, String body, String key});
 
 /// The coming alerts: [perDay] a day, spread evenly from 9 AM to 9 PM, for the first city in the user's order.
@@ -26,8 +29,8 @@ List<Alert> planAlerts(List<Job> open, List<String> cities, int perDay, DateTime
   if (perDay <= 0) return [];
   final city = cities.firstOrNull;
   final jobs = sortJobs(open.where((j) => city == null || j.places.contains(city)), 'newest', cities);
-  int weight(Job j) => j.closingSoon ? 0 : j.isNew ? 1 : 2;
-  final list = [for (var w = 0; w < 3; w++) ...jobs.where((j) => weight(j) == w)];
+  int weight(Job j) => j.isKochiWalkin ? 0 : j.closingSoon ? 1 : j.isNew ? 2 : 3;
+  final list = [for (var w = 0; w < 4; w++) ...jobs.where((j) => weight(j) == w)];
   if (list.isEmpty) return [];
   final where = city == null ? '' : ' in ${cityLabel(city)}';
   final out = <Alert>[];
@@ -45,7 +48,7 @@ List<Alert> planAlerts(List<Job> open, List<String> cities, int perDay, DateTime
       }
       if (j == null) return out;
       final left = j.deadline?.difference(DateTime.utc(at.year, at.month, at.day)).inDays;
-      final facts = [if (left != null && left <= 3) left == 0 ? 'Last day to apply' : 'Closes in $left ${left == 1 ? 'day' : 'days'}', if (j.salary != null) j.pay, '${list.length} open$where'];
+      final facts = [if (j.isKochiWalkin) 'Walk-in drive', if (left != null && left <= 3) left == 0 ? 'Last day to apply' : 'Closes in $left ${left == 1 ? 'day' : 'days'}', if (j.salary != null) j.pay, '${list.length} open$where'];
       out.add((at: at, title: '${j.title} at ${j.company}', body: facts.join(' · '), key: j.key));
     }
   }
@@ -80,6 +83,7 @@ Future<void> scheduleAlerts(Store store) => _queue = _queue.then((_) => _schedul
 Future<void> _schedule(Store store) async {
   if (!_on || store.jobs.isEmpty) return;
   await _init();
+  await _tellWalkins(store);
   await _n.cancelAllPendingNotifications();
   final plan = planAlerts(store.allOpen, store.cities, store.alertsPerDay, DateTime.now());
   for (final (i, a) in plan.indexed) {
@@ -87,6 +91,21 @@ Future<void> _schedule(Store store) async {
         id: i, title: a.title, body: a.body, payload: a.key, scheduledDate: tz.TZDateTime.from(a.at, tz.UTC), notificationDetails: const NotificationDetails(android: _style), androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle);
   }
 }
+
+/// One notification for each walk-in drive in Kochi, as soon as it is found. Also sent when daily alerts are off.
+Future<void> _tellWalkins(Store store) async {
+  final now = store.kochiWalkins, told = store.toldWalkins;
+  final fresh = now.where((j) => !told.contains(j.key)).toList();
+  if (fresh.isEmpty || !(await _android?.areNotificationsEnabled() ?? false)) return;
+  // Kept for good: a drive that leaves the list and comes back isn't news.
+  store.toldWalkins = {...told, for (final j in fresh) j.key};
+  for (final j in fresh.take(5)) {
+    await _n.show(id: 1000 + j.key.hashCode % 100000, title: 'Walk-in in Kochi: ${j.title}', body: walkinLine(j), payload: j.key, notificationDetails: const NotificationDetails(android: _walkinStyle));
+  }
+}
+
+/// "Example Ltd, Infopark Kochi. Last date 9 Jan"
+String walkinLine(Job j) => '${j.company}, ${j.location}${j.deadline == null ? '' : '. Last date ${fmtDate(j.deadline!)}'}';
 
 Future<void> sendAlertNow(Store store) async {
   if (!await askToNotify()) return;

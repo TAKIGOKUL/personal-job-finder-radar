@@ -42,7 +42,7 @@ void main() {
 
       final s = Store();
       await t.runAsync(s.init);
-      s.jobs = mergeJobs((jsonDecode(File('../docs/data/jobs.json').readAsStringSync())['jobs'] as List).cast());
+      s.jobs = [...mergeJobs((jsonDecode(File('../docs/data/jobs.json').readAsStringSync())['jobs'] as List).cast()), Job({'title': 'Walk-in Drive for Junior Developers', 'company': 'Example Labs', 'location': 'Infopark, Kochi', 'apply_url': 'https://example.com/w', 'category': 'Software Dev', 'is_fresher': true, 'posted_or_email_date': DateTime.now().toIso8601String().substring(0, 10)})];
       s.builtAt = DateTime.now();
       s.loadError = null;
       final kochi = s.tab('kochi');

@@ -185,6 +185,9 @@ class Job {
   }
 
   late final bool _walkinPlace = (_walkin.hasMatch(_s('job_type')) || _walkin.hasMatch(title)) && _region.hasMatch(_place);
+  /// Any Kochi walk-in, also when only the description says so. "No walk-ins" doesn't count.
+  late final bool isKochiWalkin = isKochi && !expired && (_walkin.hasMatch(_s('job_type')) || _walkin.hasMatch(title) || _walkin.hasMatch(details.replaceAll(_noWalkin, ' ')));
+  static final _noWalkin = _i(r"\b(no|not|don'?t|avoid|without)\b[^.\n]{0,30}walk[\s-]?ins?");
   bool get isWalkin => _walkinPlace && _techFresher && !expired;
   late final Company? bigCompany = companies.where((c) => c.re.hasMatch(company)).firstOrNull;
   bool get isMnc => bigCompany != null && inIndia && _techFresher && !expired;

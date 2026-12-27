@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'alerts.dart';
 import 'apply.dart';
 import 'job_card.dart';
 import 'mail_page.dart';
@@ -28,7 +29,7 @@ class TodayPage extends StatelessWidget {
     void openCity() => openTab(tabs.any((t) => t.id == top) ? top : 'elsewhere');
     final closing = store.sorted(open.where((j) => j.closingSoon), 'deadline');
     final follow = store.applications.where((e) => Store.needsFollowUp(e.value)).length;
-    final queue = store.queue;
+    final queue = store.queue, walkins = store.kochiWalkins;
     final picks = store.sorted(open.where((j) => j.places.contains(top) && j.isNew && !store.saved(j)), 'newest').take(3).toList();
     final built = store.builtAt;
     final hours = built == null ? null : DateTime.now().difference(built).inHours;
@@ -55,6 +56,25 @@ class TodayPage extends StatelessWidget {
         const SizedBox(height: 16),
         if (updater.state == UpdateState.available && updater.release!.build != store.skippedBuild || updater.state == UpdateState.downloading || updater.state == UpdateState.ready) ...[
           UpdatePanel(store: store, updater: updater),
+          const SizedBox(height: 10),
+        ],
+        if (walkins.isNotEmpty) ...[
+          Panel(
+            color: C.raised,
+            onTap: () => walkins.length == 1 ? showJob(context, store, walkins.first) : _list(context, 'Walk-in drives in Kochi', () => store.kochiWalkins),
+            child: Row(children: [
+              const Icon(Icons.campaign_rounded, color: C.amber),
+              const SizedBox(width: 14),
+              Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(walkins.length == 1 ? 'Walk-in drive in Kochi' : '${walkins.length} walk-in drives in Kochi', style: context.t.titleMedium?.copyWith(color: C.amber)),
+                const SizedBox(height: 4),
+                Text(walkins.first.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.t.bodyMedium),
+                Text(walkinLine(walkins.first), maxLines: 2, overflow: TextOverflow.ellipsis, style: context.t.bodySmall),
+              ])),
+              const Icon(Icons.chevron_right_rounded, color: C.dim),
+            ]),
+          ),
           const SizedBox(height: 10),
         ],
         Panel(
@@ -137,7 +157,7 @@ class TodayPage extends StatelessWidget {
               appBar: AppBar(backgroundColor: C.bg, title: Text(title, style: context.t.titleLarge)),
               body: Page640(children: [
                 for (final j in jobs()) Padding(padding: const EdgeInsets.only(bottom: 10), child: JobCard(key: ValueKey(j.key), store: store, job: j)),
-                if (jobs().isEmpty) Padding(padding: const EdgeInsets.only(top: 60), child: Text('Nothing is closing soon.', textAlign: TextAlign.center, style: context.t.bodySmall)),
+                if (jobs().isEmpty) Padding(padding: const EdgeInsets.only(top: 60), child: Text('Nothing here right now.', textAlign: TextAlign.center, style: context.t.bodySmall)),
               ])))));
 }
 
@@ -187,8 +207,8 @@ class UpdatePanel extends StatelessWidget {
         else
           Wrap(spacing: 8, runSpacing: 8, children: [
             if (u.state == UpdateState.available) ...[
-              FilledButton(onPressed: u.download, child: const Text('Download and install')),
-              if (r!.build != store.skippedBuild) OutlinedButton(onPressed: () => store.skippedBuild = r.build, child: const Text('Skip this version')),
+              FilledButton(onPressed: u.download, child: const Text('Update now')),
+              if (r!.build != store.skippedBuild) OutlinedButton(onPressed: () => store.skippedBuild = r.build, child: const Text('Skip')),
             ] else if (u.state == UpdateState.ready)
               FilledButton(onPressed: u.install, child: const Text('Install'))
             else if (u.state != UpdateState.checking)
