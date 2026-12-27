@@ -20,8 +20,17 @@ Future<void> signInOnDevice() async {
     if (!await launchUrl(Uri.parse(res.url), mode: LaunchMode.inAppBrowserView)) throw Exception('no browser could be opened');
     final code = await waitForCode(server).timeout(const Duration(minutes: 5));
     if (code == null) return; // replaced by a newer try
-    await auth.exchangeCodeForSession(code);
+    // Android cuts an app's network while it sits behind the browser, so come to the front first.
     await _ch.invokeMethod('front');
+    for (var i = 0; ; i++) {
+      await Future<void>.delayed(Duration(milliseconds: 400 + 600 * i));
+      try {
+        await auth.exchangeCodeForSession(code);
+        return;
+      } on AuthRetryableFetchException {
+        if (i == 5) throw Exception('the connection dropped. Try again.');
+      }
+    }
   } on TimeoutException {
     throw Exception('it took too long. Try again.');
   } finally {
