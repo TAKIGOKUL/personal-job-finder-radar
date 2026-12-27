@@ -46,8 +46,17 @@
     {"company": "Adobe", "host": "adobe.wd5.myworkdayjobs.com", "tenant": "adobe", "site": "external_experienced"},
     {"company": "NVIDIA", "host": "nvidia.wd5.myworkdayjobs.com", "tenant": "nvidia", "site": "NVIDIAExternalCareerSite"},
     {"company": "Intel", "host": "intel.wd1.myworkdayjobs.com", "tenant": "intel", "site": "External"},
-    {"company": "Salesforce", "host": "salesforce.wd12.myworkdayjobs.com", "tenant": "salesforce", "site": "External_Career_Site"}
+    {"company": "Salesforce", "host": "salesforce.wd12.myworkdayjobs.com", "tenant": "salesforce", "site": "External_Career_Site"},
+    {"company": "Red Hat", "host": "redhat.wd5.myworkdayjobs.com", "tenant": "redhat", "site": "Jobs", "junior_only": true},
+    {"company": "HPE", "host": "hpe.wd5.myworkdayjobs.com", "tenant": "hpe", "site": "Jobsathpe", "junior_only": true},
+    {"company": "IQVIA", "host": "iqvia.wd1.myworkdayjobs.com", "tenant": "iqvia", "site": "IQVIA", "junior_only": true},
+    {"company": "Thales", "host": "thales.wd3.myworkdayjobs.com", "tenant": "thales", "site": "Careers", "junior_only": true}
   ],
+  "boards": {
+    "greenhouse": {"stripe": "Stripe", "databricks": "Databricks", "mongodb": "MongoDB", "cloudflare": "Cloudflare", "rubrik": "Rubrik", "razorpaysoftwareprivatelimited": "Razorpay", "druva": "Druva", "okta": "Okta", "twilio": "Twilio", "zscaler": "Zscaler", "purestorage": "Pure Storage", "hackerrank": "HackerRank", "celonis": "Celonis", "inmobi": "InMobi", "glance": "Glance", "coupang": "Coupang", "netskope": "Netskope", "towerresearchcapital": "Tower Research Capital", "imc": "IMC", "nice": "NICE", "toast": "Toast", "fivetran": "Fivetran", "gitlab": "GitLab", "commvault": "Commvault", "harnessinc": "Harness"},
+    "lever": {"cred": "CRED", "meesho": "Meesho", "paytm": "Paytm", "zeta": "Zeta", "mindtickle": "Mindtickle", "fampay": "FamPay", "jumpcloud": "JumpCloud", "hevodata": "Hevo Data", "nium": "Nium"},
+    "smartrecruiters": {"BoschGroup": "Bosch", "Freshworks": "Freshworks", "Experian": "Experian", "Swiggy": "Swiggy", "NielsenIQ": "NielsenIQ", "WesternDigital": "Western Digital", "Continental": "Continental", "Nagarro1": "Nagarro"}
+  },
   "workday_queries": ["intern India", "graduate India", "associate India", "software engineer India", "new grad India"],
   "infopark_pages": [
     "https://infopark.in/companies-job/infopark-kochi-phase-1",

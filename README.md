@@ -13,7 +13,10 @@ It runs entirely on free GitHub features. No paid AI subscription is needed.
 |---|---|---|
 | LinkedIn | Entry-level and internship jobs, past week, per city, plus remote and walk-ins | Public guest job search (no login) |
 | Google, Amazon, Microsoft | Early-career, intern and level-I roles in India | Their public careers search |
-| Adobe, NVIDIA, Intel, Salesforce | India intern, graduate and associate roles | Workday careers API |
+| Adobe, NVIDIA, Intel, Salesforce, Red Hat, HPE, IQVIA, Thales | India intern, graduate and associate roles | Workday careers API |
+| IBM | Entry-level and internship roles in India | Its careers search |
+| Company job boards | Junior roles in India at Stripe, MongoDB, Rubrik, Hevo Data, CRED, Meesho, Bosch and others (`boards` in `config/sources.json`) | Greenhouse, Lever and SmartRecruiters public feeds |
+| Hand-checked picks | Jobs found in Gmail alerts and web searches (`config/picks.json`) | Edited by hand; expire like other posts |
 | Telegram | Fresher drives posted in public channels (`config/sources.json`) | `t.me/s/<channel>` web preview |
 | OffCampusJobs4u, Freshershunt | Off-campus drives and internships | RSS |
 | Infopark, Technopark | Kerala IT park openings, including walk-ins and deadlines | Official job boards |
@@ -27,6 +30,8 @@ It runs entirely on free GitHub features. No paid AI subscription is needed.
 Each source is independent: if one is blocked on a given day, the rest still update. The site's "Sources checked" panel shows each one's status.
 
 Jobs disappear the day after their deadline. Deadlines come from the job boards, or from lines like “Last date: 10th Dec” in Telegram, blog and email posts. Posts with no deadline disappear 30 days after they were posted, and other jobs after 21 days without being seen again. Non-tech roles and roles that are clearly senior are filtered out.
+
+Kochi roles are listed first in every tab; the sort you pick applies within the Kochi part and the rest.
 
 ## Refresh
 

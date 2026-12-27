@@ -125,9 +125,9 @@
     { name: "Coforge", re: /coforge/i, grp: "svc", prog: "Graduate Engineer Trainee", st: "none", stx: "Watch", note: "No fresher role found on 21 Nov. Set a job alert on the careers site.", url: "https://www.coforge.com/careers", dom: "coforge.com" },
     { name: "Thoughtworks", re: /thoughtworks/i, grp: "svc", prog: "Graduate Developer", st: "none", stx: "Watch", note: "No fresher role found on 21 Nov. Set a job alert on the careers site.", url: "https://www.thoughtworks.com/careers", dom: "thoughtworks.com" },
     { name: "Amazon", re: /amazon|\baws\b/i, grp: "tech", prog: "SDE I / Applied Scientist I", st: "open", stx: "Roles listed", note: "SDE I for 2026 grads listed in Bengaluru, Hyderabad and Chennai.", url: "https://www.amazon.jobs/en/search?base_query=software+development+engineer&loc_query=India", dom: "amazon.jobs" },
-    { name: "Microsoft", re: /microsoft/i, grp: "tech", prog: "Software Engineer (new college grad)", st: "rolling", stx: "Rolling", note: "Early-career SWE and cloud roles in Hyderabad, Bengaluru and Noida. Search “new college graduate”.", url: "https://jobs.careers.microsoft.com/global/en/search?q=new%20college%20graduate&lc=India", dom: "microsoft.com" },
+    { name: "Microsoft", re: /microsoft/i, grp: "tech", prog: "Software Engineer (new college grad)", st: "rolling", stx: "Rolling", note: "Software Engineer Apprenticeship for the 2026 batch: apply by 31 Dec. Early-career SWE roles also appear; search “new college graduate”.", url: "https://jobs.careers.microsoft.com/global/en/search?q=new%20college%20graduate&lc=India", dom: "microsoft.com" },
     { name: "Google", re: /google/i, grp: "tech", prog: "Software Engineer, University Graduate / Internships", st: "open", stx: "Roles listed", note: "21 Nov web search: Forward Deployed Engineer Intern 2027 and Student Researcher 2027 (Bengaluru), plus a Software Engineer, Search role. Filter by Early career or Intern, India.", url: "https://www.google.com/about/careers/applications/jobs/results/?location=India&target_level=EARLY", dom: "google.com" },
-    { name: "IBM", re: /\bibm\b/i, grp: "tech", prog: "Associate Developer / Associate System Engineer", st: "open", stx: "Roles listed", note: "Entry-level roles across India, Kochi included.", url: "https://www.ibm.com/careers/search", dom: "ibm.com" },
+    { name: "IBM", re: /\bibm\b/i, grp: "tech", prog: "Associate Developer / Associate System Engineer", st: "open", stx: "Roles listed", note: "27 Dec: Associate System Engineer (Bangalore) is the one public entry-level role on IBM’s careers feed.", url: "https://www.ibm.com/careers/search", dom: "ibm.com" },
     { name: "Oracle", re: /oracle/i, grp: "tech", prog: "Associate Software / Support Engineer, MTS", st: "open", stx: "Roles listed", note: "Associate Support Engineer seen in Bangalore. No dated SWE posting confirmed.", url: "https://careers.oracle.com/", dom: "oracle.com" },
     { name: "SAP Labs", re: /\bsap\b/i, grp: "tech", prog: "Associate Developer", st: "none", stx: "Watch", note: "No fresher role found on 21 Nov. Set a job alert on the careers site.", url: "https://jobs.sap.com/", dom: "sap.com" },
     { name: "Adobe", re: /adobe/i, grp: "tech", prog: "Member of Technical Staff (MTS)", st: "none", stx: "Watch", note: "No new fresher or intern role in the 21 Nov web search. Last seen: SDE, Noida (posted 10 Sep). Set a job alert on the careers site.", url: "https://careers.adobe.com/us/en", dom: "adobe.com" },
@@ -393,6 +393,9 @@
     "deadline": (a, b) => (parseDate(a.deadline) || 8.64e15) - (parseDate(b.deadline) || 8.64e15),
     "newest": (a, b) => (Date.parse(b.first_seen || b.posted_or_email_date) || 0) - (Date.parse(a.first_seen || a.posted_or_email_date) || 0),
   };
+  /* Kochi roles come first in every list; the chosen sort applies within each part. */
+  const isKochi = (j) => cityOf(j) === "kochi" || /kochi|cochin|ernakulam/i.test(String(j.city || "") + " " + String(j.location || ""));
+  const kochiFirst = (cmp) => (a, b) => (isKochi(b) - isKochi(a)) || cmp(a, b);
   const ui = { q: "", cat: store.get("cat", "all"), mncSt: store.get("mncSt", "all"), view: "open" };
   if (ui.cat !== "all" && !TECH.includes(ui.cat)) ui.cat = "all";
   function uiOk(j) {
@@ -610,13 +613,13 @@
     $("#tab-title").textContent = meta.label;
     $("#tab-lede").textContent = meta.lede;
 
-    const all = base.filter(inView).sort(SORTS[sort] || SORTS["salary-desc"]);
+    const all = base.filter(inView).sort(kochiFirst(SORTS[sort] || SORTS["salary-desc"]));
     const closingSoon = (j) => { const d = parseDate(j.deadline); return !!d && (d - today()) / DAY_MS <= 3; };
     // Open roles closing within 3 days (today included) get their own group at the top, so they are not missed.
-    const closing = (ui.view === "open" && tab !== "elapsed") ? all.filter(closingSoon).sort(SORTS.deadline) : [];
+    const closing = (ui.view === "open" && tab !== "elapsed") ? all.filter(closingSoon).sort(kochiFirst(SORTS.deadline)) : [];
     const list = all.filter((j) => !closing.includes(j));
     $("#tab-sum").textContent = plural(all.length, ui.view === "open" ? "role" : ui.view + " role") + (closing.length ? ", " + closing.length + " closing within 3 days" : "") + ".";
-    const closingGroup = () => closing.length ? group(closing, "Closing within 3 days", "Soonest first. Apply before they go.") : null;
+    const closingGroup = () => closing.length ? group(closing, "Closing within 3 days", "Kochi first, then soonest. Apply before they go.") : null;
 
     const out = [];
     if (tab === "mnc") out.push(trackerSection(mncJobs()));
@@ -650,7 +653,7 @@
     } else {
       const paid = list.filter((j) => salaryOf(j) != null);
       const unpaid = list.filter((j) => salaryOf(j) == null);
-      if (sort === "salary-asc" || sort === "salary-desc") unpaid.sort(SORTS.newest);
+      if (sort === "salary-asc" || sort === "salary-desc") unpaid.sort(kochiFirst(SORTS.newest));
       if (paid.length || ui.view === "open") out.push(group(paid, "Pay listed", "₹3 LPA (₹25k a month) or more"));
       out.push(group(unpaid, "Pay not listed"));
     }
