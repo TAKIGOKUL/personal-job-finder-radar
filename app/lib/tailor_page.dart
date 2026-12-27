@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'apply.dart';
 import 'apply_browser.dart';
 import 'job_text.dart';
+import 'kit_page.dart';
 import 'rules.dart';
 import 'store.dart';
 import 'theme.dart';
@@ -103,7 +104,7 @@ class _TailorPageState extends State<TailorPage> {
         builder: (context, _) {
           final s = widget.store, chat = s.claudeChat.isNotEmpty;
           return Scaffold(
-            appBar: AppBar(backgroundColor: C.bg, title: Text('Tailor resume', style: context.t.titleLarge)),
+            appBar: AppBar(backgroundColor: C.bg, title: Text('Prepare application', style: context.t.titleLarge)),
             body: Page640(children: [
               Text(j.title, style: context.t.headlineSmall),
               const SizedBox(height: 6),
@@ -117,6 +118,15 @@ class _TailorPageState extends State<TailorPage> {
               const SizedBox(height: 4),
               TextField(controller: _text, minLines: 8, maxLines: 16, decoration: InputDecoration(hintText: _loading ? 'Reading the listing…' : 'Paste the job description here')),
               const SizedBox(height: 16),
+              if (s.kit != null) ...[
+                SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                        onPressed: _loading ? null : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DraftPage(store: s, job: j, description: _text.text))),
+                        child: const Text('Write email, cover letter and resume'))),
+                const SizedBox(height: 8),
+                Text('Written on this device in your own style. You can edit it or fine-tune it with Claude next.', style: context.t.bodySmall),
+              ] else ...[
               if (s.resumeText.isEmpty)
                 Padding(padding: const EdgeInsets.only(bottom: 16), child: Text('Tip: paste your resume text under Me, and each new chat gets it too.', style: context.t.bodySmall)),
               SizedBox(width: double.infinity, child: FilledButton(onPressed: _loading ? null : () => _send(newChat: true), child: const Text('Tailor in a new chat'))),
@@ -125,6 +135,7 @@ class _TailorPageState extends State<TailorPage> {
                   width: double.infinity,
                   child: OutlinedButton(onPressed: _loading ? null : () => chat ? _send(newChat: false) : editChatLink(context, s), child: Text(chat ? 'Copy and open my chat' : 'Use one chat for every job'))),
               if (chat) Center(child: TextButton(onPressed: () => editChatLink(context, s), child: const Text('Change chat'))),
+              ],
             ]),
           );
         },

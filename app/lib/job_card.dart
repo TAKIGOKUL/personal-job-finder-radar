@@ -118,7 +118,7 @@ void showJob(BuildContext context, Store store, Job j) => showModalBottomSheet<v
                     Navigator.pop(sheet);
                     openTailor(context, store, j);
                   },
-                  child: const Text('Tailor resume')),
+                  child: const Text('Prepare application')),
               const SizedBox(height: 10),
               if (store.viewOf(j) == 'open')
                 FilledButton(

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'alerts.dart';
+import 'kit.dart';
 import 'mail.dart';
 import 'referrals.dart';
 import 'rules.dart';
@@ -74,6 +75,8 @@ class Store extends ChangeNotifier {
     _refs = ((_get('refs') as List?) ?? []).cast<Json>();
     _snapRefs();
     profile = (_get('profile') as Json?) ?? {};
+    final k = _get('kit');
+    if (k is Json) kit = Kit(k);
     _loadMail();
     if (background) return _readJobs(_p.getString('jr.jobs'));
     unawaited(_readJobs(_p.getString('jr.jobs')).then((_) => refresh(mailToo: false)));
@@ -214,16 +217,28 @@ class Store extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> addMail(String email, String password) async {
-    await MailVault.save(email, password);
-    if (!mailAccounts.contains(email)) mailAccounts = [...mailAccounts, email];
+  /// Asks Google for permission, then reads the mailbox. The account is kept only if that works. Returns the jobs found.
+  Future<int> addMail(String email) async {
+    mailBusy = true;
+    notifyListeners();
+    try {
+      final r = await readMailbox(email, ask: true);
+      if (!mailAccounts.contains(email)) mailAccounts = [...mailAccounts, email];
+      _takeMail(email, r);
+      return r.jobs.length;
+    } finally {
+      mailBusy = false;
+      _saveMail();
+    }
+  }
+
+  void _takeMail(String email, MailResult r) {
+    _mailJobs = {for (final j in _mailJobs) '${j['account']} ${j['apply_url']}': j, for (final j in r.jobs) '$email ${j['apply_url']}': j}.values.toList();
+    mailReplies = [for (final x in mailReplies) if (x['account'] != email) x, ...r.replies]..sort((a, b) => '${b['date']}'.compareTo('${a['date']}'));
     mailErrors.remove(email);
-    _saveMail();
-    unawaited(checkMail());
   }
 
   Future<void> removeMail(String email) async {
-    await MailVault.remove(email);
     mailAccounts = [for (final e in mailAccounts) if (e != email) e];
     mailErrors.remove(email);
     _mailJobs = [for (final j in _mailJobs) if (j['account'] != email) j];
@@ -237,13 +252,8 @@ class Store extends ChangeNotifier {
     notifyListeners();
     for (final email in [...mailAccounts]) {
       try {
-        final pass = await MailVault.read(email);
-        if (pass == null) throw const MailError('Remove this account and add it again.');
-        final r = await readMailbox(email, pass);
-        if (!mailAccounts.contains(email)) continue; // removed meanwhile
-        _mailJobs = {for (final j in _mailJobs) '${j['account']} ${j['apply_url']}': j, for (final j in r.jobs) '$email ${j['apply_url']}': j}.values.toList();
-        mailReplies = [for (final x in mailReplies) if (x['account'] != email) x, ...r.replies]..sort((a, b) => '${b['date']}'.compareTo('${a['date']}'));
-        mailErrors.remove(email);
+        final r = await readMailbox(email);
+        if (mailAccounts.contains(email)) _takeMail(email, r); // it may have been removed meanwhile
       } catch (e) {
         mailErrors[email] = e is MailError ? e.message : 'Couldn’t read this mailbox: $e';
       }
@@ -293,6 +303,20 @@ class Store extends ChangeNotifier {
   set claudeChat(String v) => _pref(() => _p.setString('jr.claudeChat', v));
   String get resumeText => _p.getString('jr.resume') ?? '';
   set resumeText(String v) => _pref(() => _p.setString('jr.resume', v));
+
+  /// Your application style, resumes and wording. Imported from a file and kept on this device.
+  Kit? kit;
+  void setKit(Json? j) {
+    kit = j == null ? null : Kit(j);
+    j == null ? _p.remove('jr.kit') : _set('kit', j);
+    if (j != null) {
+      for (final e in (j['profile'] as Map? ?? const {}).entries) {
+        if (pf('${e.key}').isEmpty) profile['${e.key}'] = '${e.value}';
+      }
+      _set('profile', profile);
+    }
+    notifyListeners();
+  }
 
   /// Job descriptions read in this session.
   final Map<String, String> descriptions = {};

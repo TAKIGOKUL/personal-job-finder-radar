@@ -52,9 +52,12 @@ class _ShellState extends State<Shell> {
   int _page = 0;
   late String _tab = widget.store.orderedTabs.first.id;
 
+  late final AppLifecycleListener _life = AppLifecycleListener(onResume: () => unawaited(widget.updater.resumed()));
+
   @override
   void initState() {
     super.initState();
+    _life;
     tappedAlert.addListener(_openAlert);
     widget.store.addListener(_openAlert); // the list may still be loading when an alert starts the app
     WidgetsBinding.instance.addPostFrameCallback((_) => _openAlert());
@@ -62,6 +65,7 @@ class _ShellState extends State<Shell> {
 
   @override
   void dispose() {
+    _life.dispose();
     tappedAlert.removeListener(_openAlert);
     widget.store.removeListener(_openAlert);
     super.dispose();

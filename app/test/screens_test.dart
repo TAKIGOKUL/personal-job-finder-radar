@@ -11,7 +11,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:job_radar/jobs_page.dart';
 import 'package:job_radar/mail_page.dart';
+import 'package:job_radar/kit_page.dart';
 import 'package:job_radar/main.dart';
+import 'package:job_radar/me_page.dart';
 import 'package:job_radar/rules.dart';
 import 'package:job_radar/store.dart';
 import 'package:job_radar/theme.dart';
@@ -55,6 +57,7 @@ void main() {
       s.cities = ['kochi', 'tvm', 'chennai'];
       s.mailAccounts = ['someone@example.com'];
       s.mailReplies = [{'subject': 'Interview invitation', 'from': 'Example Labs', 'date': '2026-12-20T10:00:00Z', 'id': 'x', 'account': 'someone@example.com'}];
+      s.setKit({'kind': 'job-radar-kit', 'name': 'Asha R', 'subject': 'Application for {role} - {name}', 'email': 'Dear {company} Hiring Team,\n\nI am applying for {role}.', 'letter': 'Dear Hiring Team,', 'resumes': [{'name': 'Mobile', 'text': '# Asha R'}]});
       final u = Updater()
         ..version = '1.0.1'
         ..build = 1
@@ -82,7 +85,7 @@ void main() {
       await t.tap(find.byTooltip('Settings'));
       await snap('settings');
 
-      for (final (page, name) in [(TailorPage(store: s, job: kochi[4], description: 'Build Flutter apps with Dart and SQL. ' * 12) as Widget, 'tailor'), (CompaniesPage(store: s) as Widget, 'companies'), (MailPage(store: s) as Widget, 'mail')]) {
+      for (final (page, name) in [(TailorPage(store: s, job: kochi[4], description: 'Build Flutter apps with Dart and SQL. ' * 12) as Widget, 'tailor'), (CompaniesPage(store: s) as Widget, 'companies'), (MailPage(store: s) as Widget, 'mail'), (KitPage(store: s) as Widget, 'kit'), (DraftPage(store: s, job: kochi[4], description: 'Flutter. Send to careers@example.in') as Widget, 'draft')]) {
         await t.pumpWidget(RepaintBoundary(key: key, child: MaterialApp(key: ValueKey(name), debugShowCheckedModeBanner: false, theme: appTheme(), home: page)));
         await snap(name);
       }
@@ -91,4 +94,29 @@ void main() {
       await t.pump(const Duration(seconds: 1));
     });
   }
+
+  testWidgets('city order is locked until Edit order is tapped', (t) async {
+    SharedPreferences.setMockInitialValues({'jr.cities': ['kochi', 'tvm', 'chennai']});
+    final s = Store();
+    await t.runAsync(s.init);
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: ListenableBuilder(listenable: s, builder: (_, _) => CityOrder(store: s))))));
+    expect(find.byIcon(Icons.drag_handle_rounded), findsNothing);
+    await t.tap(find.text('Edit order'));
+    await t.pumpAndSettle();
+    // Dragging a row by its name, as when scrolling, changes nothing.
+    await t.drag(find.text('Kochi'), const Offset(0, 150));
+    await t.pumpAndSettle();
+    expect(s.cities, ['kochi', 'tvm', 'chennai']);
+    final g = await t.startGesture(t.getCenter(find.byIcon(Icons.drag_handle_rounded).first));
+    for (var i = 0; i < 10; i++) {
+      await g.moveBy(const Offset(0, 9));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await g.up();
+    await t.pumpAndSettle();
+    expect(s.cities.first, isNot('kochi'));
+    await t.tap(find.text('Done'));
+    await t.pumpAndSettle(const Duration(seconds: 4));
+    expect(find.byIcon(Icons.drag_handle_rounded), findsNothing);
+  });
 }

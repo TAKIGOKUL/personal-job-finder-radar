@@ -1,16 +1,17 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
-import 'package:enough_mail/enough_mail.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:enough_mail/enough_mail.dart' show MimeMessage;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
 
 import 'mail_parse.dart';
 
-const appPasswordUrl = 'https://myaccount.google.com/apppasswords';
 const _days = 14, _max = 60;
 // Same senders as the scraper's Gmail search, plus answers to applications.
-const _query = 'newer_than:${_days}d {from:indeed.com from:linkedin.com from:naukri.com from:wellfound.com from:internshala.com from:unstop.news from:instahyre.com '
+const _query = 'in:inbox newer_than:${_days}d {from:indeed.com from:linkedin.com from:naukri.com from:wellfound.com from:internshala.com from:unstop.news from:instahyre.com '
     'from:foundit.in from:glassdoor.com subject:hiring subject:walk-in subject:interview subject:shortlisted subject:assessment subject:application}';
 
 /// What one mailbox gave. [jobs] and [replies] are plain maps, so they can be stored.
@@ -23,64 +24,98 @@ class MailError implements Exception {
   String toString() => message;
 }
 
-/// App passwords, encrypted by Android's keystore. They never leave the device except to sign in to Gmail.
-class MailVault {
-  static const _s = FlutterSecureStorage();
-  static Future<void> save(String email, String password) => _s.write(key: 'mail.$email', value: password);
-  static Future<String?> read(String email) => _s.read(key: 'mail.$email');
-  static Future<void> remove(String email) => _s.delete(key: 'mail.$email');
+/// Google's own account picker and permission screen. The app never sees a password and stores no token.
+class GoogleMail {
+  static const _ch = MethodChannel('job_radar/install');
+
+  /// The chosen account's address, or null when the picker was closed.
+  static Future<String?> pick() => _ch.invokeMethod<String>('pickAccount');
+
+  /// A short-lived, read-only token. With [ask] Google may show its permission screen; without it the call stays silent.
+  static Future<String> token(String email, {bool ask = false, String? expired}) async {
+    try {
+      final t = await _ch.invokeMethod<String>('gmailToken', {'email': email, 'ask': ask, 'expired': expired});
+      if (t != null) return t;
+      throw MailError(ask ? 'Permission wasn’t given, so this account wasn’t added.' : 'Google needs your permission again. Tap Reconnect.');
+    } on PlatformException catch (e) {
+      final m = '${e.message}';
+      if (RegExp(r'^10:|\b10: |DEVELOPER_ERROR|UNREGISTERED|not registered', caseSensitive: false).hasMatch(m)) {
+        throw const MailError('Google doesn’t know this app yet. It needs an Android client in your Google Cloud project. The app’s README has the steps.');
+      }
+      if (m.startsWith('7:')) throw const MailError('Couldn’t reach Google. Check your connection.');
+      throw MailError('Google sign-in didn’t work: $m');
+    }
+  }
 }
 
-/// Signs in to Gmail over an encrypted connection, opens the inbox read-only and reads recent job mail.
-/// With [verifyOnly] it stops after signing in.
-Future<MailResult> readMailbox(String email, String password, {bool verifyOnly = false}) => Isolate.run(() => _read(email, password, verifyOnly));
+Future<Map<String, dynamic>> _get(http.Client c, String token, String path) async {
+  final r = await c.get(Uri.parse('https://gmail.googleapis.com/gmail/v1/users/me/$path'), headers: {'Authorization': 'Bearer $token'}).timeout(const Duration(seconds: 30));
+  if (r.statusCode == 200) return jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
+  if (r.statusCode == 401) throw const _Expired();
+  if (r.statusCode == 403 && r.body.contains('SERVICE_DISABLED')) throw const MailError('The Gmail API is off in your Google Cloud project. Turn it on, wait a minute and try again.');
+  if (r.statusCode == 403) throw const MailError('Google didn’t allow reading this mailbox. Remove the account, add it again and tick the Gmail permission.');
+  throw MailError('Gmail answered with an error (${r.statusCode}). Try again later.');
+}
 
-Future<MailResult> _read(String email, String password, bool verifyOnly) async {
-  final c = ImapClient(isLogEnabled: false);
+class _Expired implements Exception {
+  const _Expired();
+}
+
+/// Reads recent job mail. The permission is read-only, so nothing can be sent, changed or deleted.
+Future<MailResult> readMailbox(String email, {bool ask = false}) async {
+  var token = await GoogleMail.token(email, ask: ask);
   try {
-    await c.connectToServer('imap.gmail.com', 993, isSecure: true).timeout(const Duration(seconds: 20));
     try {
-      await c.login(email, password).timeout(const Duration(seconds: 20));
-    } on ImapException {
-      throw const MailError('Gmail didn’t accept this address and app password. Check both, and that 2-Step Verification is on.');
+      return await _read(email, token);
+    } on _Expired {
+      token = await GoogleMail.token(email, ask: ask, expired: token);
+      return await _read(email, token);
     }
-    // EXAMINE is read-only: nothing is marked as read, moved or deleted.
-    final box = await c.examineMailbox(Mailbox(encodedName: 'INBOX', encodedPath: 'INBOX', flags: const [], pathSeparator: '/'));
-    const empty = (jobs: <Map<String, dynamic>>[], replies: <Map<String, dynamic>>[], read: 0);
-    if (verifyOnly || box.messagesExists == 0) return empty;
-    final found = await c.searchMessages(searchCriteria: 'X-GM-RAW "$_query"', responseTimeout: const Duration(seconds: 30));
-    final ids = found.matchingSequence?.toList() ?? const <int>[];
-    if (ids.isEmpty) return empty;
-    final jobs = <String, Map<String, dynamic>>{}, replies = <Map<String, dynamic>>[];
-    final last = ids.length > _max ? ids.sublist(ids.length - _max) : ids;
-    for (var i = 0; i < last.length; i += 10) {
-      final part = MessageSequence.fromIds(last.sublist(i, i + 10 > last.length ? last.length : i + 10));
-      final got = await c.fetchMessages(part, 'BODY.PEEK[]', responseTimeout: const Duration(seconds: 60));
-      for (final m in got.messages) {
-        final date = m.decodeDate() ?? DateTime.now(), subject = m.decodeSubject() ?? '';
-        final mail = jobsInEmail(m.decodeTextPlainPart() ?? '', date);
-        for (final j in mail) {
-          jobs['${j['apply_url']}'] = {...j, 'account': email};
-        }
-        if (mail.isEmpty && isReply(subject)) {
-          final f = m.from?.firstOrNull;
-          replies.add({
-            'account': email, 'subject': subject, 'from': (f?.personalName?.isNotEmpty ?? false) ? f!.personalName : m.fromEmail ?? '',
-            'date': date.toUtc().toIso8601String(), 'id': (m.getHeaderValue('message-id') ?? '').replaceAll(RegExp('[<>]'), ''),
-          });
-        }
-      }
-    }
-    return (jobs: jobs.values.toList(), replies: replies.reversed.toList(), read: last.length);
-  } on MailError {
-    rethrow;
+  } on _Expired {
+    throw const MailError('Google needs your permission again. Tap Reconnect.');
   } on TimeoutException {
     throw const MailError('Gmail took too long to answer. Try again.');
   } on SocketException {
     throw const MailError('Couldn’t reach Gmail. Check your connection.');
-  } on ImapException catch (e) {
-    throw MailError('Gmail reported a problem: ${e.message}');
-  } finally {
-    unawaited(c.disconnect().catchError((_) {}));
+  } on http.ClientException {
+    throw const MailError('Couldn’t reach Gmail. Check your connection.');
   }
+}
+
+Future<MailResult> _read(String email, String token) async {
+  final c = http.Client();
+  try {
+    final list = await _get(c, token, 'messages?maxResults=$_max&q=${Uri.encodeQueryComponent(_query)}');
+    final ids = [for (final m in (list['messages'] as List?) ?? const []) '${(m as Map)['id']}'];
+    final raw = <String>[];
+    for (var i = 0; i < ids.length; i += 6) {
+      raw.addAll(await Future.wait([for (final id in ids.skip(i).take(6)) _get(c, token, 'messages/$id?format=raw').then((m) => '${m['raw']}')]));
+    }
+    return await compute(_parse, (email, raw));
+  } finally {
+    c.close();
+  }
+}
+
+MailResult _parse((String, List<String>) input) => readMessages(input.$1, input.$2);
+
+/// [raw] holds whole messages, base64url as Gmail sends them, newest first.
+MailResult readMessages(String email, List<String> raw) {
+  final jobs = <String, Map<String, dynamic>>{}, replies = <Map<String, dynamic>>[];
+  for (final r in raw) {
+    final m = MimeMessage.parseFromData(base64Url.decode(base64Url.normalize(r)));
+    final date = m.decodeDate() ?? DateTime.now(), subject = m.decodeSubject() ?? '';
+    final mail = jobsInEmail(m.decodeTextPlainPart() ?? '', date);
+    for (final j in mail) {
+      jobs.putIfAbsent('${j['apply_url']}', () => {...j, 'account': email});
+    }
+    if (mail.isEmpty && isReply(subject)) {
+      final f = m.from?.firstOrNull;
+      replies.add({
+        'account': email, 'subject': subject, 'from': (f?.personalName?.isNotEmpty ?? false) ? f!.personalName : m.fromEmail ?? '',
+        'date': date.toUtc().toIso8601String(), 'id': (m.getHeaderValue('message-id') ?? '').replaceAll(RegExp('[<>]'), ''),
+      });
+    }
+  }
+  return (jobs: jobs.values.toList(), replies: replies, read: raw.length);
 }

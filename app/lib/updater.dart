@@ -55,6 +55,18 @@ class Updater extends ChangeNotifier {
 
   Future<File> _file(Release r) async => File('${(await getTemporaryDirectory()).path}/updates/job-radar-${r.build}.apk');
 
+  DateTime? _checked;
+  bool _askedPermission = false;
+
+  /// Back in the app: carries on after the install permission, or looks for a newer version now and then.
+  Future<void> resumed() async {
+    if (_askedPermission) {
+      _askedPermission = false;
+      return install(asked: true);
+    }
+    if (_checked != null && DateTime.now().difference(_checked!).inMinutes >= 30) await check();
+  }
+
   Future<void> check() async {
     if (state == UpdateState.checking || state == UpdateState.downloading) return;
     final info = await PackageInfo.fromPlatform();
@@ -65,6 +77,7 @@ class Updater extends ChangeNotifier {
     try {
       final r = await http.get(Uri.parse(_releases), headers: {'Accept': 'application/vnd.github+json'}).timeout(const Duration(seconds: 20));
       if (r.statusCode != 200) throw Exception('GitHub answered ${r.statusCode}');
+      _checked = DateTime.now();
       release = Release.newest(jsonDecode(r.body) as List);
       if (release == null || release!.build <= build) {
         await _clean(null);
@@ -91,7 +104,14 @@ class Updater extends ChangeNotifier {
     }
   }
 
+  /// Downloads the newest version, then opens the installer.
   Future<void> download() async {
+    // The offer may be old by now, so look again first.
+    if (_checked == null || DateTime.now().difference(_checked!).inMinutes >= 5) {
+      await check();
+      if (state == UpdateState.ready) return install();
+      if (state != UpdateState.available) return;
+    }
     final r = release;
     if (r == null || state == UpdateState.downloading) return;
     progress = 0;
@@ -128,10 +148,13 @@ class Updater extends ChangeNotifier {
   }
 
   /// Opens Android's installer. Android accepts the update only if it is signed with this app's key.
-  Future<void> install() async {
+  Future<void> install({bool asked = false}) async {
     try {
-      final ok = await _ch.invokeMethod<bool>('install', {'path': (await _file(release!)).path});
-      if (ok == false) _to(UpdateState.ready, 'Allow “Install unknown apps” for Job Radar, then tap Install again.');
+      final ok = await _ch.invokeMethod<bool>('install', {'path': (await _file(release!)).path, 'quiet': asked});
+      if (ok == false) {
+        _askedPermission = !asked;
+        _to(UpdateState.ready, 'Allow installs from Job Radar in Android’s settings, then come back here.');
+      }
     } on PlatformException catch (e) {
       _to(UpdateState.ready, 'Couldn’t open the installer: ${e.message}');
     }

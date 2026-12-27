@@ -1,8 +1,12 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:job_radar/alerts.dart';
 import 'package:job_radar/job_text.dart';
+import 'package:job_radar/kit.dart';
+import 'package:job_radar/kit_pdf.dart';
+import 'package:job_radar/mail.dart';
 import 'package:job_radar/mail_parse.dart';
 import 'package:job_radar/referrals.dart';
 import 'package:job_radar/rules.dart';
@@ -61,6 +65,7 @@ Map<String, dynamic> rel(String tag, int size, {String state = 'uploaded'}) => {
     };
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test('referral posts read as on the website', () {
     final r = parseReferrals(paste, '2026-12-03');
     expect(r, hasLength(3));
@@ -247,6 +252,52 @@ View job: https://www.linkedin.com/comm/jobs/view/4312345678/?trackingId=PERSONA
     expect(p.any((a) => a.title.startsWith('Pune')), isFalse);
     expect(p.skip(5).every((a) => a.title.startsWith('Old')), isTrue);
     expect([planAlerts(jobs, ['kochi'], 0, at8), planAlerts([], ['kochi'], 5, at8)], [isEmpty, isEmpty]);
+  });
+
+  test('whole messages from Gmail: jobs, answers and encodings', () {
+    String raw(String subject, String body) => base64Url.encode(utf8.encode('From: Example Labs <hr@example.com>\r\nSubject: $subject\r\nDate: Sun, 27 Dec 2026 10:00:00 +0530\r\nMessage-ID: <a1@example.com>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n$body')).replaceAll('=', '');
+    final r = readMessages('me@example.com', [
+      raw('Job alert', 'Junior Developer\r\nSample Labs - Kochi, Kerala\r\n=E2=82=B930,000 a month\r\nhttps://in.indeed.com/rc/clk/dl?jk=3D8a0e019effa1bed1&x=3D1\r\n'),
+      raw('Interview invitation', 'Hello'),
+      raw('Big sale', 'Hello'),
+    ]);
+    expect([r.jobs.single['title'], r.jobs.single['salary_min_monthly_inr'], r.jobs.single['account']], ['Junior Developer', 30000, 'me@example.com']);
+    expect([r.replies.single['subject'], r.replies.single['from'], r.replies.single['id']], ['Interview invitation', 'Example Labs', 'a1@example.com']);
+  });
+
+  Map<String, dynamic> kit() => {
+        'kind': 'job-radar-kit', 'name': 'Asha R', 'subject': 'Application for {role} - {name}',
+        'email': 'Dear {company} Hiring Team,\n\nI want to be {a role}. {focus}\n\n{highlights}\n\n{name}',
+        'letter': 'Dear Hiring Team,\n\n{highlight1}\n\nSincerely,\n{name}',
+        'focus': [{'tags': ['ai'], 'text': 'I build AI.'}, {'tags': ['flutter', 'android'], 'text': 'I build apps.'}],
+        'highlights': [{'title': 'Shop', 'text': 'Built a shop.', 'tags': ['react']}, {'title': 'Maps', 'text': 'Built maps.', 'tags': ['flutter']}],
+        'resumes': [
+          {'name': 'Web', 'tags': ['react'], 'text': '# Asha R\nweb'},
+          {'name': 'Mobile', 'tags': ['flutter', 'android'], 'text': '# Asha R\nKochi | asha@example.com\n\n## Summary\nSeeking {a role} role.\n\n## Work\n### **Dev**, *Example* >> 2024 – Present\n- Built ₹ apps\n**Skills:** Dart'},
+        ],
+      };
+
+  test('kit writes for the job, and reads Claude’s reply', () async {
+    final k = Kit(Kit.check(kit())), j = job('Android Developer (0-1 yrs) - Kochi', {'company': 'Example Ltd'});
+    final d = k.write(j, 'Needs Flutter');
+    expect([d.subject, d.resumeName], ['Application for Android Developer - Asha R', 'Mobile']);
+    expect(d.email, allOf(contains('Dear Example Ltd Hiring Team'), contains('an Android Developer. I build apps.'), contains('- Maps: Built maps.\n- Shop')));
+    expect(d.resume, contains('Seeking an Android Developer role.'));
+    expect('${d.email}${d.letter}${d.resume}', isNot(contains('{')));
+    expect(kitFileName(k, 'Android Developer', 'Resume'), 'Asha_R_Android_Developer_Resume.pdf');
+    final r = readReply('You lack Kotlin.\n\n=== EMAIL ===\nNew mail\n**=== RESUME ===**\n```\n# Asha R\n```\n=== END ===\nbye', d)!;
+    expect([r.subject, r.email, r.letter, r.resume], [d.subject, 'New mail', d.letter, '# Asha R']);
+    expect(readReply('no markers', d), isNull);
+    expect(() => Kit.check({'a': 1}), throwsFormatException);
+    expect(() => Kit.check({...kit(), 'resumes': 'x'}), throwsA(anything));
+    final pdf = await resumePdf(d.resume);
+    expect([pdf.pages, latin1.decode(pdf.bytes.sublist(0, 5))], [1, '%PDF-']);
+  });
+
+  test('address to apply to, and clean role names', () {
+    expect(applyEmail('Ask support@example.org or careers@sample.in. No-reply: noreply@x.com'), 'careers@sample.in');
+    expect(applyEmail('nothing here'), '');
+    expect([cleanRole('React Developer | Remote'), cleanRole('Full-Stack Engineer'), cleanRole('SDE [2026 batch]'), cleanRole('Associate - System Engineer')], ['React Developer', 'Full-Stack Engineer', 'SDE', 'System Engineer']);
   });
 
   test('updater picks the highest build with a finished APK', () {

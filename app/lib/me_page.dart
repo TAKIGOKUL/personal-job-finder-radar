@@ -7,6 +7,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'alerts.dart';
 import 'apply.dart';
+import 'job_card.dart';
+import 'kit_page.dart';
 import 'mail_page.dart';
 import 'rules.dart';
 import 'store.dart';
@@ -65,6 +67,19 @@ class MePage extends StatelessWidget {
           ]),
         ),
       ],
+      gap('Application style'),
+      Panel(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(store.kit == null ? 'Import your style file' : plural(store.kit!.resumes.length, 'resume'), style: context.t.titleMedium),
+          const SizedBox(height: 4),
+          Text(store.kit == null ? 'The app then writes the email, cover letter and resume for each job.' : store.kit!.resumes.map((r) => r['name']).join(', '), style: context.t.bodySmall),
+          const SizedBox(height: 14),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            if (store.kit != null) FilledButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => KitPage(store: store))), child: const Text('Edit')),
+            OutlinedButton(onPressed: () => importKit(context, store), child: Text(store.kit == null ? 'Import' : 'Replace')),
+          ]),
+        ]),
+      ),
       gap('Cover note'),
       TextFormField(initialValue: store.note, onChanged: (v) => store.note = v, minLines: 6, maxLines: 14),
       Padding(padding: const EdgeInsets.fromLTRB(4, 8, 4, 0), child: Text('{role} and {company} change with each job. {name}, {phone} and {skills} come from above.', style: context.t.bodySmall)),
@@ -101,7 +116,7 @@ class SettingsPage extends StatelessWidget {
         ),
       ],
       gap('City priority'),
-      Text('Jobs in these cities come first everywhere, in this order. Drag to reorder.', style: context.t.bodySmall),
+      Text('Jobs in these cities come first everywhere, in this order.', style: context.t.bodySmall),
       const SizedBox(height: 10),
       CityOrder(store: store),
       if (canFill) ...[
@@ -164,12 +179,30 @@ class SettingsPage extends StatelessWidget {
   }
 }
 
-class CityOrder extends StatelessWidget {
+/// Locked until "Edit order" is tapped, and only the handle drags, so scrolling never changes the order.
+class CityOrder extends StatefulWidget {
   const CityOrder({super.key, required this.store});
   final Store store;
   @override
+  State<CityOrder> createState() => _CityOrderState();
+}
+
+class _CityOrderState extends State<CityOrder> {
+  bool _edit = false;
+
+  @override
   Widget build(BuildContext context) {
-    final on = store.cities;
+    final store = widget.store, on = store.cities;
+    if (!_edit) {
+      return Panel(
+        padding: const EdgeInsets.fromLTRB(20, 14, 12, 14),
+        child: Row(children: [
+          Expanded(child: Text(on.isEmpty ? 'No city first' : [for (final (i, c) in on.indexed) '${i + 1}.\u00A0${cityLabel(c).replaceAll(' ', '\u00A0')}'].join('   '), style: context.t.titleMedium)),
+          const SizedBox(width: 8),
+          TextButton(onPressed: () => setState(() => _edit = true), child: const Text('Edit order')),
+        ]),
+      );
+    }
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       ReorderableListView(
         shrinkWrap: true,
@@ -185,17 +218,14 @@ class CityOrder extends StatelessWidget {
             Padding(
               key: ValueKey(c),
               padding: const EdgeInsets.only(bottom: 8),
-              child: ReorderableDragStartListener(
-                index: i,
-                child: Panel(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 8, 4),
-                  child: Row(children: [
-                    SizedBox(width: 28, child: Text('${i + 1}', style: context.t.titleMedium?.copyWith(color: C.accent))),
-                    Expanded(child: Text(cityLabel(c), style: context.t.titleMedium)),
-                    const Icon(Icons.drag_handle_rounded, color: C.dim),
-                    IconButton(tooltip: 'Remove ${cityLabel(c)}', onPressed: () => store.cities = [for (final x in on) if (x != c) x], icon: const Icon(Icons.close_rounded, color: C.dim)),
-                  ]),
-                ),
+              child: Panel(
+                padding: const EdgeInsets.fromLTRB(20, 4, 8, 4),
+                child: Row(children: [
+                  SizedBox(width: 28, child: Text('${i + 1}', style: context.t.titleMedium?.copyWith(color: C.accent))),
+                  Expanded(child: Text(cityLabel(c), style: context.t.titleMedium)),
+                  IconButton(tooltip: 'Remove ${cityLabel(c)}', onPressed: () => store.cities = [for (final x in on) if (x != c) x], icon: const Icon(Icons.close_rounded, color: C.dim)),
+                  ReorderableDragStartListener(index: i, child: const SizedBox.square(dimension: 48, child: Icon(Icons.drag_handle_rounded, color: C.dim))),
+                ]),
               ),
             ),
         ],
@@ -204,6 +234,8 @@ class CityOrder extends StatelessWidget {
         for (final c in cityChoices)
           if (!on.contains(c.id)) ActionChip(avatar: const Icon(Icons.add_rounded, size: 18, color: C.accent), label: Text(c.label), onPressed: () => store.cities = [...on, c.id]),
       ]),
+      const SizedBox(height: 12),
+      FilledButton(onPressed: () => setState(() => _edit = false), child: const Text('Done')),
     ]);
   }
 }

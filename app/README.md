@@ -4,7 +4,12 @@ Flutter app for Android and the web. It reads the same `docs/data/jobs.json` as 
 
 - `lib/site_rules.g.dart` is generated from `docs/app.js`: `node tool/site_logic.js rules > lib/site_rules.g.dart`. `test/parity_test.dart` fails if the app and website disagree.
 - `lib/scraper_rules.g.dart` is generated from `scraper/radar.py`: `python3 tool/scraper_rules.py > lib/scraper_rules.g.dart`. Email jobs use these rules.
-- `lib/mail.dart` reads extra Gmail accounts over IMAP with a Google app password: Android only, read-only, on the device. Passwords are kept in Android's encrypted storage.
+- `lib/mail.dart` reads extra Gmail accounts with Google's own sign-in: Android only, read-only, on the device. It needs this one-time setup in Google Cloud:
+  1. Turn on the Gmail API.
+  2. In Google Auth Platform > Data access, add the scope `https://www.googleapis.com/auth/gmail.readonly`.
+  3. In Audience, add each Gmail address as a test user. In testing mode Google asks again every 7 days; publishing the app stops that, and Google then shows an "unverified app" warning.
+  4. In Clients, create an Android client: package `com.takigokul.job_radar`, SHA-1 `6A:F4:19:B1:34:53:24:B9:41:93:D9:FA:65:16:B9:3B:60:66:E9:4F`.
+- `lib/kit.dart` writes the email, cover letter and resume from a private kit file that you import under Me. Never commit a kit.
 - `lib/alerts.dart` plans the daily job alerts and refreshes jobs in the background.
 - Google sign-in needs `jobradar://login-callback` in Supabase under Authentication > URL Configuration > Redirect URLs. Without it, sign-in ends on the website.
 - `lib/theme.dart` holds every colour and shape.

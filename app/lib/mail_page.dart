@@ -14,6 +14,17 @@ class MailPage extends StatelessWidget {
   const MailPage({super.key, required this.store});
   final Store store;
 
+  Future<void> _add(BuildContext context, [String? known]) async {
+    try {
+      final email = known ?? await GoogleMail.pick();
+      if (email == null) return;
+      final n = await store.addMail(email);
+      if (context.mounted) toast(context, 'Connected $email. ${plural(n, 'job')} found.');
+    } catch (e) {
+      if (context.mounted) toast(context, e is MailError ? e.message : 'Couldn’t add this account: $e');
+    }
+  }
+
   Future<void> _remove(BuildContext context, String email) async {
     final ok = await showDialog<bool>(
         context: context,
@@ -33,7 +44,7 @@ class MailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(backgroundColor: C.bg, title: Text('Job mail', style: context.t.titleLarge)),
       body: Page640(children: [
-        Text('Jobs from your alert emails join the lists in this app, and answers to your applications show below. Mail is read on this phone only and is never changed.', style: context.t.bodySmall),
+        Text('Jobs from your alert emails join the lists in this app, and answers to your applications show below. You sign in with Google and allow read-only access. Mail is read on this phone only and is never changed.', style: context.t.bodySmall),
         const SizedBox(height: 16),
         for (final e in store.mailAccounts)
           Padding(
@@ -47,13 +58,14 @@ class MailPage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(store.mailErrors[e] ?? '${plural(store.mailJobCount(e), 'job')} found', style: context.t.bodySmall?.copyWith(color: store.mailErrors[e] == null ? null : C.coral)),
                 ])),
+                if (store.mailErrors[e] != null) TextButton(onPressed: store.mailBusy ? null : () => _add(context, e), child: const Text('Reconnect')),
                 IconButton(tooltip: 'Remove $e', onPressed: () => _remove(context, e), icon: const Icon(Icons.close_rounded, color: C.dim)),
               ]),
             ),
           ),
         const SizedBox(height: 6),
         Wrap(spacing: 8, runSpacing: 8, children: [
-          FilledButton(onPressed: () => showModalBottomSheet<void>(context: context, isScrollControlled: true, builder: (_) => _AddMail(store: store)), child: const Text('Add Gmail account')),
+          FilledButton(onPressed: store.mailBusy ? null : () => _add(context), child: const Text('Add Gmail account')),
           if (store.mailAccounts.isNotEmpty) OutlinedButton(onPressed: store.mailBusy ? null : store.checkMail, child: Text(store.mailBusy ? 'Checking…' : 'Check now')),
         ]),
         if (store.mailAccounts.isNotEmpty) ...[
@@ -76,68 +88,4 @@ class MailPage extends StatelessWidget {
       ]),
     );
   }
-}
-
-class _AddMail extends StatefulWidget {
-  const _AddMail({required this.store});
-  final Store store;
-  @override
-  State<_AddMail> createState() => _AddMailState();
-}
-
-class _AddMailState extends State<_AddMail> {
-  final _email = TextEditingController(), _pass = TextEditingController();
-  bool _busy = false;
-  String? _error;
-
-  @override
-  void dispose() {
-    _email.dispose();
-    _pass.dispose();
-    super.dispose();
-  }
-
-  Future<void> _add() async {
-    final email = _email.text.trim().toLowerCase(), pass = _pass.text.replaceAll(RegExp(r'\s'), '');
-    if (!RegExp(r'^[^@\s"\\]+@[^@\s"\\]+\.[^@\s"\\]+$').hasMatch(email)) return setState(() => _error = 'Enter the full email address.');
-    if (!RegExp(r'^[a-zA-Z]{16}$').hasMatch(pass)) return setState(() => _error = 'An app password is 16 letters. Your normal Google password won’t work here.');
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await readMailbox(email, pass, verifyOnly: true);
-      await widget.store.addMail(email, pass);
-      if (!mounted) return;
-      Navigator.pop(context);
-      toast(context, 'Verified $email. Reading its job mail now.');
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _error = e is MailError ? e.message : 'Couldn’t add this account: $e';
-        });
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('Add Gmail account', style: context.t.headlineSmall),
-            const SizedBox(height: 8),
-            Text('Google needs an app password for this: a 16-letter code you create once per account. 2-Step Verification must be on. You can cancel the code in your Google account at any time.', style: context.t.bodySmall),
-            Align(alignment: Alignment.centerLeft, child: TextButton(onPressed: () => launchUrl(Uri.parse(appPasswordUrl), mode: LaunchMode.externalApplication), child: const Text('Create an app password'))),
-            const SizedBox(height: 8),
-            TextField(controller: _email, enabled: !_busy, keyboardType: TextInputType.emailAddress, autocorrect: false, decoration: const InputDecoration(fillColor: C.raised, labelText: 'Gmail address')),
-            const SizedBox(height: 10),
-            TextField(controller: _pass, enabled: !_busy, obscureText: true, autocorrect: false, enableSuggestions: false, decoration: const InputDecoration(fillColor: C.raised, labelText: 'App password')),
-            if (_error != null) Padding(padding: const EdgeInsets.only(top: 10), child: Text(_error!, style: context.t.bodySmall?.copyWith(color: C.coral))),
-            const SizedBox(height: 16),
-            FilledButton(onPressed: _busy ? null : _add, child: Text(_busy ? 'Verifying…' : 'Verify and add')),
-          ]),
-        ),
-      );
 }

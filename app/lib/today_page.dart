@@ -58,34 +58,30 @@ class TodayPage extends StatelessWidget {
           const SizedBox(height: 10),
         ],
         Panel(
-          padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
-          child: Column(children: [
-            Semantics(
-              label: '$done of $goal applications sent today',
-              excludeSemantics: true,
-              child: SizedBox(
-                height: 220,
-                width: 220,
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: math.min(1, done / goal)),
-                  duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 700),
-                  curve: Curves.easeOutCubic,
-                  builder: (_, v, child) => CustomPaint(painter: _Ring(v), child: child),
-                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text('$done', style: context.t.displayLarge),
-                    const SizedBox(height: 4),
-                    Text(done >= goal ? 'Goal reached' : 'of $goal applied', style: context.t.bodySmall),
-                  ]),
-                ),
+          padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+          child: Row(children: [
+            Expanded(
+              child: Semantics(
+                label: '$done of $goal applications sent today',
+                excludeSemantics: true,
+                child: Row(children: [
+                  SizedBox.square(
+                    dimension: 48,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: math.min(1, done / goal)),
+                      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 700),
+                      curve: Curves.easeOutCubic,
+                      builder: (_, v, child) => CustomPaint(painter: _Ring(v), child: child),
+                      child: Center(child: Text('$done', style: context.t.titleMedium)),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(done >= goal ? 'Goal reached' : 'of $goal applied', style: context.t.bodySmall)),
+                ]),
               ),
             ),
-            const SizedBox(height: 20),
-            _Week(week, goal),
-            const SizedBox(height: 20),
-            SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                    onPressed: () => queue.isEmpty ? openCity() : applyQueue(context, store), child: Text(queue.isEmpty ? 'Find $city roles' : 'Apply to ${plural(queue.length, 'queued role')}'))),
+            const SizedBox(width: 8),
+            FilledButton(onPressed: () => queue.isEmpty ? openCity() : applyQueue(context, store), child: Text(queue.isEmpty ? 'Find $city roles' : 'Apply to ${queue.length} queued')),
           ]),
         ),
         const SizedBox(height: 10),
@@ -150,7 +146,7 @@ class _Ring extends CustomPainter {
   final double v;
   @override
   void paint(Canvas canvas, Size size) {
-    const w = 16.0, start = math.pi * .75, sweep = math.pi * 1.5;
+    const w = 5.0, start = -math.pi / 2, sweep = math.pi * 2;
     final r = (Offset.zero & size).deflate(w / 2);
     final p = Paint()
       ..style = PaintingStyle.stroke
@@ -162,35 +158,6 @@ class _Ring extends CustomPainter {
 
   @override
   bool shouldRepaint(_Ring old) => old.v != v;
-}
-
-class _Week extends StatelessWidget {
-  const _Week(this.week, this.goal);
-  final List<int> week;
-  final int goal;
-  @override
-  Widget build(BuildContext context) {
-    final top = math.max(goal, week.reduce(math.max)), now = DateTime.now();
-    return Row(children: [
-      for (final (i, n) in week.indexed)
-        Expanded(
-          child: Semantics(
-            label: '${plural(n, 'application')}, ${6 - i} days ago',
-            excludeSemantics: true,
-            child: Column(children: [
-              SizedBox(
-                height: 44,
-                child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Container(width: 10, height: math.max(10, 44 * n / top), decoration: BoxDecoration(color: n == 0 ? C.raised : n >= goal ? C.mint : C.accent, borderRadius: BorderRadius.circular(5)))),
-              ),
-              const SizedBox(height: 6),
-              Text(const ['M', 'T', 'W', 'T', 'F', 'S', 'S'][now.subtract(Duration(days: 6 - i)).weekday - 1], style: TextStyle(fontSize: 12, color: i == 6 ? C.ink : C.dim)),
-            ]),
-          ),
-        ),
-    ]);
-  }
 }
 
 class UpdatePanel extends StatelessWidget {
@@ -220,7 +187,7 @@ class UpdatePanel extends StatelessWidget {
         else
           Wrap(spacing: 8, runSpacing: 8, children: [
             if (u.state == UpdateState.available) ...[
-              FilledButton(onPressed: u.download, child: const Text('Update')),
+              FilledButton(onPressed: u.download, child: const Text('Download and install')),
               if (r!.build != store.skippedBuild) OutlinedButton(onPressed: () => store.skippedBuild = r.build, child: const Text('Skip this version')),
             ] else if (u.state == UpdateState.ready)
               FilledButton(onPressed: u.install, child: const Text('Install'))

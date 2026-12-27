@@ -22,10 +22,10 @@ dependencies:
   crypto: ^3.0.8
   html: ^0.15.8
   enough_mail: 3.0.0
-  flutter_secure_storage: ^11.2.0
   flutter_local_notifications: ^23.2.0
   timezone: ^0.11.2
   workmanager: ^0.10.11
+  pdf: 3.13.1
 
 dev_dependencies:
   flutter_test:
@@ -33,6 +33,11 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 flutter:
   uses-material-design: true
+  assets:
+    - assets/fonts/LiberationSans-Regular.ttf
+    - assets/fonts/LiberationSans-Bold.ttf
+    - assets/fonts/LiberationSans-Italic.ttf
+    - assets/fonts/LiberationSans-BoldItalic.ttf
   fonts:
     - family: Schibsted
       fonts:
