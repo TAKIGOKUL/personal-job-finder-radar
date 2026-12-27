@@ -30,6 +30,14 @@ class MainActivity : FlutterActivity() {
                 startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                 return@setMethodCallHandler result.success(true)
             }
+            // Puts text in another app's message box. The user sends it there.
+            if (call.method == "share") return@setMethodCallHandler try {
+                startActivity(Intent(Intent.ACTION_SEND).setType("text/plain").setPackage(call.argument<String>("package"))
+                    .putExtra(Intent.EXTRA_TEXT, call.argument<String>("text")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                result.success(true)
+            } catch (e: Exception) {
+                result.success(false)
+            }
             if (call.method == "view") return@setMethodCallHandler try {
                 val pdf = FileProvider.getUriForFile(this, "$packageName.updates", File(call.argument<String>("path")!!))
                 startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(pdf, "application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))

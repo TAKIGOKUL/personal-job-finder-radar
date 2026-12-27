@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:job_radar/alerts.dart';
+import 'package:job_radar/ask_ai.dart';
 import 'package:job_radar/cv_parse.dart';
 import 'package:job_radar/job_text.dart';
 import 'package:job_radar/kit.dart';
@@ -425,6 +426,12 @@ Intern, Demo Ltd 2025 – Present''';
     expect(web.pf('city'), '');
     expect(web.mergeSettings(account), isEmpty);
     expect(phone.mergeSettings(account), isEmpty);
+  });
+
+  test('links to Claude and Gemini', () {
+    expect(aiLink(Ai.claude, 'Hi & "you"').queryParameters['q'], 'Hi & "you"');
+    expect(aiLink(Ai.claude, 'x' * 13000).hasQuery, false); // too long for a link: pasted instead
+    expect('${aiLink(Ai.gemini, 'Hi')}', 'https://gemini.google.com/app');
   });
 
   test('streaks', () {

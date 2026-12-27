@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'apply.dart';
+import 'ask_ai.dart';
 import 'rules.dart';
 import 'store.dart';
 import 'tailor_page.dart';
@@ -124,6 +125,11 @@ void showJob(BuildContext context, Store store, Job j) => showModalBottomSheet<v
                     openTailor(context, store, j);
                   },
                   child: const Text('Prepare application')),
+              const SizedBox(height: 10),
+              AiButtons(onAsk: (ai) {
+                Navigator.pop(sheet);
+                askAboutJob(context, store, j, ai);
+              }),
               const SizedBox(height: 10),
               if (store.viewOf(j) == 'open')
                 FilledButton(

@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'apply.dart';
+import 'ask_ai.dart';
 import 'kit.dart';
 import 'kit_pdf.dart';
 import 'rules.dart';
@@ -155,19 +156,18 @@ class _DraftPageState extends State<DraftPage> {
         if (mounted) toast(context, 'Forms will now attach this resume. Change it under Me.');
       });
 
-  Future<void> _claude() => _run(() async {
-        final prompt = kitPrompt(k, j, widget.description, _now), chat = widget.store.claudeChat, q = Uri.encodeComponent(prompt);
+  Future<void> _ask(Ai ai) => _run(() async {
+        final prompt = kitPrompt(k, j, widget.description, _now), chat = widget.store.claudeChat;
+        if (ai == Ai.gemini || chat.isEmpty) return askAi(context, ai, prompt, then: 'Press send, then copy the whole reply.');
         await Clipboard.setData(ClipboardData(text: prompt));
-        // Long links get cut off, so a long message is pasted instead.
-        final fits = chat.isEmpty && q.length < 12000;
-        final ok = await launchUrl(Uri.parse(chat.isNotEmpty ? chat : 'https://claude.ai/new${fits ? '?q=$q' : ''}'), mode: LaunchMode.externalApplication);
-        if (mounted) toast(context, !ok ? 'Couldn’t open Claude. The message is copied.' : fits ? 'Press send in Claude, then copy its whole reply.' : 'Message copied. Paste it in Claude and send, then copy its whole reply.');
+        final ok = await launchUrl(Uri.parse(chat), mode: LaunchMode.externalApplication);
+        if (mounted) toast(context, ok ? 'Message copied. Paste it in your chat and send, then copy the whole reply.' : 'Couldn’t open Claude. The message is copied.');
       });
 
   Future<void> _paste() async {
     final r = readReply((await Clipboard.getData('text/plain'))?.text ?? '', _now);
     if (!mounted) return;
-    if (r == null) return toast(context, 'Copy Claude’s whole reply first, including the === lines.');
+    if (r == null) return toast(context, 'Copy the whole reply first, including the === lines.');
     setState(() {
       _d = r;
       _subject.text = r.subject;
@@ -175,7 +175,7 @@ class _DraftPageState extends State<DraftPage> {
       _letter.text = r.letter;
       _resume.text = r.resume;
     });
-    toast(context, 'Updated from Claude’s reply. Check it before you send.');
+    toast(context, 'Updated from the reply. Check it before you send.');
   }
 
   @override
@@ -227,10 +227,12 @@ class _DraftPageState extends State<DraftPage> {
         ]),
         const SizedBox(height: 16),
         Column(key: ValueKey(_part), crossAxisAlignment: CrossAxisAlignment.stretch, children: part),
-        Padding(padding: const EdgeInsets.fromLTRB(4, 28, 4, 8), child: Text('Fine-tune with Claude', style: context.t.titleLarge)),
-        Text('Claude gets the job, your style and these drafts. Copy its reply, then bring it back here.', style: context.t.bodySmall),
+        Padding(padding: const EdgeInsets.fromLTRB(4, 28, 4, 8), child: Text('Fine-tune with Claude or Gemini', style: context.t.titleLarge)),
+        Text('They get the job, your style and these drafts. Copy the reply, then bring it back here.', style: context.t.bodySmall),
         const SizedBox(height: 12),
-        Wrap(spacing: 8, runSpacing: 8, children: [btn('Open in Claude', _claude), btn('Paste Claude’s reply', _paste)]),
+        AiButtons(onAsk: _busy ? null : _ask),
+        const SizedBox(height: 10),
+        SizedBox(width: double.infinity, child: btn('Paste the reply', _paste)),
       ]),
     );
   }

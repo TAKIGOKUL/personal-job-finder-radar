@@ -8,13 +8,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'apply.dart';
 import 'apply_browser.dart';
+import 'ask_ai.dart';
 import 'job_text.dart';
 import 'kit_page.dart';
 import 'rules.dart';
 import 'store.dart';
 import 'theme.dart';
 
-/// What Claude is asked to do with one job.
+/// What Claude or Gemini is asked to do with one job.
 String tailorPrompt(Job j, String description, String resume) => [
       'Please tailor my resume for this job and write a personalised application email.',
       '''Job
@@ -28,6 +29,18 @@ Location: ${j.location}${j.experience.isEmpty ? '' : '\nExperience: ${j.experien
 2. A tailored one-page resume. Use only facts from my resume; don’t invent skills, numbers or experience. List anything missing separately.
 3. A short email to the recruiter, with a subject line.''',
     ].join('\n\n');
+
+/// The description on the job's own page, or nothing when the site doesn't share it.
+Future<String> readDescription(Job j) async {
+  if (j.url == null || kIsWeb) return '';
+  try {
+    final r = await http.get(j.url!, headers: {'Accept': 'text/html'}).timeout(const Duration(seconds: 15));
+    if (r.statusCode == 200) return await compute(descriptionFrom, utf8.decode(r.bodyBytes, allowMalformed: true));
+  } catch (_) {
+    // the page can still be opened by hand
+  }
+  return '';
+}
 
 class TailorPage extends StatefulWidget {
   const TailorPage({super.key, required this.store, required this.job, this.description});
@@ -60,13 +73,7 @@ class _TailorPageState extends State<TailorPage> {
     if (j.url == null) return;
     if (kIsWeb) return setState(() => _note = 'Browsers don’t let one site read another. Open the listing, copy its description and paste it here. The Android app does this for you.');
     setState(() => _loading = true);
-    var got = '';
-    try {
-      final r = await http.get(j.url!, headers: {'Accept': 'text/html'}).timeout(const Duration(seconds: 15));
-      if (r.statusCode == 200) got = await compute(descriptionFrom, utf8.decode(r.bodyBytes, allowMalformed: true));
-    } catch (_) {
-      // handled below: the page is opened instead
-    }
+    final got = await readDescription(j);
     if (!mounted) return;
     setState(() {
       _loading = false;
@@ -89,13 +96,13 @@ class _TailorPageState extends State<TailorPage> {
     }
   }
 
-  /// The message is always copied too, in case Claude opens without it.
-  Future<void> _send({required bool newChat}) async {
-    final prompt = tailorPrompt(j, _text.text, widget.store.resumeText);
-    await Clipboard.setData(ClipboardData(text: prompt));
-    final uri = newChat ? Uri.parse('https://claude.ai/new?q=${Uri.encodeComponent(prompt)}') : Uri.parse(widget.store.claudeChat);
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (mounted) toast(context, !ok ? 'Couldn’t open Claude. The message is copied, so you can paste it there.' : newChat ? 'Message copied too, in case the chat opens empty.' : 'Message copied. Paste it into your chat.');
+  void _ask(Ai ai) => askAi(context, ai, tailorPrompt(j, _text.text, widget.store.resumeText));
+
+  /// A link can't put text into a chat that already exists, so the message is copied for pasting.
+  Future<void> _myChat() async {
+    await Clipboard.setData(ClipboardData(text: tailorPrompt(j, _text.text, widget.store.resumeText)));
+    final ok = await launchUrl(Uri.parse(widget.store.claudeChat), mode: LaunchMode.externalApplication);
+    if (mounted) toast(context, ok ? 'Message copied. Paste it into your chat.' : 'Couldn’t open Claude. The message is copied.');
   }
 
   @override
@@ -123,19 +130,21 @@ class _TailorPageState extends State<TailorPage> {
                     width: double.infinity,
                     child: FilledButton(
                         onPressed: _loading ? null : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DraftPage(store: s, job: j, description: _text.text))),
-                        child: const Text('Write email, cover letter and resume'))),
+                        child: const Text('Write my application'))),
                 const SizedBox(height: 8),
-                Text('Written on this device in your own style. You can edit it or fine-tune it with Claude next.', style: context.t.bodySmall),
-              ] else ...[
+                Text('Writes the email, cover letter and resume in your own style. You can edit them next.', style: context.t.bodySmall),
+                const SizedBox(height: 24),
+              ],
               if (s.resumeText.isEmpty)
-                Padding(padding: const EdgeInsets.only(bottom: 16), child: Text('Tip: paste your resume text under Me, and each new chat gets it too.', style: context.t.bodySmall)),
-              SizedBox(width: double.infinity, child: FilledButton(onPressed: _loading ? null : () => _send(newChat: true), child: const Text('Tailor in a new chat'))),
-              const SizedBox(height: 10),
+                Padding(padding: const EdgeInsets.only(bottom: 12), child: Text('Tip: add your CV or resume text under Me, and the message includes it.', style: context.t.bodySmall)),
+              AiButtons(filled: s.kit == null, onAsk: _loading ? null : _ask),
+              const SizedBox(height: 8),
+              Text('Opens a new chat with the job, its description and your resume filled in. You press send.', style: context.t.bodySmall),
+              const SizedBox(height: 12),
               SizedBox(
                   width: double.infinity,
-                  child: OutlinedButton(onPressed: _loading ? null : () => chat ? _send(newChat: false) : editChatLink(context, s), child: Text(chat ? 'Copy and open my chat' : 'Use one chat for every job'))),
+                  child: OutlinedButton(onPressed: _loading ? null : () => chat ? _myChat() : editChatLink(context, s), child: Text(chat ? 'Copy and open my Claude chat' : 'Use one Claude chat for every job'))),
               if (chat) Center(child: TextButton(onPressed: () => editChatLink(context, s), child: const Text('Change chat'))),
-              ],
             ]),
           );
         },
