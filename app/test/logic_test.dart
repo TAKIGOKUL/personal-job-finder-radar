@@ -12,6 +12,7 @@ import 'package:job_radar/referrals.dart';
 import 'package:job_radar/rules.dart';
 import 'package:job_radar/store.dart';
 import 'package:job_radar/tailor_page.dart';
+import 'package:job_radar/signin.dart';
 import 'package:job_radar/updater.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -300,9 +301,25 @@ View job: https://www.linkedin.com/comm/jobs/view/4312345678/?trackingId=PERSONA
     expect([cleanRole('React Developer | Remote'), cleanRole('Full-Stack Engineer'), cleanRole('SDE [2026 batch]'), cleanRole('Associate - System Engineer')], ['React Developer', 'Full-Stack Engineer', 'SDE', 'System Engineer']);
   });
 
+  test('sign-in comes back to the phone with its code', () => HttpOverrides.runZoned(() async {
+        final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+        final code = waitForCode(server), c = HttpClient();
+        Future<int> get(String p) async {
+          final r = await (await c.getUrl(Uri.parse('http://127.0.0.1:${server.port}$p'))).close();
+          await r.drain<void>();
+          return r.statusCode;
+        }
+
+        expect([await get('/favicon.ico'), await get('/signin?code=abc')], [404, 200]);
+        expect(await code, 'abc');
+        await server.close(force: true);
+      }, createHttpClient: (c) => _RealHttp().createHttpClient(c)));
+
   test('updater picks the highest build with a finished APK', () {
     final r = Release.newest([rel('app-v1.0.9', 1), rel('app-v1.0.12', 2), rel('v99', 3), rel('app-v1.0.40', 4, state: 'starter')]);
     expect([r!.build, r.size, r.sha256, r.name], [12, 2, 'ab', '1.0.12']);
     expect(Release.newest([]), isNull);
   });
 }
+
+class _RealHttp extends HttpOverrides {}

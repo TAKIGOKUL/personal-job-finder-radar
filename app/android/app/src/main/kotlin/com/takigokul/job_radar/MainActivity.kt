@@ -25,6 +25,11 @@ class MainActivity : FlutterActivity() {
             if (call.method == "pickAccount") return@setMethodCallHandler pickAccount(result)
             if (call.method == "gmailToken") return@setMethodCallHandler gmailToken(call.arguments()!!, result)
             if (call.method == "mail") return@setMethodCallHandler mail(call.arguments(), result)
+            if (call.method == "front") {
+                // Closes the browser tab that sits on top of the app.
+                startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+                return@setMethodCallHandler result.success(true)
+            }
             if (call.method == "view") return@setMethodCallHandler try {
                 val pdf = FileProvider.getUriForFile(this, "$packageName.updates", File(call.argument<String>("path")!!))
                 startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(pdf, "application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))

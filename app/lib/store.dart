@@ -11,6 +11,7 @@ import 'kit.dart';
 import 'mail.dart';
 import 'referrals.dart';
 import 'rules.dart';
+import 'signin.dart' if (dart.library.js_interop) 'signin_web.dart';
 
 const jobsUrl = 'https://takigokul.github.io/personal-job-finder-radar/data/jobs.json';
 const refreshUrl = 'https://github.com/TAKIGOKUL/personal-job-finder-radar/actions/workflows/refresh.yml';
@@ -405,9 +406,9 @@ class Store extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> signIn() => Supabase.instance.client.auth.signInWithOAuth(OAuthProvider.google,
-      redirectTo: kIsWeb ? Uri.base.removeFragment().replace(query: '').toString().replaceAll('?', '') : 'jobradar://login-callback',
-      authScreenLaunchMode: LaunchMode.externalApplication);
+  Future<void> signIn() => kIsWeb
+      ? Supabase.instance.client.auth.signInWithOAuth(OAuthProvider.google, redirectTo: Uri.base.removeFragment().replace(query: '').toString().replaceAll('?', ''))
+      : signInOnDevice();
   Future<void> signOut() async {
     await Supabase.instance.client.auth.signOut();
     notifyListeners();
