@@ -94,7 +94,9 @@ begin
 end $$;
 
 revoke all on function public.jr_push_save(jsonb, jsonb, text[]), public.jr_push_remove(text), public.jr_push_list(text), public.jr_push_done(text, jsonb) from public;
-grant execute on function public.jr_push_save(jsonb, jsonb, text[]), public.jr_push_remove(text), public.jr_push_list(text), public.jr_push_done(text, jsonb) to anon, authenticated;
+grant execute on function public.jr_push_save(jsonb, jsonb, text[]), public.jr_push_remove(text) to anon, authenticated;
+revoke execute on function public.jr_push_list(text), public.jr_push_done(text, jsonb) from anon, authenticated;
+grant execute on function public.jr_push_list(text), public.jr_push_done(text, jsonb) to service_role;
 
 -- Only the function itself (service role) reads the token and keys.
 create or replace function public.jr_push_config()
