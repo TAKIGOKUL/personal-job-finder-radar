@@ -234,26 +234,9 @@ class SettingsPage extends StatelessWidget {
       Text('Jobs in these cities come first everywhere, in this order.', style: context.t.bodySmall),
       const SizedBox(height: 10),
       CityOrder(store: store),
-      if (canFill) ...[
+      if (canFill || kIsWeb) ...[
         gap('Job alerts'),
-        Panel(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(store.alertsPerDay == 0 ? 'Off' : '${store.alertsPerDay} a day for ${store.cities.isEmpty ? 'all cities' : cityLabel(store.cities.first)}, 9 AM to 9 PM', style: context.t.titleMedium),
-            const SizedBox(height: 12),
-            Wrap(spacing: 8, runSpacing: 8, children: [
-              for (final n in const [0, 5, 7, 10])
-                ChoiceChip(
-                    backgroundColor: C.raised,
-                    label: Text(n == 0 ? 'Off' : '$n'),
-                    selected: store.alertsPerDay == n,
-                    onSelected: (_) async {
-                      store.alertsPerDay = n;
-                      if (n > 0 && !await askToNotify() && context.mounted) toast(context, 'Allow notifications for Job Radar in Android settings to get alerts.');
-                    }),
-              if (store.alertsPerDay > 0) ActionChip(backgroundColor: C.raised, label: const Text('Send one now'), onPressed: () => sendAlertNow(store)),
-            ]),
-          ]),
-        ),
+        Panel(child: _AlertsPanel(store: store)),
       ],
       if (canFill) ...[
         gap('Home screen widgets'),
@@ -430,6 +413,60 @@ class _CityOrderState extends State<CityOrder> {
       ]),
       const SizedBox(height: 12),
       FilledButton(onPressed: () => setState(() => _edit = false), child: const Text('Done')),
+    ]);
+  }
+}
+
+/// Daily job alerts: notifications in the Android app, web push in the browser.
+class _AlertsPanel extends StatefulWidget {
+  const _AlertsPanel({required this.store});
+  final Store store;
+
+  @override
+  State<_AlertsPanel> createState() => _AlertsPanelState();
+}
+
+class _AlertsPanelState extends State<_AlertsPanel> {
+  Store get store => widget.store;
+
+  Future<void> _turnOn(int n) async {
+    // In the browser the question must come straight from the tap, so it is asked before anything else.
+    final asked = n > 0 ? askToNotify() : null;
+    store.alertsPerDay = n;
+    if (asked == null) return;
+    final ok = await asked;
+    if (!mounted) return;
+    setState(() {});
+    if (!ok) toast(context, kIsWeb ? 'Allow notifications for this site in your browser settings to get alerts.' : 'Allow notifications for Job Radar in Android settings to get alerts.');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final web = kIsWeb ? webAlertState : 'granted';
+    final head = Text(store.alertsPerDay == 0 ? 'Off' : '${store.alertsPerDay} a day for ${store.cities.isEmpty ? 'all cities' : cityLabel(store.cities.first)}, 9 AM to 9 PM', style: context.t.titleMedium);
+    if (web == 'ios-install' || web == 'unsupported') {
+      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Job alerts', style: context.t.titleMedium),
+        const SizedBox(height: 6),
+        Text(web == 'ios-install' ? 'On iPhone and iPad, alerts work once Job Radar is on your Home Screen. In Safari, tap Share, then Add to Home Screen, and open it from there.' : "This browser can't show job alerts. Try Chrome, Edge, Firefox or Safari.", style: context.t.bodySmall),
+      ]);
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      head,
+      if (kIsWeb && web != 'granted') ...[
+        const SizedBox(height: 6),
+        Text(web == 'denied' ? "Notifications are blocked for this site. Allow them in your browser's site settings to get alerts." : 'Tap Turn on to get these alerts in this browser, also when Job Radar is closed.', style: context.t.bodySmall),
+      ],
+      if (kIsWeb && web == 'granted') ...[
+        const SizedBox(height: 6),
+        Text('Kochi walk-in drives come as soon as they are found.', style: context.t.bodySmall),
+      ],
+      const SizedBox(height: 12),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        if (kIsWeb && web == 'default') ActionChip(backgroundColor: C.raised, label: const Text('Turn on'), onPressed: () => _turnOn(store.alertsPerDay == 0 ? 5 : store.alertsPerDay)),
+        for (final n in const [0, 5, 7, 10]) ChoiceChip(backgroundColor: C.raised, label: Text(n == 0 ? 'Off' : '$n'), selected: store.alertsPerDay == n, onSelected: (_) => _turnOn(n)),
+        if (store.alertsPerDay > 0 && web == 'granted') ActionChip(backgroundColor: C.raised, label: const Text('Send one now'), onPressed: () => sendAlertNow(store)),
+      ]),
     ]);
   }
 }

@@ -8,3 +8,4 @@ result.json
 docs/app/
 *.jks
 key.properties
+docs/data/walkins.json

@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Logo 3: the radar above a briefcase with a work folder. Scaled to 80% so it stays inside the adaptive icon's safe zone. Source: tool/icon.svg -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M39.5,68.5a20.5,20.5 0,1 1,29 0" android:strokeColor="#272B35" android:strokeWidth="6" android:strokeLineCap="round"/>
-    <path android:pathData="M39.5,68.5a20.5,20.5 0,0 1,14.5 -35" android:strokeColor="#B4BEFF" android:strokeWidth="6" android:strokeLineCap="round"/>
-    <path android:pathData="M48,54a6,6 0,1 0,12 0a6,6 0,1 0,-12 0" android:fillColor="#F4F5F8"/>
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.8" android:scaleY="0.8">
+        <path android:pathData="M46.22,37.78A11,11 0,1 1,61.78 37.78" android:strokeColor="#272B35" android:strokeWidth="4" android:strokeLineCap="round"/>
+        <path android:pathData="M46.22,37.78A11,11 0,0 1,54 19" android:strokeColor="#B4BEFF" android:strokeWidth="4" android:strokeLineCap="round"/>
+        <path android:pathData="M50.7,30a3.3,3.3 0,1 0,6.6 0a3.3,3.3 0,1 0,-6.6 0" android:fillColor="#F4F5F8"/>
+        <path android:pathData="M36,61V50a2,2 0,0 1,2 -2h9l3,3h20a2,2 0,0 1,2 2v8z" android:fillColor="#979DAD"/>
+        <path android:pathData="M41.1,53h23.8a1.1,1.1 0,0 1,0 2.2h-23.8a1.1,1.1 0,0 1,0 -2.2z" android:fillColor="#0A0B0F" android:fillAlpha="0.55"/>
+        <path android:pathData="M37,58h34a7,7 0,0 1,7 7v12a7,7 0,0 1,-7 7h-34a7,7 0,0 1,-7 -7v-12a7,7 0,0 1,7 -7z" android:fillColor="#1E2129" android:strokeColor="#323744" android:strokeWidth="1.5"/>
+        <path android:pathData="M31,67.88H77" android:strokeColor="#0A0B0F" android:strokeWidth="2"/>
+        <path android:pathData="M51,64.38h6a2,2 0,0 1,2 2v3a2,2 0,0 1,-2 2h-6a2,2 0,0 1,-2 -2v-3a2,2 0,0 1,2 -2z" android:fillColor="#B4BEFF"/>
+    </group>
 </vector>

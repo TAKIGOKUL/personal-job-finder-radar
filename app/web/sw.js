@@ -2,10 +2,10 @@
 // Network first, so an online visit always gets the newest build and jobs; the cache is only a fallback.
 'use strict';
 
-const CACHE = 'job-radar-v1';
+const CACHE = 'job-radar-v2';
 const BASE = self.registration.scope; // .../personal-job-finder-radar/app/
 const JOBS = new URL('../data/jobs.json', BASE).pathname;
-const SHELL = ['', 'flutter_bootstrap.js', 'main.dart.js', 'manifest.json', 'pwa.js', 'favicon.png', 'icons/Icon-192.png', 'icons/Icon-512.png'];
+const SHELL = ['', 'flutter_bootstrap.js', 'main.dart.js', 'manifest.json', 'pwa.js', 'push.js', 'favicon.png', 'icons/Icon-192.png', 'icons/Icon-512.png'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -45,7 +45,7 @@ async function networkFirst(e, r, url) {
   }
 }
 
-// Push alerts sent by the daily GitHub Action (scraper/push.py).
+// Push alerts, sent by the Supabase function push-alerts (supabase/functions/push-alerts).
 self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }

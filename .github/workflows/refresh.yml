@@ -67,6 +67,10 @@ jobs:
           channel: stable
       - if: steps.web.outputs.cache-hit != 'true'
         run: app/tool/build.sh web && cp -r app/build/web docs/app
+      # Kochi walk-in drives for the web app's push alerts (sent by the Supabase function push-alerts), using the app's own rules.
+      - uses: dart-lang/setup-dart@v1
+      - name: List Kochi walk-ins
+        run: dart app/tool/walkins.dart docs/data/jobs.json > docs/data/walkins.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

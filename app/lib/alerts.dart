@@ -1,18 +1,27 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:workmanager/workmanager.dart';
 
 import 'job_card.dart' show fmtDate;
 import 'rules.dart';
 import 'home_widgets.dart';
+import 'push_stub.dart' if (dart.library.js_interop) 'push_web.dart' as web;
 import 'store.dart';
 
 final _n = FlutterLocalNotificationsPlugin();
 bool get _on => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 AndroidFlutterLocalNotificationsPlugin? get _android => _n.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+
+/// The web app's push key (VAPID public key). Its private half is kept in Supabase for the push-alerts function.
+const _vapidKey = 'BNolV_4bzXX22FyRN5-TvUVXToQKPTNA0B9MqeFUmvNMJ7oMFgWDgPFSbVNrz3vNyj-za0ydcpNX58iukhSI4h4';
+
+/// In the browser: default, granted, denied, ios-install (not on the Home Screen yet) or unsupported.
+String get webAlertState => web.webPushState();
 
 /// Key of the job whose alert was tapped.
 final tappedAlert = ValueNotifier<String?>(null);
@@ -64,6 +73,12 @@ Future<void> _init() async {
 }
 
 Future<void> startAlerts(Store store) async {
+  if (kIsWeb) {
+    final job = web.webLaunchJob();
+    if (job != null && job.isNotEmpty) tappedAlert.value = job;
+    web.webOnTap((k) => tappedAlert.value = k.isEmpty ? null : k);
+    return;
+  }
   if (!_on) return;
   await _init();
   final launch = await _n.getNotificationAppLaunchDetails();
@@ -74,14 +89,43 @@ Future<void> startAlerts(Store store) async {
   await scheduleAlerts(store);
 }
 
-Future<bool> askToNotify() async => !_on || (await _android?.requestNotificationsPermission() ?? false);
+/// On the web this must run straight from a tap, before anything else is awaited.
+Future<bool> askToNotify() async {
+  if (kIsWeb) {
+    final ok = await web.webAskPush() == 'granted';
+    if (ok) _lastUpload = null;
+    return ok;
+  }
+  return !_on || (await _android?.requestNotificationsPermission() ?? false);
+}
 
 Future<void> _queue = Future.value();
 
 /// Replaces the planned alerts. Runs one at a time, because several changes can come together.
 Future<void> scheduleAlerts(Store store) => _queue = _queue.then((_) => _schedule(store)).catchError((Object e) => debugPrint('Alerts: $e'));
 
+String? _lastUpload;
+
+/// The web app can't schedule notifications itself, so it saves the next week's alerts, and the browser's push
+/// subscription, in Supabase. The push-alerts function sends each one when it is due, and Kochi walk-ins as they are found.
+Future<void> _scheduleWeb(Store store) async {
+  if (store.jobs.isEmpty || !store.syncReady || webAlertState != 'granted') return;
+  final sub = await web.webSubscribe(_vapidKey);
+  if (sub == null) return;
+  final plan = planAlerts(store.allOpen, store.cities, store.alertsPerDay, DateTime.now(), days: 7);
+  final params = {
+    'sub': jsonDecode(sub),
+    'plan': [for (final a in plan) {'at': a.at.toUtc().toIso8601String(), 'title': a.title, 'body': a.body, 'key': a.key}],
+    'told': store.toldWalkins.toList(),
+  };
+  final text = jsonEncode(params);
+  if (text == _lastUpload) return;
+  await Supabase.instance.client.rpc('jr_push_save', params: params);
+  _lastUpload = text;
+}
+
 Future<void> _schedule(Store store) async {
+  if (kIsWeb) return _scheduleWeb(store);
   if (!_on || store.jobs.isEmpty) return;
   await _init();
   await _tellWalkins(store);
@@ -110,6 +154,12 @@ String walkinLine(Job j) => '${j.company}, ${j.location}${j.deadline == null ? '
 
 Future<void> sendAlertNow(Store store) async {
   if (!await askToNotify()) return;
+  if (kIsWeb) {
+    final a = planAlerts(store.allOpen, store.cities, 5, DateTime.now()).firstOrNull;
+    if (a != null) await web.webShow(a.title, a.body, a.key);
+    unawaited(scheduleAlerts(store));
+    return;
+  }
   await _init();
   final a = planAlerts(store.allOpen, store.cities, 5, DateTime.now()).firstOrNull;
   if (a != null) await _n.show(id: _testId, title: a.title, body: a.body, payload: a.key, notificationDetails: const NotificationDetails(android: _style));
