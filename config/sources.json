@@ -30,7 +30,8 @@
     ],
     "walkin_locations": ["Kerala, India", "Chennai, Tamil Nadu, India", "Bengaluru, Karnataka, India"],
     "remote_keywords": ["software engineer", "AI engineer", "data analyst", "full stack developer", "UI UX designer", "cloud engineer"],
-    "max_requests": 110
+    "max_requests": 110,
+    "max_minutes": 7
   },
   "telegram_channels": [
     "gocareers",

@@ -40,7 +40,7 @@ A Flutter app for Android and the web lives in [`app/`](app/README.md). Every pu
 ## Refresh
 
 - **Automatic**: daily at 07:00 IST.
-- **On demand**: press **Refresh now** on the site (or Actions → *Refresh jobs* → **Run workflow**). New data is live in about 5 minutes.
+- **On demand**: press **Refresh now** on the site (or Actions → *Refresh jobs* → **Run workflow**). New data is live in about 15 to 20 minutes.
 
 ## Change what it searches
 

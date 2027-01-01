@@ -247,8 +247,11 @@ def src_linkedin():
     # so that over a few days every search gets its turn.
     start = (NOW.toordinal() * 2 + NOW.hour // 12) * 29 % len(rest)
     queries = kochi + rest[start:] + rest[:start]
-    out, refused = [], 0
+    out, refused, stop = [], 0, time.time() + 60 * cfg.get("max_minutes", 7)
     for q in queries[: cfg.get("max_requests", 90)]:
+        if time.time() > stop:  # the whole refresh must end well within the workflow's time limit
+            log("  linkedin: time is up, the rest gets its turn next time")
+            break
         t = fetch(base + urllib.parse.urlencode(q), tries=1)
         time.sleep(1.5)
         if t is None:
