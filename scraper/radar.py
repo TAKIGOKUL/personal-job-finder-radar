@@ -90,27 +90,36 @@ def one_line(s, n=160):
     return re.sub(r"\s+", " ", clean(s))[:n].strip(" -–|:,")
 
 
+TRADES = (r"civil|mechanical|electrical|electronics|structural|site|rebar|detailing|hvac|mep|production|manufacturing|maintenance|instrumentation|"
+          r"plumbing|chemical|automobile|automotive|planning|estimation|fa[cç]ade|bim|mining|marine|biomedical|textile|safety|service|sales|field|pcb|hardware|electro\w*|repair|quality|project|design|highway|water|energy|power|solar|supply chain|machine(?! learning)|drawing|fabrication|metallurgy")
+# The first match wins, so the exact job names come before the broad technology words.
 CATS = [
+    ("Design", r"\b(ui|ux|u[ix]\s*[/&-]?\s*u[ix]|user (experience|interface)|graphics?|product|web(site)?|visual|motion|interaction|creative|multimedia|figma)\b.{0,25}\bdesign(er|ers|ing)?\b(?!\s*(engineer|verification))|\bux (research\w*|writer)\b"),
+    ("Product", r"\b(product|business) (data )?analysts?\b|\bproduct (analytics|associate|operations analyst)\b|\bproduct\b.{0,20}\banalyst\b"),
     ("AI/ML", r"\b(ai|a\.i\.|ml|machine learning|deep learning|gen ?ai|generative|llm|nlp|computer vision|data scien(?:ce|tists?)|artificial intelligence|mlops|prompt|agentic|research (engineer|scientist|intern))\b"),
     ("Data", r"\b(data (engineer|analyst|analytics)|analytics|business intelligence|\bbi\b|power bi|sql|etl|big data|data annotation)\b"),
-    ("DevOps/Cloud", r"\b(devops|cloud|sre|site reliability|aws|azure|gcp|kubernetes|platform engineer|infrastructure|system(s)? (admin|engineer)|network engineer|cyber ?security|security engineer|support engineer|technical support|it support)\b"),
+    ("DevOps/Cloud", r"\b(devops|cloud|linux|unix|red ?hat|rhel|openshift|docker|sre|site reliability|aws|azure|gcp|kubernetes|platform engineer|infrastructure|system(s)? (admin\w*|engineer)|network (engineer|admin\w*)|cyber ?security|security engineer|support engineer|technical support|it support)\b"),
     ("Mobile", r"\b(android|ios|flutter|react native|mobile|kotlin|swift)\b"),
     ("Web Dev", r"\b(web|front ?end|frontend|full ?stack|fullstack|react|angular|vue|node|php|laravel|mern|mean|django|wordpress|ui developer|javascript|typescript|next\.?js|shopify)\b"),
     ("Software Dev", r"\b(software|developer|programmer|sde|swe|engineer(ing)? (intern|trainee)|coder|java|python|\.net|dotnet|c\+\+|golang|rust|qa|quality (assurance|engineer)|test(ing)? engineer|tester|automation|embedded|firmware|application developer|salesforce developer|sap (abap|developer)|rpa|graduate engineer trainee|get\b|technical intern|it trainee|apprentice)\b"),
+    # A plain "Junior Engineer" counts, unless the title names another trade.
+    ("Software Dev", r"^(?![\s\S]*\b(" + TRADES + r")\b)[\s\S]*\b(junior|jr\.?) engineers?\b"),
 ]
-NON_TECH = re.compile(r"\b(sales|marketing|recruiter|hr\b|human resources|account(ant|ing)|finance|bpo|voice process|customer (service|support|care)|tele ?call|counsel|teacher|faculty|nurse|driver|delivery|content writer|graphic|designer|video|business development|operations executive|front office|receptionist|legal|procurement|logistics|warehouse|admission)\b", re.I)
+NON_TECH = re.compile(r"\b(sales|marketing|recruiter|hr\b|human resources|account(ant|ing)|finance|bpo|voice process|customer (service|support|care)|tele ?call|counsel|teacher|faculty|nurse|driver|delivery|content writer|video|business development|operations executive|front office|receptionist|legal|procurement|logistics|warehouse|admission)\b", re.I)
 
 
 def category(title, extra=""):
     t = f"{title} {extra}".lower()
-    if NON_TECH.search(title) and not re.search(r"engineer|developer|software|data|ai\b|ml\b", title, re.I):
+    if NON_TECH.search(title) and not re.search(r"engineer|developer|software|data|ai\b|ml\b|design|analyst", title, re.I):
         return "Other"
-    for name, pat in CATS:
-        if re.search(pat, t, re.I):
-            return name
+    for text in (title.lower(), t):  # what the title says counts before the rest of the post
+        for name, pat in CATS:
+            if re.search(pat, text, re.I):
+                return name
     return "Other"
 
 
+PLAIN_JUNIOR = re.compile(r"^\W*(junior|jr\.?) engineers?\W*$", re.I)
 SENIOR = re.compile(r"\b(senior|sr\.?|lead|principal|staff|manager|director|architect|head|vp|vice president|chief|expert|consultant ii|ii|iii|iv|[3-9]\+? ?(yrs|years)|10\+)\b|\b(engineer|developer|analyst|scientist|sde)\s*[-]?\s*[2-5]\b", re.I)
 FRESH = re.compile(r"fresher|freshers|\bintern(ship)?s?\b|trainee|graduate|entry[- ]?level|junior|\bjr\.?\b|associate|apprentice|new ?grad|campus|0\s*[-–to]+\s*[12]\s*(yrs?|years?)|\b20(25|26|27|28)\b|batch|\bl1\b|engineer i\b|developer i\b|sde[- ]?(1|i)\b|\bget\b|beginner|early career|university", re.I)
 
@@ -188,6 +197,8 @@ def make(title, company, location, url, source, posted=None, **kw):
         "category": kw.pop("category", None) or category(title, extra),
         "is_kochi": bool(KOCHI.search(location)),
     }
+    if PLAIN_JUNIOR.search(title) and re.search(rf"\b({TRADES})\b", kw.get("desc") or "", re.I):
+        j["category"] = "Other"  # the title doesn't say which trade, but the description does
     f = kw.pop("is_fresher", "auto")
     j["is_fresher"] = fresher(title, (kw.get("experience_text") or "") + " " + extra) if f == "auto" else f
     if SENIOR.search(title):
@@ -224,24 +235,30 @@ def src_linkedin():
     """LinkedIn public (guest) job search: no login, ~25 cards per request."""
     cfg = CFG["linkedin"]
     base = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
-    queries = []
-    for kw in cfg["keywords"]:
-        for loc in cfg["locations"]:
-            queries.append({"keywords": kw, "location": loc, "f_E": "1,2", "f_TPR": "r604800"})
+    kochi, rest = [], []
+    for loc in cfg["locations"]:
+        for kw in cfg["keywords"]:
+            (kochi if KOCHI.search(loc) else rest).append({"keywords": kw, "location": loc, "f_E": "1,2", "f_TPR": "r604800"})
     for loc in cfg["walkin_locations"]:
-        queries.append({"keywords": "walk in drive software", "location": loc, "f_TPR": "r604800"})
+        rest.append({"keywords": "walk in drive software", "location": loc, "f_TPR": "r604800"})
     for kw in cfg["remote_keywords"]:
-        queries.append({"keywords": kw, "location": "India", "f_E": "1,2", "f_WT": "2", "f_TPR": "r604800"})
-    out, blocked = [], 0
+        rest.append({"keywords": kw, "location": "India", "f_E": "1,2", "f_WT": "2", "f_TPR": "r604800"})
+    # LinkedIn often stops answering partway. Kochi goes first, and the rest starts at another place each time,
+    # so that over a few days every search gets its turn.
+    start = (NOW.toordinal() * 2 + NOW.hour // 12) * 29 % len(rest)
+    queries = kochi + rest[start:] + rest[:start]
+    out, refused = [], 0
     for q in queries[: cfg.get("max_requests", 90)]:
         t = fetch(base + urllib.parse.urlencode(q), tries=1)
-        time.sleep(1.2)
+        time.sleep(1.5)
         if t is None:
-            blocked += 1
-            if blocked >= 6:
-                log("  linkedin: too many failures, stopping")
+            refused += 1
+            if refused >= 6:
+                log("  linkedin: still refusing, stopping")
                 break
+            time.sleep(10 * refused)  # asked to slow down
             continue
+        refused = 0
         for card in re.findall(r"<li>(.*?)</li>", t, re.S):
             title = re.search(r'base-search-card__title">(.*?)<', card, re.S)
             comp = re.search(r'base-search-card__subtitle">(.*?)</h4>', card, re.S)
@@ -738,13 +755,13 @@ def src_unstop():
 
 # Foundit blocks automated reads of its search and job pages, but publishes sitemaps of every active job.
 # A job link reads /job/<title>-<company>-<city>-<id>, so title, company and city come from the link itself.
-FI_FRESH = re.compile(r"\b(intern|internship|trainee|freshers?|graduate|entry level|junior|jr|apprentice|engineer i|developer i|analyst i|associate (software|data|ai|ml|cloud|devops|qa)|associate (engineer|developer))\b")
+FI_FRESH = re.compile(r"\b(intern|internship|trainee|freshers?|graduate|entry level|junior|jr|apprentice|engineer i|developer i|analyst i|associate (software|data|ai|ml|cloud|devops|qa|linux|product|business)|associate (engineer|developer))\b")
 # Last word of a job title, plus the subject words that may follow it ("engineer i software development")
 FI_WALK = re.compile(r"(?:^|-)walk-?in(?:-|$)")
-FI_ROLE = {"walkin", "intern", "internship", "trainee", "fresher", "freshers", "apprentice", "engineer", "developer", "analyst", "scientist", "programmer", "tester", "administrator", "associate", "sde"}
+FI_ROLE = {"walkin", "intern", "internship", "trainee", "fresher", "freshers", "apprentice", "engineer", "developer", "analyst", "scientist", "programmer", "tester", "designer", "administrator", "associate", "sde"}
 FI_TAIL = {"i", "l1", "1", "software", "development", "developer", "engineering", "engineer", "devops", "cloud", "data", "analytics", "automation", "testing", "qa", "ai", "ml", "genai", "web", "full", "stack",
            "fullstack", "frontend", "backend", "front", "back", "end", "java", "python", "react", "js", "net", "dot", "node", "angular", "php", "android", "ios", "mobile", "flutter", "sql", "aws", "azure", "gcp",
-           "embedded", "platform", "machine", "learning", "and", "with", "for", "in", "at", "2025", "2026", "2027", "batch", "remote", "get", "pget", "r", "d"}
+           "embedded", "platform", "linux", "machine", "learning", "and", "with", "for", "in", "at", "2025", "2026", "2027", "batch", "remote", "get", "pget", "r", "d"}
 FI_CAPS = {"ai", "ml", "qa", "sql", "aws", "gcp", "ios", "php", "sap", "api", "ui", "ux", "it", "llp", "llc", "sde", "i", "l1", "get", "hr", "iot", "rpa", "crm", "erp", "bi", "nlp", "llm", "ibm", "tcs", "hcl", "ey", "kpmg", "us", "uk", "vlsi", "rtl", "c"}
 
 

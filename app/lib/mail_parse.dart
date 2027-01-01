@@ -10,7 +10,7 @@ final Map<String, dynamic> _r = jsonDecode(scraperRulesJson) as Map<String, dyna
 RegExp _i(String s) => RegExp(s, caseSensitive: false);
 final _cats = [for (final c in _r['cats'] as List) (c[0] as String, _i(c[1] as String))];
 final _nonTech = _i(_r['nonTech'] as String), _senior = _i(_r['senior'] as String), _fresh = _i(_r['fresh'] as String);
-final _techWord = _i(r'engineer|developer|software|data|ai\b|ml\b');
+final _techWord = _i(r'engineer|developer|software|data|ai\b|ml\b|design|analyst');
 
 String categoryOf(String title) =>
     _nonTech.hasMatch(title) && !_techWord.hasMatch(title) ? 'Other' : _cats.where((c) => c.$2.hasMatch(title)).firstOrNull?.$1 ?? 'Other';

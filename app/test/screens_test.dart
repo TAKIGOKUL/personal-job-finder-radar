@@ -19,6 +19,7 @@ import 'package:job_radar/rules.dart';
 import 'package:job_radar/store.dart';
 import 'package:job_radar/theme.dart';
 import 'package:job_radar/tailor_page.dart';
+import 'package:job_radar/today_page.dart';
 import 'package:job_radar/updater.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -101,6 +102,35 @@ void main() {
       await t.pump(const Duration(seconds: 1));
     });
   }
+
+  testWidgets('Today always shows the new and the closing sections', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(400, 3000);
+    addTearDown(t.view.reset);
+    final s = Store();
+    await t.runAsync(s.init);
+    String day(int d) => DateTime.now().add(Duration(days: d)).toIso8601String().substring(0, 10);
+    Job job(String title, int seen, [int? closes]) => Job({
+          'title': title, 'company': 'Example', 'location': 'Kochi, Kerala', 'category': 'Design', 'is_fresher': true, 'apply_url': 'https://example.com/$title',
+          'first_seen': day(seen), 'posted_or_email_date': day(seen), 'deadline': ?(closes == null ? null : day(closes)), //
+        });
+    Future<void> show(List<Job> jobs) async {
+      s.jobs = jobs;
+      await t.pumpWidget(MaterialApp(key: UniqueKey(), theme: appTheme(), home: Scaffold(body: TodayPage(store: s, updater: Updater(), openTab: (_) {}, openPage: (_) {}))));
+      await t.pump(const Duration(seconds: 1));
+      expect(find.text('New in Kochi'), findsOneWidget);
+      expect(find.text('Closing soon'), findsOneWidget);
+    }
+
+    await show([job('UI Designer', 0), job('Product Analyst', -9, 2)]);
+    expect(find.text('UI Designer'), findsOneWidget);
+    expect(find.text('Product Analyst'), findsOneWidget);
+    await show([job('Old role', -9)]);
+    expect(find.textContaining('Nothing new in the last 3 days'), findsOneWidget);
+    expect(find.textContaining('No deadlines'), findsOneWidget);
+    expect(find.text('Old role'), findsOneWidget);
+  });
 
   testWidgets('city order is locked until Edit order is tapped', (t) async {
     SharedPreferences.setMockInitialValues({'jr.cities': ['kochi', 'tvm', 'chennai']});

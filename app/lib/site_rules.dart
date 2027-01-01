@@ -8,7 +8,9 @@ const siteRulesJson = r'''
   "Software Dev",
   "Mobile",
   "Data",
-  "DevOps/Cloud"
+  "DevOps/Cloud",
+  "Design",
+  "Product"
  ],
  "tabs": [
   {

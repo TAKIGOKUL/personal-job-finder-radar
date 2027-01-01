@@ -12,7 +12,14 @@
       "python developer",
       "graduate engineer trainee",
       "software engineer intern",
-      "devops cloud engineer"
+      "devops cloud engineer",
+      "linux administrator",
+      "cloud engineer",
+      "UI UX designer",
+      "graphic designer",
+      "junior engineer",
+      "product analyst",
+      "business analyst"
     ],
     "locations": [
       "Kochi, Kerala, India",
@@ -22,8 +29,8 @@
       "India"
     ],
     "walkin_locations": ["Kerala, India", "Chennai, Tamil Nadu, India", "Bengaluru, Karnataka, India"],
-    "remote_keywords": ["software engineer", "AI engineer", "data analyst", "full stack developer"],
-    "max_requests": 90
+    "remote_keywords": ["software engineer", "AI engineer", "data analyst", "full stack developer", "UI UX designer", "cloud engineer"],
+    "max_requests": 110
   },
   "telegram_channels": [
     "gocareers",
@@ -39,8 +46,8 @@
     {"name": "Freshershunt", "url": "https://freshershunt.in/feed/"},
     {"name": "FreshersNow", "url": "https://www.freshersnow.com/feed/"}
   ],
-  "amazon_queries": ["software development engineer", "intern", "university graduate", "data engineer", "machine learning", "support engineer"],
-  "microsoft_queries": ["software engineer", "intern", "data scientist", "AI engineer", "support engineer"],
+  "amazon_queries": ["software development engineer", "intern", "university graduate", "data engineer", "machine learning", "support engineer", "cloud support associate", "linux", "UX designer", "business analyst"],
+  "microsoft_queries": ["software engineer", "intern", "data scientist", "AI engineer", "support engineer", "cloud", "designer", "product analyst"],
   "google_levels": ["EARLY", "INTERN_AND_APPRENTICE"],
   "workday": [
     {"company": "Adobe", "host": "adobe.wd5.myworkdayjobs.com", "tenant": "adobe", "site": "external_experienced"},

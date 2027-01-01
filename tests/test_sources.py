@@ -14,6 +14,26 @@ class Sources(unittest.TestCase):
         for t in ("Analyst - Data Science", "Data Scientist", "Junior Data Scientists"):
             self.assertEqual(radar.category(t), "AI/ML", t)
 
+    def test_wider_roles(self):
+        for want, titles in {
+            "DevOps/Cloud": ("Linux Administrator", "Junior Linux Engineer", "Cloud Developer", "System Administrator", "Network Administrator Trainee"),
+            "Design": ("UI/UX Designer", "UI UX Designer Intern", "Graphic Designer cum Video Editor Intern", "Product Designer", "Graphic Designer – AI & Creative Production",
+                       "User Experience Design Internship", "Creative Designer & Video Editor", "Web Designer"),
+            "Product": ("Product Analyst", "Business Analyst Internship", "Product Coordinator & Analyst", "Sales Business Analyst"),
+            "Software Dev": ("Junior Engineer", "Jr. Engineer", "Junior Software Engineer"),
+            "Data": ("Data Analyst",),
+            "Web Dev": ("UI Developer", "Frontend Developer (UI/UX)"),
+            "Other": ("Junior Engineer– Rebar Detailing", "Junior Civil Engineer", "Junior Engineer - Civil", "Associate Engineer Pcb Design", "Junior Design Engineer", "Product Design Engineer", "Physical Design Engineer", "FAÇADE SYSTEM DESIGNER",
+                      "Fashion Designer", "Interior Designer", "Product Manager", "Sales Executive", "Research Analyst", "Production Designer"),
+        }.items():
+            for t in titles:
+                self.assertEqual(radar.category(t), want, t)
+
+    def test_junior_engineer_of_another_trade(self):
+        j = lambda desc: radar.make("Junior Engineer", "Example", "Kochi", "https://example.com/1", "Infopark Jobs", desc=desc)["category"]
+        self.assertEqual(j("Site supervision, civil works"), "Other")
+        self.assertEqual(j("Build and test web services"), "Software Dev")
+
     def test_junior_titles(self):
         for t in ("SDE I", "Software Engineer 1", "Software Engineer, Intern", "Associate SDE", "Graduate Engineer"):
             self.assertTrue(radar.JUNIOR_TITLE.search(t), t)

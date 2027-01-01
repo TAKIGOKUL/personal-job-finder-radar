@@ -34,7 +34,11 @@ class TodayPage extends StatelessWidget {
     final closing = store.sorted(open.where((j) => j.closingSoon), 'deadline');
     final follow = store.applications.where((e) => Store.needsFollowUp(e.value)).length;
     final queue = store.queue, walkins = store.kochiWalkins;
-    final picks = store.sorted(open.where((j) => j.places.contains(top) && j.isNew && !store.saved(j)), 'newest').take(wide ? 6 : 3).toList();
+    final shown = wide ? 6 : 3;
+    final fresh = store.sorted(cityJobs.where((j) => j.isNew && !store.saved(j)), 'newest');
+    // On a quiet day the section stays, with the latest roles of the city.
+    final picks = (fresh.isNotEmpty ? fresh : store.sorted(cityJobs.where((j) => !store.saved(j)), 'newest')).take(shown).toList();
+    void openClosing() => _list(context, 'Closing within 3 days', () => store.sorted(store.allOpen.where((j) => j.closingSoon), 'deadline'));
     final built = store.builtAt;
     final hours = built == null ? null : DateTime.now().difference(built).inHours;
 
@@ -118,7 +122,7 @@ class TodayPage extends StatelessWidget {
             store.sort = 'newest';
             openTab('elsewhere');
           }),
-          tile('${closing.length}', 'Closing within 3 days', closing.isEmpty ? C.ink : C.amber, () => _list(context, 'Closing within 3 days', () => store.sorted(store.allOpen.where((j) => j.closingSoon), 'deadline'))),
+          tile('${closing.length}', 'Closing within 3 days', closing.isEmpty ? C.ink : C.amber, openClosing),
           tile('$follow', 'Need a follow-up', follow == 0 ? C.ink : C.mint, () => openPage(3)),
         ], wide ? 4 : 2)) CardRow(columns: wide ? 4 : 2, children: r),
         if (store.mailReplies.isNotEmpty) ...[
@@ -145,8 +149,13 @@ class TodayPage extends StatelessWidget {
             ]),
           ),
         ],
-        if (picks.isNotEmpty) Padding(padding: const EdgeInsets.fromLTRB(4, 28, 4, 12), child: Text('New in $city', style: context.t.titleLarge)),
+        _Section('New in $city', fresh.isNotEmpty ? null : 'Nothing new in the last 3 days.${picks.isEmpty ? '' : ' These are the latest.'}', () {
+          store.sort = 'newest';
+          openCity();
+        }),
         JobGrid(store: store, jobs: picks),
+        _Section('Closing soon', closing.isEmpty ? 'No deadlines in the next 3 days.' : null, closing.length > shown ? openClosing : null),
+        JobGrid(store: store, jobs: closing.take(shown).toList()),
       ]),
     );
   }
@@ -160,6 +169,27 @@ class TodayPage extends StatelessWidget {
                 JobGrid(store: store, jobs: jobs()),
                 if (jobs().isEmpty) Padding(padding: const EdgeInsets.only(top: 60), child: Text('Nothing here right now.', textAlign: TextAlign.center, style: context.t.bodySmall)),
               ])))));
+}
+
+class _Section extends StatelessWidget {
+  const _Section(this.title, this.note, this.seeAll);
+  final String title;
+  final String? note;
+  final VoidCallback? seeAll;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 20, 0, 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(
+            height: 48,
+            child: Row(children: [
+              Expanded(child: Text(title, style: context.t.titleLarge, maxLines: 1, overflow: TextOverflow.ellipsis)),
+              if (seeAll != null) TextButton(onPressed: seeAll, child: const Text('See all')),
+            ]),
+          ),
+          if (note != null) Text(note!, style: context.t.bodySmall),
+        ]),
+      );
 }
 
 class _Ring extends CustomPainter {
