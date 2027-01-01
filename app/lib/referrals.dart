@@ -6,14 +6,16 @@ import 'dart:convert';
 RegExp _i(String s, {bool m = false}) => RegExp(s, caseSensitive: false, multiLine: m);
 
 final _cats = [
+  ('Design', _i(r'\b(ui|ux|user (experience|interface)|graphics?|product|web(site)?|visual|motion|interaction|creative)\b.{0,25}\bdesign(er|ing)?\b(?!\s*engineer)')),
+  ('Product', _i(r'\b(product|business) (data )?analysts?\b')),
   ('AI/ML', _i(r'\b(ai|ml|machine learning|deep learning|gen ?ai|generative|llm|nlp|computer vision|data scien\w*|artificial intelligence|mlops|prompt|agentic)\b')),
   ('Data', _i(r'\b(data (engineer|analyst|analytics|engineering)|analytics|business intelligence|bi|power bi|sql|etl|big data)\b')),
-  ('DevOps/Cloud', _i(r'\b(devops|cloud|sre|site reliability|aws|azure|gcp|kubernetes|platform engineer|infrastructure|system(s)? (admin\w*|engineer)|network engineer|cyber ?security|security|technical support|it support|support engineer)\b')),
+  ('DevOps/Cloud', _i(r'\b(devops|cloud|sre|site reliability|aws|azure|gcp|kubernetes|platform engineer|infrastructure|linux|unix|system(s)? (admin\w*|engineer)|network engineer|cyber ?security|security|technical support|it support|support engineer)\b')),
   ('Mobile', _i(r'\b(android|ios|flutter|react native|mobile|kotlin|swift)\b')),
   ('Web Dev', _i(r'\b(web|front[ -]?end|full[ -]?stack|react|angular|vue|node|php|laravel|mern|mean|django|wordpress|javascript|typescript|next\.?js)\b')),
   ('Software Dev', _i(r'\b(software|developer|development engineer|programmer|sde|swe|back[ -]?end|engineer|java|python|\.net|golang|rust|qa|quality assurance|test(er|ing)?|automation|embedded|firmware|technical)\b')),
 ];
-final _nonTech = _i(r'\b(marketing|sales|recruit\w*|selection specialist|hr|human resources|finance|founder\S* office|project\/program|program manager|project manager|product (intern|growth|manag\w*)|business (analyst|develop\w*)|content writer)\b');
+final _nonTech = _i(r'\b(marketing|sales|recruit\w*|selection specialist|hr|human resources|finance|founder\S* office|project\/program|program manager|project manager|product (intern|growth|manag\w*)|business develop\w*|content writer)\b');
 String _category(String role) => _nonTech.hasMatch(role) ? 'Other' : _cats.where((c) => c.$2.hasMatch(role)).firstOrNull?.$1 ?? 'Other';
 
 int? _pay(String text) {
